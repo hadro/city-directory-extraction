@@ -20,19 +20,22 @@ CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacO
 NEW = "As {a}, 1875 on"
 OLD = "As {a}, before 1871-75 (renumbered between those directories)"
 # The brackets are the built crosswalk's: when a rebuild moves an anchor, a case here moves too.
+# (PIPELINE #42 moved three, 2026-11-19: 462 Court, 677 Myrtle and 43 Atlantic had rested on the
+# 4B's digit swaps, 1871 "260 Court" for a printed 620 and the like.)
 # address -> the headings the page must print (h2), the number of "Search the range" links, and
 # lines it must show in the open (not under "Another street" or "near"): the same person before and
 # after, which is the proof an old group is the old number on the old street
 CASES = {
     "465 Court st": ([NEW.format(a="465 Court st"), OLD.format(a="643-651 Court st")], 0),
-    "462 Court st": ([NEW.format(a="462 Court st"), OLD.format(a="644-696 Court st")], 1),
+    "462 Court st": ([NEW.format(a="462 Court st"), OLD.format(a="620 Court st")], 0,
+                     "Bogan Bernard, bakery, 620 Court", "Bogan Bernard, baker, 462 Court"),
     "294 Court st": ([NEW.format(a="294 Court st"), OLD.format(a="216 Court st"),
                       OLD.format(a="198-230 Court st")], 1),
     "181 Bridge st": ([NEW.format(a="181 Bridge st"), OLD.format(a="158 Bridge st")], 0),
-    "677 Myrtle av": ([NEW.format(a="677 Myrtle av"), OLD.format(a="689-731 Myrtle av"),
+    "677 Myrtle av": ([NEW.format(a="677 Myrtle av"), OLD.format(a="693-723 Myrtle av"),
                        OLD.format(a="893-967 Myrtle av")], 2),
     "43 Atlantic av": ([NEW.format(a="43 Atlantic av"), OLD.format(a="37 Atlantic st"),
-                        OLD.format(a="37-47 Atlantic av"), OLD.format(a="107 Atlantic av")], 0),
+                        OLD.format(a="37-47 Atlantic av")], 0),
     # the old numbers' street is old_street (the crosswalk's street is the registry's id):
     # Fulton's were on Fulton st and on Fulton av
     "11 Fulton st": ([NEW.format(a="11 Fulton st"), OLD.format(a="33 Fulton st")], 0,
@@ -90,13 +93,13 @@ def run(base: str, dump: Path | None):
         # the link of a too-wide bracket runs the range
         page = browser.new_page()
         page.goto(base)
-        page.fill("#address textarea", "462 Court st")
+        page.fill("#address textarea", "294 Court st")
         page.click("#go")
         page.wait_for_selector("a.era-run", timeout=180000)
         page.click("a.era-run")
-        page.wait_for_function("() => document.querySelector('#address textarea').value.includes('644-696')")
+        page.wait_for_function("() => document.querySelector('#address textarea').value.includes('198-230')")
         page.wait_for_function(
-            "() => [...document.querySelectorAll('h2')].some(h => h.innerText.startsWith('As 644-696'))"
+            "() => [...document.querySelectorAll('h2')].some(h => h.innerText.startsWith('As 198-230'))"
             " && !document.querySelector('a.era-run')", timeout=300000)
         print("link:", page.input_value("#address textarea"), "->",
               [h.inner_text() for h in page.query_selector_all("h2")])

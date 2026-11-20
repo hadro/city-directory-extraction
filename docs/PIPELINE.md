@@ -3772,8 +3772,31 @@ build.py`: people 11,617,082 -> 11,617,721, stayers 3,077,985 -> 3,078,313, anch
 0.91), and `space/eras.py`'s self-test passes. The finder (:7873) and any Datasette need a restart
 to see the new files.
 
-Not done (hadro's call): nothing pushed or uploaded; the v1 release and the finder's data on the Hub
-(`NYUEngelberg/nyc-directory-finder-data`) predate this. The model's habit is the cause, probably
+*The renumbering, 2026-11-20* (`space/check_eras.py` on the restarted finder). 13 of 16 cases
+unchanged; three moved, and the same three move offline (`eras.forms` on the old crosswalk vs the
+new), so the crosswalk alone explains them. All three had rested on the 4B's swaps. **462 Court
+st** was 644-696 (a range link) and is now **620**: in 1871 the model had shrunk the even side's
+numbers (`260 Court` for a printed 620, `262` for 622, `174` for 714, `270` for 720), so those
+people could not chain; restored, they make a chain of 11 in one order (`620 -> 462 ... 748 ->
+556`), and Bogan Bernard, bakery, 620 Court (1871) is Bogan Bernard, baker, 462 Court (1875).
+**677 Myrtle av**'s first bracket narrowed, 689-731 -> 693-723. **43 Atlantic av** lost its
+third answer, 107 Atlantic av: that chain's heaviest anchor was one Smith Mary at "165" (1866;
+the page prints 615) and 93 (1875), and it contradicted the 107 -> 93 anchor of weight 7. Page
+crops, **27/27 as the records now read**: the 13 restored fields behind the moved anchors (Smith
+Mary's 615 among them), the two 1875 lines they pair with, and a random 12 of the 1,687
+Court/Myrtle/Atlantic fields the fix changed in Brooklyn 1866-80. `fit.py`'s docstring and RENUMBERING_PLAN quoted two of the swaps as real second runs (Court's
+1871 low numbers -> 437-556, Myrtle 167-198 -> 623-682; they were 616-761 and 617-918); corrected. Neither
+was ever a chain, so the finder never answered from them. The street-guide check
+(`anchors_guides.py 1871BPL 1875BPL`, run on copies against both stayer files): 86% overall
+either way; Court 48% of 62 -> 58% of 52 (the 10 gone were all misses), Myrtle av 68% of 139 ->
+off the ten lowest.
+
+*Hub, 2026-11-20 (hadro's OK).* `NYUEngelberg/nyc-directory-finder-data` commit `ee4c14a`: the three
+Parquets (the Hub's previous ones were byte-identical to the before-fix build), sha256 checked after
+upload; the public Space restarted onto it and checked (a "620 Court st" search: the same 929
+records, 35 addresses now the printed number). The pipeline repo's port (`8fcb92d`) is pushed,
+private. Not done: the lab pushed; the v1 release; the test Space (`hadro/cde-space-data`) still has
+the old data. The model's habit is the cause, probably
 learned from training data whose house numbers skew small (`data_prep/` generator); a retrain could
 fix it at the source, unmeasured.
 

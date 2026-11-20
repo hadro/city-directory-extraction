@@ -18,10 +18,12 @@ chain has MIN_POINTS anchors; one averaging fewer than an anchor per SPARSE old 
 movers lined up by chance, and is left out.
 
 Why more than one chain: before a renumbering a street's numbers were often not one run. On
-Court St in 1871 the main run has 168 -> 240 and 216 -> 294, while people at 166-272 near
-Gowanus have new numbers 437-556 and people at 621-645 have 433-465; Myrtle av has a second run
-(167-198 -> 623-682) beside its main one. So an old number can mean two houses, and each chain
-answers separately. Why not an offset per side: on Bridge st the old even numbers became odd.
+Court St in 1871 the main run has 168 -> 240 and 216 -> 294, while people at 615-761 have new
+numbers 427-564; on Myrtle av 677 was 693-723 on the main run, or 893-967 on a second. So a
+number can have two answers, one per chain, and each chain answers separately. (Two more runs
+quoted here until 2026-11-19, Court's 1871 low numbers -> 437-556 and Myrtle's 167-198 ->
+623-682, were the 4B shrinking 616-761 and 617-918: PIPELINE #42.) Why not an offset per side:
+on Bridge st the old even numbers became odd.
 A chain is only an order, with the new side read off its nearest anchors.
 
 The old odd numbers and the old even ones are fitted apart: the two sides of a street were

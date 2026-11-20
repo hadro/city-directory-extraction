@@ -62,7 +62,9 @@ renumbering), and Brooklyn 1856-1908 as PDFs.
   number in both of 1871 and 1875, on 86 streets. **Against the stayers: of 2,928 stayers lying
   between two paired corners, 85% have their new number between the same two corners (±8)**, 39
   of 75 streets at 90% or more. Under G2's 90%, so the sources of the misses come first (Court
-  48%: its "stayers" include people at 166-176 who turn up in the 400s and 500s).
+  48%: its "stayers" included people whose 1871 numbers, 616-761, the 4B had shrunk to the 100s
+  and 200s, so they seemed to turn up in the 400s and 500s. With PIPELINE #42's fix, 2026-11-20:
+  86% overall as before, Court 58% of 52, Myrtle av 68% of 139 -> off the ten lowest).
 - **Sides cannot be carried across the renumbering.** On Bridge St the stayers at old even
   numbers have new odd ones and the other way round, all along the street, while Court keeps its
   parity. So the mapping is not an offset per side: the old numbers ran house by house and the
@@ -77,11 +79,14 @@ renumbering), and Brooklyn 1856-1908 as PDFs.
   `data/addresses/anchors.parquet`); Brooklyn 1871-75 has 227 on 147 streets.
 - **A street often had more than one run of old numbers**, which is what the multiple chains
   are. Court St 1871: a main run (216 → 294), a second (old 290-387 → new 222-296, 13 anchors),
-  and the south end (643-651 → 459-467). Myrtle Av: its main run and a second (167-198 →
-  623-682). So an old number can be two houses; a new number has one old number per chain.
-- **What it answers:** 462 Court St was 644-696 before 1871-75 (few even-side people were
-  followed there; 465 was 643-651). 294 Court St was 216. 181 Bridge St was 156-170 (old even).
-  677 Myrtle Av was 687-731, or 893-967 on a second run.
+  and the south end (643-651 → 459-467). Myrtle Av: its main run and a second (893-1055 →
+  671-777). So an old number can be two houses; a new number has one old number per chain.
+  (Until PIPELINE #42, 2026-11-19, Myrtle's second run was quoted as 167-198 → 623-682: that
+  was the 4B shrinking 617-918, and the copy guard keeping it.)
+- **What it answers:** 462 Court St was 620 before 1871-75 (644-696 until #42 restored the
+  even side's 1871 numbers, which the 4B had shrunk: 260 for 620, 262 for 622; 465 was
+  643-651). 294 Court St was 216. 181 Bridge St was 156-170 (old even). 677 Myrtle Av was
+  693-723, or 893-967 on a second run.
 - **Anchors are weighted** by the directories that back them (someone at one number in every
   directory of the five years before and one number in every directory of the five after), and
   the **old odd and old even numbers are fitted apart**: each side was numbered house by house

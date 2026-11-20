@@ -790,7 +790,7 @@ e 87 manhattan,Brooklyn,e 87 manhattan,1902,1910,,e 87 manhattan,itself
 e 9,Brooklyn,e 9,1868,1912,,e 9,itself
 e 92,Brooklyn,e 92,1886,1912,,e 92,itself
 e 93,Brooklyn,e 93,1912,1912,,e 93,itself
-e 94,Brooklyn,e 94,1908,1912,,e 94,itself
+e 94,Brooklyn,e 94,1889,1912,,e 94,itself
 e 95,Brooklyn,e 95,1899,1912,,e 95,itself
 e 96,Brooklyn,e 96,1907,1912,,e 96,itself
 e 98,Brooklyn,e 98,1910,1912,,e 98,itself
@@ -2146,7 +2146,7 @@ york c hudson av,Brooklyn,york c hudson av,1848,1866,,york c hudson av,itself
 14 bkn,Manhattan,14 bkn,1910,1922,,14 bkn,itself
 142,Manhattan,142,1903,1922,,,itself
 149,Manhattan,149,1908,1922,,,itself
-15,Manhattan,15,1854,1917,,15,itself
+15,Manhattan,15,1854,1922,,15,itself
 15 av,Manhattan,15 av,1903,1922,,15 av,itself
 15 av bkn,Manhattan,15 av bkn,1910,1922,,15 av bkn,itself
 15 bkn,Manhattan,15 bkn,1910,1922,,15 bkn,itself
@@ -2837,7 +2837,7 @@ bway 37 fl,Manhattan,bway 37 fl,1917,1917,,bway 37 fl,itself
 bway 4 fl,Manhattan,bway 4 fl,1915,1922,,bway 4 fl,itself
 bway 5 fl,Manhattan,bway 5 fl,1915,1922,,bway 5 fl,itself
 bway 6 fl,Manhattan,bway 6 fl,1915,1922,,bway 6 fl,itself
-bway 619 6 av,Manhattan,bway 619 6 av,1903,1914,,bway 619 6 av,itself
+bway 619 6 av,Manhattan,bway 619 6 av,1865,1914,,bway 619 6 av,itself
 bway 7 fl,Manhattan,bway 7 fl,1915,1922,,bway 7 fl,itself
 bway 8 fl,Manhattan,bway 8 fl,1915,1922,,bway 8 fl,itself
 bway 9 fl,Manhattan,bway 9 fl,1915,1922,,bway 9 fl,itself
@@ -3647,17 +3647,11 @@ e 121,Manhattan,e 121,1876,1922,,e 121,itself
 e 122,Manhattan,e 122,1876,1922,,e 122,itself
 e 123,Manhattan,e 123,1876,1922,,e 123,itself
 e 124,Manhattan,e 124,1863,1922,,e 124,itself
-e 124 wmsbridge,Manhattan,e 124 wmsbridge,1905,1909,,e 124 wmsbridge,itself
 e 125,Manhattan,e 125,1854,1922,,e 125,itself
-e 125 wmsbridge,Manhattan,e 125 wmsbridge,1905,1908,,e 125 wmsbridge,itself
 e 126,Manhattan,e 126,1854,1922,,e 126,itself
-e 126 wmsbridge,Manhattan,e 126 wmsbridge,1905,1908,,e 126 wmsbridge,itself
 e 127,Manhattan,e 127,1854,1922,,e 127,itself
-e 127 wmsbridge,Manhattan,e 127 wmsbridge,1905,1909,,e 127 wmsbridge,itself
 e 128,Manhattan,e 128,1865,1922,,e 128,itself
-e 128 wmsbridge,Manhattan,e 128 wmsbridge,1905,1908,,e 128 wmsbridge,itself
 e 129,Manhattan,e 129,1859,1922,,e 129,itself
-e 129 wmsbridge,Manhattan,e 129 wmsbridge,1905,1909,,e 129 wmsbridge,itself
 e 13,Manhattan,e 13,1845,1922,,e 13,itself
 e 13 bkn,Manhattan,e 13 bkn,1910,1922,,e 13 bkn,itself
 e 130,Manhattan,e 130,1876,1922,,e 130,itself
@@ -3677,7 +3671,7 @@ e 141,Manhattan,e 141,1903,1922,,e 141,itself
 e 142,Manhattan,e 142,1854,1922,,e 142,itself
 e 143,Manhattan,e 143,1903,1922,,e 143,itself
 e 144,Manhattan,e 144,1903,1922,,e 144,itself
-e 145,Manhattan,e 145,1876,1922,,e 145,itself
+e 145,Manhattan,e 145,1903,1922,,e 145,itself
 e 146,Manhattan,e 146,1903,1922,,e 146,itself
 e 147,Manhattan,e 147,1903,1922,,e 147,itself
 e 148,Manhattan,e 148,1876,1922,,e 148,itself
@@ -3759,12 +3753,18 @@ e 21 bkn,Manhattan,e 21 bkn,1910,1922,,e 21 bkn,itself
 e 211,Manhattan,e 211,1909,1922,,e 211,itself
 e 212,Manhattan,e 212,1908,1922,,e 212,itself
 e 213,Manhattan,e 213,1908,1922,,e 213,itself
-e 214,Manhattan,e 214,1909,1922,,e 214,itself
-e 215,Manhattan,e 215,1909,1922,,e 215,itself
-e 216,Manhattan,e 216,1908,1922,,e 216,itself
-e 217,Manhattan,e 217,1909,1922,,e 217,itself
-e 218,Manhattan,e 218,1908,1922,,e 218,itself
-e 219,Manhattan,e 219,1909,1922,,e 219,itself
+e 214,Manhattan,e 214,1905,1922,,e 214,itself
+e 214 wmsbridge,Manhattan,e 214 wmsbridge,1905,1910,,e 214 wmsbridge,itself
+e 215,Manhattan,e 215,1908,1922,,e 215,itself
+e 215 wmsbridge,Manhattan,e 215 wmsbridge,1905,1908,,e 215 wmsbridge,itself
+e 216,Manhattan,e 216,1906,1922,,e 216,itself
+e 216 wmsbridge,Manhattan,e 216 wmsbridge,1905,1908,,e 216 wmsbridge,itself
+e 217,Manhattan,e 217,1908,1922,,e 217,itself
+e 217 wmsbridge,Manhattan,e 217 wmsbridge,1905,1909,,e 217 wmsbridge,itself
+e 218,Manhattan,e 218,1905,1922,,e 218,itself
+e 218 wmsbridge,Manhattan,e 218 wmsbridge,1905,1908,,e 218 wmsbridge,itself
+e 219,Manhattan,e 219,1905,1922,,e 219,itself
+e 219 wmsbridge,Manhattan,e 219 wmsbridge,1905,1909,,e 219 wmsbridge,itself
 e 22,Manhattan,e 22,1846,1922,,e 22,itself
 e 22 bkn,Manhattan,e 22 bkn,1910,1922,,e 22 bkn,itself
 e 220,Manhattan,e 220,1905,1922,,e 220,itself
@@ -3923,11 +3923,12 @@ e kingsbridge rd,Manhattan,e kingsbridge rd,1908,1922,,e kingsbridge rd,itself
 e n y av,Manhattan,e n y av,1904,1914,,e n y av,itself
 e pkway,Manhattan,e pkway,1903,1922,,e pkway,itself
 e pkway bkn,Manhattan,e pkway bkn,1910,1922,,e pkway bkn,itself
-e s 2,Manhattan,e s 2,1903,1909,,e s 2,itself
-e s 3,Manhattan,e s 3,1903,1909,,e s 3,itself
-e s 4,Manhattan,e s 4,1903,1909,,e s 4,itself
+e s 1,Manhattan,e s 1,1876,1909,,e s 1,itself
+e s 2,Manhattan,e s 2,1876,1909,,e s 2,itself
+e s 3,Manhattan,e s 3,1903,1912,,e s 3,itself
+e s 4,Manhattan,e s 4,1876,1909,,e s 4,itself
 e s 5,Manhattan,e s 5,1903,1909,,e s 5,itself
-e s 6,Manhattan,e s 6,1903,1915,,e s 6,itself
+e s 6,Manhattan,e s 6,1865,1915,,e s 6,itself
 e s 7,Manhattan,e s 7,1876,1909,,e s 7,itself
 e s 9,Manhattan,e s 9,1903,1909,,e s 9,itself
 e sixteenth,Manhattan,e sixteenth,1845,1848,,e sixteenth,itself
@@ -5957,6 +5958,8 @@ w 21,Manhattan,w 21,1840,1922,,w 21,itself
 w 211,Manhattan,w 211,1905,1922,,w 211,itself
 w 212,Manhattan,w 212,1917,1922,,w 212,itself
 w 213,Manhattan,w 213,1905,1922,,w 213,itself
+w 214,Manhattan,w 214,1917,1922,,w 214,itself
+w 215,Manhattan,w 215,1915,1922,,w 215,itself
 w 216,Manhattan,w 216,1854,1922,,w 216,itself
 w 22,Manhattan,w 22,1845,1922,,w 22,itself
 w 225,Manhattan,w 225,1911,1922,,w 225,itself
@@ -6078,10 +6081,13 @@ w fourteenth,Manhattan,w fourteenth,1840,1848,,w fourteenth,itself
 w houston,Manhattan,w houston,1863,1922,,w houston,itself
 w kingsbridge rd,Manhattan,w kingsbridge rd,1909,1922,,w kingsbridge rd,itself
 w nineteenth,Manhattan,w nineteenth,1839,1848,,w nineteenth,itself
+w s 1,Manhattan,w s 1,1903,1909,,w s 1,itself
 w s 2,Manhattan,w s 2,1903,1922,,w s 2,itself
+w s 3,Manhattan,w s 3,1903,1909,,w s 3,itself
 w s 4,Manhattan,w s 4,1903,1909,,w s 4,itself
 w s 6,Manhattan,w s 6,1903,1909,,w s 6,itself
 w s 7,Manhattan,w s 7,1903,1909,,w s 7,itself
+w s 9,Manhattan,w s 9,1903,1909,,w s 9,itself
 w seventeenth,Manhattan,w seventeenth,1840,1848,,w seventeenth,itself
 w sixteenth,Manhattan,w sixteenth,1839,1848,,w sixteenth,itself
 w tremont av,Manhattan,w tremont av,1908,1922,,w tremont av,itself

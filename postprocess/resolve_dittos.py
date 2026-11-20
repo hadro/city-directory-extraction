@@ -88,7 +88,7 @@ NUM_DITTO = re.compile(r"^(?P<num>\d+(?:[ -]\d+)*)\s+do\.?$", re.IGNORECASE)
 
 # Leading house number to strip when inheriting only the STREET half of an address.
 # Mirrors the shapes above, plus the optional comma Polk prints (`908, 6th av`).
-LEADING_NUM = re.compile(r"^\d+(?:[ -]\d+)*\s*,?\s+")
+LEADING_NUM = re.compile(r"^\d+[abc]?(?:[ -]\d+)*\s*,?\s+", re.I)   # `300a W40th`; never `2d av`
 
 
 def street_part(address: str) -> str:
@@ -1026,6 +1026,12 @@ def self_test() -> int:
     check("street_part comma", street_part("908, 6th av"), "6th av")
     check("street_part hyphen no", street_part("18-06 Stephen av Rdgwd"), "Stephen av Rdgwd")
     check("street_part no number", street_part("Bowery-lane"), "Bowery-lane")
+    # a lettered house number (#42: the guard now keeps `300a`): `h316 do` is 316 W40th
+    check("street_part lettered", street_part("300a W40th"), "W40th")
+    check("street_part lettered caps", street_part("11A E118th"), "E118th")
+    check("street_part ordinal stays", street_part("2d av"), "2d av")
+    check("home ditto lettered", resolve_within_line({"address": "300a W40th", "home_address": "316 do"}),
+          ("316 W40th", "resolved_part"))
     # annotate is non-destructive
     a = annotate({"address": "633 E169th", "home_address": "do"})
     check("verbatim preserved", a["home_address"], "do")

@@ -414,7 +414,9 @@ and keeps a change only if it is one of:
 - spacing or punctuation only;
 - made only of classical OCR misreadings (`elk → clk`, `pi → pl`);
 - a piece of a glued word (`boardingh → h`);
-- a rare printed word moved to one the volume prints often, within 2 characters (`cartmaa → cartman`).
+- a rare printed word moved to one the volume prints often, within 2 characters (`cartmaa → cartman`),
+  unless both are numbers: a house number (`769`, `618A`) or a street's (`E214th`) changed into
+  another is another place, however often the book prints it (#42).
 
 Anything else gets the printed word back. A name word with no near match in the line is dropped.
 The model's predictions are never overwritten; the guarded file sits beside them.
@@ -428,6 +430,8 @@ The model's predictions are never overwritten; the guarded file sits beside them
 | **real-OCR panel, run 2, first contact (pre-registered)** | **142** | **76: FAILED** |
 | real-OCR panel after the long-s rules (tuned on it) | 143 | 6 |
 | clean panel + NYU after those rules (`--check-panel 4b-100k`) | 279 | **0** |
+| **#42 numbers rule (2026-11-19)**: clean panel + NYU | 286 (was 285) | **0** |
+| #42: real-OCR panels, 4 prediction sets (tuned on: no) | +3, +3, +2, +2 | **+0** |
 
 Whole-row EM on the clean panel rises everywhere or stays level: Lain 65.9 → 77.4, Polk 1933 SI
 69.6 → 80.4, trow1884 80.1 → 86.5, NYU 56.0 → 61.8. It does not catch `Harman → Harmon` (477
@@ -3689,6 +3693,89 @@ Not done:
 - The cards quote no browse.db count with run 1 in it. The first blog post's "15.6 million lines"
   is not a browse.db number either way (the three tiers are 15.78M, the Parquet 15.50M), but it
   matches neither. It already carries a TKTK.
+
+**42. ~~The copy guard keeps the 4B's house-number swaps.~~ DONE 2026-11-19 (found by hadro,
+searching "269 Broadway").** The 4B makes big house numbers smaller by moving digits (`804
+Washington -> 280 Washington`, `769 Broadway -> 269`), and `copy_guard.judge`'s `toward-book` rule
+kept it, because the smaller number is printed 10x more often in the book. It does the same to
+street numbers (`E 214th -> E 124th`: Williamsbridge moved to Harlem) and drops a lettered house's
+letter (`618A -> 618`). Handoff: [GUARD_NUMBERS_HANDOFF.md](GUARD_NUMBERS_HANDOFF.md).
+
+*The rule as built* (`postprocess/copy_guard.py`). In `address` and `home_address`, two clean
+numbers that differ are two places, so neither `toward-book` nor `glued-marker` may keep the
+change. A number is a house's (`769`, `618A`: a suffix only a/b/c) or a street's with its
+direction (`E214th`, `S1st`); a house's against a street's compares digits only (`33a` is a
+misread `33d`). Clean means a residence marker before it and a comma after it at most: a glyph,
+a space or a period inside (`h!03` is 103, `4 301`, `S.6th` is South 6th) leaves the old rules in
+charge. ASCII digits only (`2³` is a misread 23). Name and other fields are untouched: a number
+there is a page or a year (`Estab. 18731` is `1873)`). The restore also changed: `home_address`
+loses a glued lowercase marker (`h769 -> 769`, as gold writes it; `R409` is a room and stays), and
+a marker the field already has before the block is not printed twice (`Geo. H. h 811` gave `h h
+811`; the 188 the old guard had written are gone too). `resolve_dittos.LEADING_NUM` now takes the
+suffix, so `300a W40th h316 do` resolves to `316 W40th`, not `316 300a W40th` (3 rows this fix
+would have broken, 3 old ones fixed).
+
+*How it differs from the handoff's tested rule*, each found on the data, not by reasoning: its
+wrapper would have broken 11 fields where the printed token is the same number with junk on it
+(`h-225 -> 225`); ordinals, suffixes and leading zeros were added on page evidence (below); the
+clean-number and address-only limits came from regressions the first full pass showed (`h!03`,
+`W'0th`, `/01` over a right `701`, `W. W.25th`, `Estab. 18731`), each now a test.
+
+*Tests.* 27 new self-test asserts in the guard, each run on the old guard first: the 13 bug cases
+fail there, the 14 keep cases (over-widening guards, the first pass's regressions) pass on both;
+4 in `resolve_dittos` (3 failed before its fix). Clean panel (`--check-panel 4b-100k`): 285 -> **286 fixed, 0
+broken** (the +1 is `h.2 Washgtn pl` -> gold's `2 Washgtn pl`). Real-OCR panels, all four
+prediction sets: fixed +3/+3/+2/+2, broken unchanged (6/6/2/2), no field the old guard had right;
+the new fixes include `h 385a 12th`, which gold writes with the suffix.
+
+*The data*, all three tiers (153 volumes, 15,776,206 records). Before anything was written, every
+stage was shown to reproduce from the current code: the old guard rebuilt every `+guard` file and
+audit byte for byte, assembly every record row for row, the Parquet row for row, the renumbering
+its outputs byte for byte (intermediates: same content). So every difference below is the fix.
+**49,246 fields changed** (address 34,296, home 14,950): a house number put back 26,759, the
+lettered house 5,993, a street number 3,613, with the printed rear `r` 1,334, a leading-zero
+reading 1,039, `h` dropped from a home number the old guard had already restored 10,054, a doubled
+`h` 188, other 267. Audits: +38,989 restorations, -0. Records: only those fields and their
+`_resolved` copies moved (plus 9 `home_address_resolved` through `do`), `usable` unchanged in all
+three summaries (only `derived` changed).
+
+*On the page.* 176 changes drawn at random by kind (at most two per volume) plus the handoff's 20
+at random, every one read on its line's scan, widening or zooming the crop where the box missed
+the line ([review page](https://claude.ai/artifact/33T6hpGVVzYojmmRnEEj26), private). Of 161
+address rows: the restored number is the page's in **139**; in 20 the page shows a third reading,
+and in every one the restored text is the OCR's own misreading of the page's number (a 6 or 9 read
+0, a 4 read 1, a 3 read 8, an 8 read S) while the model's is another number; **the model was right
+in 0**; 2 dropped by the later limits. The handoff's random 20: 18 exact, 2 a third reading
+(`h. r. 324 State` read 824; an advertisement's stray `08`), so **one short of its 19/20 bar**, with
+the model right in none. Separately checked before the rule was final: valid ordinals 10/10,
+misread ordinals 11/11 and `S1st` (= 81st) 5/5 model wrong; lettered houses 7/7 printed; leading
+zeros (956 in two tiers) 16/16 model wrong.
+
+*Remains.* `results/guard_number_swaps.py` on the rebuilt Parquet: **12,396 -> 211** fields
+(61 volumes); counting the fields led by a marker too, which it used to miss, **26,871 -> 240**
+(64 volumes). Of the 240: 129 have no word of the field in the line (the model rewrote the street
+as well, or the OCR glued it: `839 B'wayh.`), and the guard leaves an unanchored field alone; 76
+compare a block that is not a clean number (`l. 262`, `6J`, a split `7 604 4th`); 34 anchored on
+the street's other mention in the line (`Gates av, h 893 Gates av`). Not caught, by design: a misread letter in the number (`S2 -> 25` where the page
+prints 82; ~530 address fields); the model is wrong in 9 of 10 checked, but putting back `S2` is not
+the right number either. That needs a better reading, not a guard rule. Leading-zero numbers are
+put back as printed (`04 -> 40` where the page prints 94): neither is right, but `04` is visibly
+damaged where `40` is a real, wrong house; a flag for them is a possible follow-up.
+
+*Downstream*, in the handoff's order. `browse/build_db.py`: 153 files reloaded, 0 removed;
+records 15,776,206, superseded 310,932, usable 14,176,765, all as before. `space/build_parquet.py`:
+15,497,151 rows as before; against a baseline rebuilt from the old browse.db, 47,235 rows differ, in
+`address_resolved` (32,678) and `home_address_resolved` (14,772) only, every one a changed record
+(the other 1,804 changed records are `eval_holdout`, which the Parquet leaves out). `addresses/
+build.py`: people 11,617,082 -> 11,617,721, stayers 3,077,985 -> 3,078,313, anchors 41,335 ->
+41,523, **crosswalk 8,842 -> 8,933 anchors**; events read more in order (Fulton av 1865/66 0.80 ->
+0.91), and `space/eras.py`'s self-test passes. The finder (:7873) and any Datasette need a restart
+to see the new files.
+
+Not done (hadro's call): nothing pushed or uploaded; the v1 release and the finder's data on the Hub
+(`NYUEngelberg/nyc-directory-finder-data`) predate this. The model's habit is the cause, probably
+learned from training data whose house numbers skew small (`data_prep/` generator); a retrain could
+fix it at the source, unmeasured.
 
 ## Larger, and the ones that unblock claims
 

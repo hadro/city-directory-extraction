@@ -37,6 +37,9 @@ is judged:
     kept      a piece of a word the OCR glued to its neighbour `boardingh` -> `h`
     kept      a rare printed word moved to one this volume    `cartmaa -> cartman`
               prints often, within MAX_EDIT characters
+    RESTORED  ...but never a number moved to another, however `769 -> 269 Broadway -> 769`
+              often the volume prints it: a house's (`618A`)  `E 214th -> E 124th -> E 214th`
+              or a street's is another place (PIPELINE #42)
     RESTORED  anything else: the printed word goes back       `Degraw -> Delaware -> Degraw`
     DROPPED   a name word with no near match anywhere in      `Ackerman Sarah -> Ackerman`
               the line: a given name that was never printed
@@ -146,8 +149,9 @@ def volume_vocab(lines: list) -> Counter:
     return build_vocab(ln["raw_line"] for ln in lines)
 
 
-def judge(printed: str, wrote: str, vocab: Counter) -> str | None:
-    """Why the model's `wrote` may stand in for `printed`, or None if it may not."""
+def judge(printed: str, wrote: str, vocab: Counter, numbers: bool = True) -> str | None:
+    """Why the model's `wrote` may stand in for `printed`, or None if it may not. `numbers`: the
+    field is an address, where a number is a house or a street (in a name it is a page or a year)."""
     p, w = _squash(printed), _squash(wrote)
     if re.search(r"\d\s+\d+\.", printed) and \
             re.findall(r"\d+", printed) != re.findall(r"\d+", wrote):
@@ -159,13 +163,33 @@ def judge(printed: str, wrote: str, vocab: Counter) -> str | None:
         return "glued-part"          # `boardingh` printed; the model took `h` for the address
     if _misreadings(p, w) or _misreadings(*(re.sub(r"[\s,;:]", "", _lower(x)) for x in (printed, wrote))):
         return "ocr-confusion"       # `II -> 11` is two misreadings, not one
+    pn, wn = (_number(printed), _number(wrote)) if numbers else (None, None)
+    if pn and wn and pn[0] != wn[0]:  # a house's against a street's: digits only (`33a` is `33d`)
+        pn, wn = (re.sub(r"\D", "", n) for _, n in (pn, wn))
+    if pn and wn and pn != wn:
+        return None                  # `769 -> 269` (#42): another house, however often it is printed
     unmarked = MARKER.sub("", re.sub(r"\s", "", printed.lower()))
-    if unmarked != re.sub(r"\s", "", printed.lower()) and judge(unmarked, wrote, vocab):
+    if unmarked != re.sub(r"\s", "", printed.lower()) and judge(unmarked, wrote, vocab, numbers):
         return "glued-marker"        # `Y.h -> Y.` and `hl701 -> 1701`: the h went to home_address
     fp, fw = vocab.get(p, 0), vocab.get(w, 0)
     if fw >= BOOK_WORD and fw >= BOOK_RATIO * max(fp, 1) and _dist(p, w) <= MAX_EDIT:
         return "toward-book"
     return None
+
+
+# A street's number with its direction (`E214th`) or a house number (`769`, `618A`). ASCII digits
+# only (`2³` is a misread 23); a suffix only a, b or c, the letters the books print (a g, j, s or l
+# there is a misread digit: `6G` is 66)
+NUMBER = re.compile(r"([nsew]?)([0-9]+)(?:st|nd|rd|th|d)|([0-9]+)([abc]?)")
+
+
+def _number(text: str):
+    """(is a street's, the number) a clean number names: (True, 'e214') for `E214th`, (False,
+    '618a') for `h. 618A,`; else None. Clean is a marker before it and a comma after it at most:
+    a glyph, a space or a period inside may hide a digit or a word (`h!03` is 103, `4 301` may
+    be 4301, `S.6th` is South 6th)."""
+    m = NUMBER.fullmatch(re.sub(r"^[hrb]\.?\s*(?=[0-9])|[.,;:]+$", "", text.strip().lower()))
+    return m and ((True, m[1] + m[2]) if m[2] else (False, m[3] + m[4]))
 
 
 def _misreadings(p: str, w: str) -> bool:
@@ -239,11 +263,18 @@ def guard_field(value: str, raw: str, vocab: Counter, field: str):
                     aligned[fk[j][1]] = True
                 if _in_line(wrote, raw):
                     continue
-                if judge(printed, wrote, vocab):
+                if judge(printed, wrote, vocab, field in ("address", "home_address")):
                     continue
                 lo, hi = fk[j1][1], fk[j2 - 1][1]
-                out[lo:hi + 1] = [_clean(rtoks[rk[i][1]]) for i in range(i1, i2)] + \
-                    [None] * (hi + 1 - lo - (i2 - i1))
+                back = [_clean(rtoks[rk[i][1]]) for i in range(i1, i2)]
+                if field == "home_address":   # gold writes `769 Broadway` there, never `h769`;
+                    back = [re.sub(r"^[hrb]\.?(?=\d+$)", "", t) for t in back]   # `R409` is a room
+                # the model's `h` anchored on an initial (`Geo. H. h 811`): one `h`, not `h h 811`
+                if field in ("address", "home_address") and lo and len(back) > 1 and \
+                        all(re.fullmatch(r"[hrb]\.?", t, re.I) for t in (ftoks[lo - 1], back[0])) \
+                        and ftoks[lo - 1][0].lower() == back[0][0].lower():
+                    back = back[1:]
+                out[lo:hi + 1] = back + [None] * (hi + 1 - lo - len(back))
                 changes.append(("restored", wrote, printed))
             aligned = [a for a, t in zip(aligned, out) if t is not None]
             ftoks = [t for t in out if t is not None]
@@ -430,6 +461,52 @@ def _self_test() -> int:
     assert g("211 Greene", "Chichester John B. coal, 211 Greene,h. 120 Perry") == "211 Greene"
     assert g("302 E24th", "-Chas shoes 300 E24th h302 E24th") == "302 E24th", "two copies"
     assert g("h 263 Grand", "Gavey Wm. S. realestate, h 623 Grand") == "h 623 Grand", "transposed"
+    # PIPELINE #42: the smaller number is printed more often, but it is another house. These
+    # counts make `toward-book` fire (Longworth 1836 prints 269 45 times, 769 twice)
+    nv = Counter({"269": 45, "769": 2, "h269": 30, "h769": 1, "280": 60, "804": 3, "465": 45,
+                  "23": 45, "181": 45, "811": 2, "578": 45, "758": 2, "128th": 45, "218th": 2,
+                  "e124th": 45, "e214th": 1, "1st": 45, "s1st": 2, "618": 45, "618a": 2,
+                  "36th": 45, "66": 45, "3rd": 45, "103": 45, "w10th": 45, "25th": 45,
+                  "33d": 45, "430": 45, "1873": 45})
+    gn = lambda v, raw, f="home_address": guard_field(v, raw, nv, f)[0]  # noqa: E731
+    for printed in ("h. 769", "h769", "h.769"):
+        assert gn("269 Broadway", f"Gould Charles, 21 Wall {printed} Broadway") == \
+            "769 Broadway", printed      # home_address carries no marker, as gold writes it
+    assert gn("280 Washington", "Little Francis, laborer, 804 Washington", "address") == \
+        "804 Washington"
+    assert gn("490 Haworth N J", "Smith Chas notary 80 Maiden la R409 Haworth N J") == \
+        "R409 Haworth N J", "a capital R is a room (R409), not the residence r: kept"
+    assert gn("h269 Broadway", "Gould Charles, h769 Broadway", "address") == "h769 Broadway", \
+        "a marker the model kept: still another house"
+    assert gn("269 Broadway", "Gould Charles, h769 Broadway", "address") == "h769 Broadway", \
+        "address keeps its marker, as gold writes it (`h68 Lenox av`)"
+    assert gn("465 Court", "Smith John, 4G5 Court", "address") == "465 Court", "a letter for a digit"
+    assert gn("h 181 Myrtle av", "Baldwin Amanda, wid. Geo. H. h 811 Myrtle av", "address") == \
+        "h 811 Myrtle av", "the model's h anchored on the initial H.: one h, not `h h 811`"
+    assert gn("h 578 Park av", "Asmus Thomas, basketmkr. h r 758 Park av", "address") == \
+        "h r 758 Park av", "r (rear) is printed, and another marker than h"
+    assert judge("hl701", "1701", nv) == "glued-marker", "the l is a misread 1"
+    assert judge("h769", "769", nv) == "glued-marker", "the same number, its marker split off"
+    assert judge("2³", "23", nv) == "toward-book", "a superscript is a misread digit, not a number"
+    # the same on a street's number (Williamsbridge's 214th-218th went to Harlem's 124th-128th)
+    assert gn("73 E 128th Wmsbridge", "Smith John engineer h 73 E 218th Wmsbridge") == \
+        "73 E 218th Wmsbridge"
+    assert gn("h828 E124th", "Smith J foreman h828 E214th", "address") == "h828 E214th"
+    assert gn("161 E 1st", "Smith Rose h 161 E S1st") == "161 E S1st", "S1st is 81st: not 1st"
+    assert gn("618 Bergen", "Smith Andw silversmith h 618A Bergen") == "618A Bergen", "618A"
+    assert judge("36st", "36th", nv) == "toward-book", "the same street, its suffix repaired"
+    assert judge("3d", "3rd", nv) == "toward-book", "3d is 3rd"
+    assert judge("6g", "66", nv) == "toward-book", "a g read for a 6 is no suffix"
+    # only a clean number counts: a glyph, a space or a period inside may hide a digit or a word
+    assert gn("103 Grand", "Smith Max beer 21 Suffolk h!03 Grand") == "103 Grand", "! is a 1"
+    assert gn("119 W10th", "Smith J 119 W'0th", "address") == "119 W10th", "' is a 1"
+    assert gn("189 W. 25th", "Smith John B. builder,160 W. 28th, h.189 W.25th") == \
+        "189 W. 25th", "the model's W. anchored on the other W.: not `W. W.25th`"
+    assert judge("4 301", "430", nv) == "toward-book", "a split number is not read as one"
+    assert judge("33a", "33d", nv) == "toward-book", "a house's against a street's: digits only"
+    assert judge("32c", "33d", nv) is None, "...and those digits differ"
+    assert gn("Estab. 1873", "Estab. 18731 New York", "name") == "Estab. 1873", \
+        "only an address's number is a house: here the OCR read `)` as 1"
     assert g("Mortimer Rev Benj.", "Mortimer RevBcnj. 104 Fulton", "name") == \
         "Mortimer Rev Benj.", "the OCR glued two words: borrow one"
     assert g("real estate", '" Wm realestate h 412 Grove', "occupation_role") == "real estate"

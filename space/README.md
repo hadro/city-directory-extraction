@@ -112,8 +112,8 @@ the occupation or the home could separate.
 200 px), so nothing in a closed section is requested until it's opened. At most 4 requests are in
 flight (`IMG_AT_ONCE` in `app.py`). An image asks for `,64` (64 px high, the smallest useful
 download) and falls back to `max` once, the size rule of `browse/plugins/records_cells.py`. A
-request IA leaves hanging frees its slot after 15 s. The context and page links fetch only when
-clicked. Measured in headless Chrome on 2026-11-01: no image in a closed section was requested,
+request IA leaves hanging frees its slot after 15 s. The context link and the page overlay (the
+Browse tab's, with the line's box drawn on the page) fetch only when clicked. Measured in headless Chrome on 2026-11-01: no image in a closed section was requested,
 and none from a previous search. IA took 10–25 s an image that day, so rows fill in slowly.
 
 **Where it is today.** After the lines come up, `where.py` puts a map of the address as it is
@@ -309,7 +309,7 @@ numbers, only a note that the mapping does not reach). Brooklyn 1871-75 only.
 ## The Browse tab
 
 A prototype, 2026-11-07, of a hosted stand-in for browse.db's Datasette: search every text column,
-narrow by year, usable lines and facets with counts, page through, download a CSV. It reads the
+narrow by year, usable lines (on by default) and facets with counts, page through, download a CSV. It reads the
 finder's table `r` (the records in memory), so it costs no second copy of the data.
 
 - **Search.** Every word must be in the line, in any of the `fts` columns of

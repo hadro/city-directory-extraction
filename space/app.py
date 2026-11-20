@@ -300,9 +300,10 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
       document.querySelectorAll('button.crop-all').forEach(label);
       return;
     }
+    // the finder's rows carry data-page too, without the show/hide slot
+    if (b.matches('.crop-page')) return page(b.closest('[data-page]'));
     const row = b.closest('tr.line-crop');
-    if (b.matches('.crop-page')) page(row);
-    else if (row.querySelector('.crop-slot img')) hide(row);
+    if (row.querySelector('.crop-slot img')) hide(row);
     else show(row);
   });
 })();
@@ -352,13 +353,30 @@ def resize(url: str, upright: str, turned: str) -> str:
 
 
 def links(crop: str) -> str:
+    """`context` (the lines around) and `page`, CROP_JS's overlay of the page with the line boxed
+    (the row carries page_view's data-page)."""
     m = re.match(r"(https://iiif\.archive\.org/iiif/[^/]+)/(\d+),(\d+),(\d+),(\d+)/", crop or "")
     if not m:
         return ""
     base, x, y, w, h = m.group(1), *map(int, m.groups()[1:])
-    page = f"{base}/full/1200,/0/default.jpg"
     context = f"{base}/{x},{max(0, y - 3 * h)},{w},{7 * h}/full/0/default.jpg"
-    return f'<a href="{context}" target="_blank">context</a> · <a href="{page}" target="_blank">page</a>'
+    return (f'<a href="{context}" target="_blank">context</a> · <span class="crop-links"><button '
+            f'type="button" class="crop-page" title="the whole page, this line outlined">page'
+            f'</button></span>')
+
+
+def page_view(h: dict) -> str:
+    """CROP_JS's data-page for a line with an IA crop: the page's IIIF base, its rotation and the
+    line's box; "" without one."""
+    if not (h.get("crop") or "").startswith("https://iiif.archive.org/iiif/"):
+        return ""
+    parts = h["crop"].split("/")
+    try:
+        box = [int(v) for v in parts[-4].split(",")]
+    except ValueError:
+        box = None
+    return json.dumps({"base": "/".join(parts[:-4]), "rot": parts[-2], "box": box,
+                       "rid": h["record_id"], "raw": h["raw_line"] or ""})
 
 
 def row_html(h: dict, show_grade: bool = False) -> str:
@@ -379,7 +397,9 @@ def row_html(h: dict, show_grade: bool = False) -> str:
                f'data-fallback="{e(resize(h["crop"], "max", "max"))}" alt="line image">')
     name = h.get("name_resolved") or "(no name read)"
     occ = f' <span class="meta">{e(h["occupation_role"])}</span>' if h.get("occupation_role") else ""
-    return (f'<tr><td class="y">{h["year"] or ""}</td><td><div class="name">{e(name)}{occ}</div>{img}'
+    view = page_view(h)
+    row = f'<tr data-page="{e(view)}">' if view else "<tr>"
+    return (f'{row}<td class="y">{h["year"] or ""}</td><td><div class="name">{e(name)}{occ}</div>{img}'
             f'<div class="raw">{e(h["raw_line"] or "")}</div>'
             f'<div class="meta">{grade}{e(h.get("label") or h["volume"])} · {e(h["record_id"])} · '
             f'{links(h.get("crop"))}{badge}</div></td></tr>')
@@ -769,14 +789,8 @@ def browse_row(h: dict, marks: set) -> str:
     spouse = f' · spouse {marked(h["spouse_name"], marks)}' if h.get("spouse_name") else ""
     # the line image only when asked for (CROP_JS): the row carries its URLs, the slot takes it
     row, crop = "<tr>", ""
-    if (h.get("crop") or "").startswith("https://iiif.archive.org/iiif/"):
-        parts = h["crop"].split("/")
-        try:
-            box = [int(v) for v in parts[-4].split(",")]
-        except ValueError:
-            box = None
-        view = json.dumps({"base": "/".join(parts[:-4]), "rot": parts[-2], "box": box,
-                           "rid": h["record_id"], "raw": h["raw_line"] or ""})
+    view = page_view(h)
+    if view:
         big = resize(h["crop"], "max", "max")
         row = (f'<tr class="line-crop" data-thumb="{e(resize(h["crop"], ",64", "64,"))}" '
                f'data-big="{e(big)}" data-page="{e(view)}">')
@@ -956,12 +970,12 @@ with gr.Blocks(title="City directories") as demo:
         with gr.Row():
             b_y0 = gr.Number(label="From year", info="0: any", precision=0)
             b_y1 = gr.Number(label="To year", info="0: any", precision=0)
-            b_usable = gr.Checkbox(label="Usable lines only", value=False)
+            b_usable = gr.Checkbox(label="Usable lines only", value=True)
             b_sort = gr.Dropdown(list(browse.SORTS), value="directory order", label="Order")
         with gr.Row():
             b_go = gr.Button("Search", variant="primary")
             b_clear = gr.Button("Clear")
-        start = browser.browse()
+        start = browser.browse(usable=True)      # the facets' first counts, as b_usable starts
         with gr.Row():
             with gr.Column(scale=1, min_width=260):
                 b_facets = [gr.Dropdown(choices=facet_choices(f, start["facets"][f]), value=[],
@@ -991,7 +1005,7 @@ with gr.Blocks(title="City directories") as demo:
             button.click(searching, None, [b_result, b_file]).then(
                 lambda page, *a, step=step: browse_run(page + step, *a), [b_page, *b_inputs],
                 b_outputs)
-        b_clear.click(lambda: ("", "any column", 0, None, None, False, "directory order",
+        b_clear.click(lambda: ("", "any column", 0, None, None, True, "directory order",
                                *([[]] * len(b_facets))), None, b_inputs).then(
             lambda *a: browse_run(0, *a), b_inputs, b_outputs)
         b_get.click(browse_csv, b_inputs, b_file)

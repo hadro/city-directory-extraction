@@ -206,9 +206,14 @@ rows, and it crashed on a volume loaded twice, since two copies of a line sorted
 (Bcrkeley, Berkelcy, Berke1ey) and for the number's look-alikes (I46, hl46). A spelling may be
 two edits off for a street word of eight letters or more, one for a shorter word: two edits turn
 Forest into First. A spelling at least a quarter as common as the street word is another street
-(Classon for Clarkson), and is listed as not searched. Then it reads number-then-street in
+(Classon for Clarkson), and is listed as not searched; a rarer one the directories print as a
+street of its own after a house number, often and not just as a misreading (Frost for Front:
+`real_streets`), is searched but its lines are flagged another street (PIPELINE #44). Then it
+reads number-then-street in
 `raw_line` and the resolved addresses, and follows a line that ends on the number into the next
-line. It rejoins a split word ("Lef ferts") only within one edit, so "John, N." is not Johnson.
+line. It rejoins a split word ("Berk eley") only within one edit, so "John, N." is not Johnson,
+and never after a word's closing punctuation, so "458 Court, h" is not Fourth. A number just after
+a telephone word ("Tel. Call, 137 South") is no house number.
 Grades:
 
 - **exact:** the number and street as asked.

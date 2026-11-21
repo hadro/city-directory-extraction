@@ -3482,7 +3482,7 @@ What changed, in `space/search.py`:
 - **The trace is one scan** (a `^(surname|...)` regex on `lower(name_resolved)`) instead of 12 `LIKE`s.
 **Checked:** 17 addresses against the committed scanning version, all hits with grade, how, flag,
 place and marker, and every traced line. 16 were identical, including 1 Wall st (28,549 hits),
-100 5th av, 131 E/West 110th st, 12 De Kalb av and 16 Ely pl. The 17th, "24 Lef ferts pl", differs
+100 5th av, 131 E/West 110th st, 12 De Kalb av and 16 Ely pl. The 17th, a Brooklyn address, differs
 by design: the vocabulary now counts rows holding a word, as the CLI's `fts5vocab` `doc` does, not
 occurrences. That tipped `ferns` over `other_streets`' 25% line, and two `near` lines on Ferns went.
 **Follow-up, the same night.** (1) *The wrap pass.* A shape test in Python before `read_wrapped`
@@ -3878,6 +3878,50 @@ byte-identical (8,933 anchors); `events.csv` lost two weak Manhattan events, Mon
 self-test passes. The finder (:7873) and any Datasette need a restart to see the files. Not done:
 the Hub data (`NYUEngelberg/nyc-directory-finder-data`) and the public Space, the pipeline
 repo's port, the v1 release (its card quotes the old usable count).
+
+**44. The finder, spot-checked on the page; four fixes and a smaller table. DONE 2026-11-21
+(asked by hadro).** 45 addresses drawn at random from the records (1790s-1922, both boroughs),
+searched in the finder, up to three lines kept from each (135: 110 exact, 16 street, 9 wrapped),
+and every one read on its scan beside the record (a private page with the categories and the
+images: artifact SbD8TPqeMVDos9pEVSUptu). 94 were right in every respect. The address searched was
+wrong in **9 of the 25 looser lines** (a real street a letter off: Frost for Front, Clifton pl
+for Clinton, Bay 29th for Bway; `458 Court, h` rejoined into "courth" for Fourth; a wrapped
+number joined to a surname or a non-continuation; `81 1 2` Harman, which is 81½; a stray `29.`)
+and **2 of the 110 exact** (telephone numbers: "Tel. Call, 137 South"). Six images missed their
+line (five stand-in boxes, one box two lines off); six Bronx addresses were labelled Manhattan;
+nine names were missing or wrong (Upington 1908 prints no ditto marks; "Lorch Day & Lord" for Lord,
+Day & Lord; scraps of officer lists); seven of the model's fields were wrong (Harman written
+Harmon twice, text in the wrong field). Carried surnames held up: 22 of the 23 traced came from
+the same block or its printed heading.
+
+*Fixed* (`browse/find_address.py`, `space/search.py`, `space/app.py`, `space/build_parquet.py`):
+1. A stand-in box (`line_source` model-only: 190,999 lines, 88,835 usable) shows no line image,
+   only the page without a box; the Parquet carries `standin_box`.
+2. A number right after a telephone word (`PHONE`; or `No.` after one) is no house number. Right
+   after: "Telephone Co 810 Bway" is a firm's address.
+3. A spelling printed after a house number at least 500 times and 2% as often as the street word
+   is flagged another street (`real_streets`), unless it differs only by the copy guard's OCR
+   confusions or a final s (Beckman, Malden, Chamber are misreadings). And no rejoin after a word's
+   closing punctuation, except a one- or two-letter abbreviation (`B. way`, `Bd. way`).
+4. Not done: a wrapped line whose next line is laid out as a new entry. The layout role cannot
+   tell: Trow 1922's run-overs are laid out as starts ("...diamonds 170" + "Bway R206"), and the
+   rule lost 21 right lines for 5 wrong. The model's reading of the next line did no better.
+
+*Measured* on 48 addresses (the 45 and the finder's examples), every hit before and after: 40 lines
+gone, every one a telephone number (34) or `458 Court,` for Fourth (6); none new; 3,525 regraded or
+reflagged, all Bay, Frost or Clifton marked another street and the residents that follows from it
+(a SURNAME flag drops when its person was on Frost, not Front). Two drafts were measured and
+replaced: telephone words two tokens back dropped "Telephone Co 810 Bway", and the period rule
+dropped `229 B. way`; flagging by count alone marked Malden, Beckman and Chamber.
+
+*The table, smaller.* The finder held 6.9 GB from start-up (DuckDB 5.8 GB; its docstring said
+~2 GB), flat under 200 searches, so no leak. `search.compact_table`: ENUMs for the short text,
+VIRTUAL `record_id` and `crop` (`label` an ENUM): **5,773 -> 2,674 MB**, every value of 15.5M rows
+the same as the Parquet's; searches 1.46 -> 0.73 s median, since the wrapped read now joins on
+volume, leaf and line. A 3 GB `memory_limit` held 3.6 GB but searches ran 3-4x slower; COMPRESS
+saved nothing. Rebuilt: the Parquet and its indexes. Not done: the Hub data and the Space; the
+Bronx label (Trow covers the Bronx after 1898; needs a street-to-borough list); names without a
+surname in Upington 1908.
 
 ## Larger, and the ones that unblock claims
 

@@ -15,7 +15,8 @@ pinned: false
 misreadings included, each with its line image from the Internet Archive. It runs on DuckDB over
 the records Parquet and a word index beside it, with no SQLite. At 15.5M rows (2026-11-04, all
 three tiers), on the laptop held to 2 threads (the free CPU tier's count, the tier first planned for; it now needs PRO, "Hardware" below): it starts in ~8 s and
-~2 GB (the records go into memory), and a search with the resident trace takes 0.9-1.9 s ("100
+2.7 GB (the records go into memory, compacted: "Memory" below), and a search with the resident
+trace takes 0.9-1.9 s ("100
 5th av", 23,633 hits, 3.1 s). The full scan it replaced took 9-14 s on 8 threads (PIPELINE #39).
 `browse/find_address.py` runs this same search, reading the file instead of loading it (~3 s for
 one search).
@@ -55,7 +56,7 @@ translated from the Python ones (`re2`), so the rest never reach Python. All of 
 conditions every match meets, so the hits are the same as a full scan's: checked on 17 addresses
 against the scanning version on 2026-11-04, and on 40 after the shape tests moved into DuckDB. The word counts behind `other_streets` are now rows
 holding the word, the same count the CLI uses (`fts5vocab`'s `doc`), not occurrences. On one of the
-17 that dropped one more spelling as another street: "24 Lef ferts pl" lost two `near` lines on
+17 that dropped one more spelling as another street: a Brooklyn address lost two `near` lines on
 Ferns.
 
 The files:
@@ -120,6 +121,19 @@ and none from a previous search. IA took 10–25 s an image that day, so rows fi
 `https://code.goatcounter.com`), the page loads GoatCounter, which keeps no cookies and nothing
 personal: the page view, and an event per search by its kind (`search`, `search-here`,
 `browse-search`), never the address or words typed, nor the location. Unset, nothing loads.
+
+**Lines with no image.** A line no OCR layer placed (`line_source` model-only in browse.db, the
+Parquet's `standin_box`: 190,999 lines, 88,835 usable) has a stand-in box, so its crop shows some
+other line. Such a line shows "no line image" and a page link without a box, and its CSVs leave
+`line_image` blank (PIPELINE #44).
+
+**Memory.** The records sit in DuckDB in memory, compacted by `search.compact_table`: short text
+of few values (volume, city, borough, publisher, role, scan, label) as ENUMs, and `record_id`,
+`crop` and `label`'s text rebuilt when read (VIRTUAL columns), every value the same as the
+file's. 2,674 MB, from 5,773; with the Browse tab 2.7 GB. The memory stays flat under use: 200
+searches and Browse queries moved DuckDB's count by 0 MB (2026-11-21). A `memory_limit` of 3 GB
+held the old table to 3.6 GB but made searches 3-4x slower, and DuckDB's in-memory COMPRESS
+saved nothing; neither is used.
 
 **Where it is today.** After the lines come up, `where.py` puts a map of the address as it is
 today above them, one per borough with lines found (Manhattan, Brooklyn; not "Elsewhere"). The

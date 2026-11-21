@@ -44,6 +44,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import difflib
 import re
 import sys
 import time
@@ -62,6 +63,21 @@ FOLD = str.maketrans({"i": "1", "l": "1", "I": "1", "|": "1", "!": "1", "]": "1"
 FIELDS = ["raw_line", "address_resolved", "home_address_resolved"]
 LINK_IDS = 150          # record ids per link: a longer URL is past the server's request-line limit
 COMMON_SHARE = 0.25     # a spelling this common relative to the street word is another street
+# A spelling printed after a house number at least this often, and this share as often as the
+# street word itself, is a street of its own: its lines are marked another street, not dropped
+# (real_streets).
+OTHER_MIN, OTHER_SHARE = 500, 0.02
+# Words before a telephone number: "Tel. Call, 137 South" is the South exchange, not a street
+PHONE = frozenset({"tel", "tels", "telephone", "phone", "call"})
+# Classical OCR misreadings, either way: postprocess/copy_guard.py's CONFUSIONS, copied, since this
+# file is deployed alone. A spelling that differs from the street only by these is a misreading
+# however common (Beckman for Beekman, Malden for Maiden), never a street of its own.
+CONFUSIONS = {frozenset(p) for p in [
+    ("e", "c"), ("e", "o"), ("c", "o"), ("a", "o"), ("i", "l"), ("i", "1"), ("l", "1"),
+    ("l", "t"), ("f", "t"), ("0", "o"), ("8", "b"), ("b", "h"), ("h", "k"), ("n", "u"),
+    ("5", "s"), ("rn", "m"), ("ii", "u"), ("li", "h"), ("cl", "d"), ("vv", "w"), ("ri", "n"),
+    ("in", "m"), ("ni", "m"), ("t", "i"), ("6", "b"), ("8", "s"), ("v", "y"),
+    ("f", "s"), ("l", "s"), ("i", "s"), ("j", "s"), ("c", "t"), ("o", "q"), ("a", "u")]}
 DIRECTIONS = {"w": "w", "west": "w", "e": "e", "east": "e", "n": "n", "north": "n", "s": "s",
               "south": "s"}
 
@@ -154,13 +170,16 @@ def street_dist(anchor: str, dist: int) -> int:
 
 
 def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut: int | None = None,
-                 skip=frozenset()):
+                 skip=frozenset(), others=frozenset()):
     """The best reading of number-then-street in `toks` as (grade, how, note, tail) or None;
-    `note` names what makes it another street: another type (av for pl) or direction (E for W);
+    `note` names what makes it another street: another type (av for pl) or direction (E for W),
+    or a spelling in `others` (real_streets: Frost for Front);
     `tail` is the three tokens after the street and its type, where a place marker goes. `cut`
     is where the second of two lines starts: only a reading across it counts (grade wrapped).
     `skip` is spellings that are other streets (other_streets). A direction in the line is
-    optional: "131 110th" may be West 110th."""
+    optional: "131 110th" may be West 110th. A number just after a telephone word (PHONE) is no
+    house number, and a word ending in punctuation is never rejoined with the next ("458 Court,
+    h" is not Fourth)."""
     direction, street = split_direction(words)
     anchor = anchor_of(words)
     k = street.index(anchor)
@@ -185,6 +204,10 @@ def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut
             ngrade = "near"
         else:
             continue
+        before = [clean(t) for t in toks[max(0, i - 2):i]]
+        if before[-1:] and (before[-1] in PHONE or before[-1] == "no" and before[:1] and before[0] in PHONE):
+            continue                    # "Tel. Call, 137 South", "Telephone Call, No. 137"; not
+                                        # "Telephone Co 810 Bway", a firm's address
         start, line_dir = i + 1, ""
         if start + 1 < len(toks) and clean(toks[start]) in DIRECTIONS:
             line_dir = DIRECTIONS[clean(toks[start])]
@@ -193,7 +216,9 @@ def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut
         if j >= len(toks):
             continue
         options = [(clean(toks[j]), j)]
-        if j + 1 < len(toks):
+        # not after punctuation, which ends the word ("458 Court, h"), except the period of one or
+        # two letters: "229 B. way" and "160 Bd. way" are B'way
+        if j + 1 < len(toks) and not re.search(r"[,;:]$|[a-zA-Z]{3}\.$", toks[j]):
             options.append((clean(toks[j]) + clean(toks[j + 1]), j + 1))
         for s, end in options:
             if numbered:
@@ -221,6 +246,7 @@ def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut
             # named (W Broadway); "131 110th st" asks for either side
             other_dir = line_dir and line_dir != direction and (direction or not numbered)
             note = " ".join(x for x in (
+                s.title() if s in others else "",
                 line_dir.upper() if other_dir else "",
                 line_kind if kind and line_kind and line_kind != kind else "") if x)
             after = end + 1 + (1 if line_kind else 0)
@@ -243,21 +269,45 @@ def other_streets(streets: list, anchor: str) -> tuple:
     return kept, [s for s in streets if s not in kept]
 
 
-def best_reading(r, number: str, words: list, kind: str, dist: int, skip=frozenset()):
+def real_streets(streets: list, anchor: str, counts: dict) -> frozenset:
+    """The spellings of [(term, count)] that the directories print as a street of their own:
+    after a house number at least OTHER_MIN times and OTHER_SHARE as often as the street word
+    (`counts`: {term: lines with it after a number}). Frost (2,592) for Front (62,246), Clifton
+    (9,512) for Clinton, Bay (12,184) for Bway. A misreading the model kept is as common (Malden,
+    1,850, for Maiden), so one made only of CONFUSIONS, or of a final s (Chamber for Chambers), is
+    left out; its lines are only marked, never dropped, should one get through."""
+    if ordinal(anchor):
+        return frozenset()
+    floor = max(OTHER_MIN, OTHER_SHARE * counts.get(anchor, 0))
+    return frozenset(t for t, _ in streets if t != anchor and counts.get(t, 0) >= floor
+                     and not misreading(t, anchor))
+
+
+def misreading(spelling: str, anchor: str) -> bool:
+    """True when every difference between the two is a CONFUSIONS pair, or a final s."""
+    if spelling.rstrip("s") == anchor.rstrip("s"):
+        return True
+    return all(frozenset((anchor[i1:i2], spelling[j1:j2])) in CONFUSIONS for op, i1, i2, j1, j2 in
+               difflib.SequenceMatcher(None, anchor, spelling, autojunk=False).get_opcodes()
+               if op != "equal")
+
+
+def best_reading(r, number: str, words: list, kind: str, dist: int, skip=frozenset(),
+                 others=frozenset()):
     """The best grade any of a row's FIELDS gives, as match_tokens returns it, or None."""
     best = None
     for f in FIELDS:
-        m = match_tokens((r[f] or "").split(), number, words, kind, dist, skip=skip)
+        m = match_tokens((r[f] or "").split(), number, words, kind, dist, skip=skip, others=others)
         if m and (best is None or GRADES.index(m[0]) < GRADES.index(best[0])):
             best = m
     return best
 
 
 def read_wrapped(r, next_raw: str, number: str, words: list, kind: str, dist: int,
-                 skip=frozenset()):
+                 skip=frozenset(), others=frozenset()):
     toks = (r["raw_line"] or "").split()
     return match_tokens(toks + (next_raw or "").split(), number, words, kind, dist, cut=len(toks),
-                        skip=skip)
+                        skip=skip, others=others)
 
 
 def links(base: str, ids: list) -> list:
@@ -377,6 +427,25 @@ def self_test():
     assert match_tokens("h 12 De Kalb av".split(), "12", ["de", "kalb"], "av", 1)[0] == "exact"
     assert as_number("h146") == "146" and as_number("lGG") is None and as_number("l4G") == "146"
     assert as_number("hl46") == "146" and m("Cotte J hl46 Berkeley pl")[0] == "number"
+    # the finder spot check, 2026-11-21 (PIPELINE #44)
+    south = lambda s: match_tokens(s.split(), "137", ["south"], "", 2)  # noqa: E731
+    assert south("Tel. Call, 137 South.") is None and south("Telephone Call, No. 137. } SOUTH") is None
+    assert south("Lask Edmund M. cashier, 137 South")[0] == "exact", "a telephone word only just before"
+    assert match_tokens("Smith & Co Tel 123 John, 45 Wall".split(), "45", ["wall"], "", 2)[0] == "exact"
+    assert match_tokens("—Line Telephone Co 810 Bway".split(), "810", ["bway"], "", 2)[0] == "exact", \
+        "a telephone firm's address"
+    assert match_tokens("Arnold George W. auctioneer 170 Bd. way h. 10 Crosby".split(), "170", ["bway"], "", 2)
+    assert match_tokens('" John J. printer, 458 Court, h 1473 Dean'.split(), "458", ["fourth"], "", 2) is None, \
+        "Court, h is not rejoined into courth"
+    assert match_tokens("Brewster Seabury, mer. 161 Broadway, h. 229 B. way".split(), "229", ["bway"], "", 2), \
+        "a letter's period is no word end"
+    frost = match_tokens("McGinn Patrick S. mason, h 37 Frost".split(), "37", ["front"], "", 2, others={"frost"})
+    assert frost[:1] == ("street",) and frost[2] == "Frost"
+    assert real_streets([("front", 9), ("frost", 9), ("frout", 9), ("malden", 9)], "front",
+                        {"front": 62246, "frost": 2592, "frout": 1, "malden": 400}) == {"frost"}
+    assert [misreading(s, a) for s, a in (("beckman", "beekman"), ("malden", "maiden"), ("chamber", "chambers"),
+                                          ("williams", "william"), ("frost", "front"), ("clifton", "clinton"),
+                                          ("bay", "bway"))] == [True] * 4 + [False] * 3
     print("self-test ok")
 
 

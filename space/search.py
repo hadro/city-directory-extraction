@@ -1,7 +1,7 @@
 """
 browse/find_address.py's search in DuckDB over the records Parquet: no SQLite.
 
-The records are held in memory (~5 s at 15.5M rows on 2 threads, ~2 GB), and a word index
+The records are held in memory (~5 s at 15.5M rows, 2.6 GB: load_records), and a word index
 (every word of the three address-bearing columns -> the rows holding it) is read from a Parquet
 beside them, records.words.parquet, which build_parquet.py writes. A search picks the street
 word's spellings and the number's look-alikes from the index's word list, takes the rows holding
@@ -31,8 +31,14 @@ except ImportError:                               # in the repo: browse/find_add
 COLS = ["record_id", "volume", "leaf", "line", "year", "label", "usable", "name_resolved",
         "occupation_role", "raw_line", "address_resolved", "home_address_resolved", "crop", "city",
         "borough"]
-# The Browse tab's columns (browse.py), loaded too when the file has them
-EXTRA_COLS = ["publisher", "role", "scan", "employer", "spouse_name", "printed_page"]
+# The Browse tab's columns (browse.py), loaded too when the file has them; standin_box: the line's
+# box is a stand-in (line_source model-only), so its crop shows another line (PIPELINE #44)
+EXTRA_COLS = ["publisher", "role", "scan", "employer", "spouse_name", "printed_page", "standin_box"]
+# In memory, short text of few values is held as an ENUM (1 byte a row, not 16), and record_id,
+# label and crop are VIRTUAL, rebuilt from the rest when read: 5.7 GB -> 2.6 GB, every value the
+# same (2026-11-21). The 41 crops not in CROP_URL's form are kept whole in crop_other.
+ENUM_COLS = ["volume", "city", "borough", "publisher", "role", "scan", "label"]
+CROP_URL = r"/([0-9]+),([0-9]+),([0-9]+),([0-9]+)/full/([0-9]+)/default\.jpg$"
 PLACES = ["Manhattan", "Brooklyn", "Elsewhere"]
 TRACE_YEARS = 10       # a traced line further than this from every year at the address is left out
 # Place markers as the directories print them after an address, letters only, lowercased: Trow's
@@ -155,12 +161,39 @@ def load_records(con, parquet: str, memory: bool = True, extra=()) -> tuple:
     volumes, fingerprint): the fingerprint ties an index to this order of these record ids."""
     cols = ", ".join(COLS + [c for c in extra if c not in COLS])
     if memory:
-        con.execute(f"CREATE TABLE r AS SELECT {cols} FROM read_parquet({sql_str(parquet)})")
+        compact_table(con, parquet, COLS + [c for c in extra if c not in COLS])
     else:
         con.execute(f"CREATE VIEW r AS SELECT file_row_number AS rowid, {cols} "
                     f"FROM read_parquet({sql_str(parquet)}, file_row_number = true)")
     return con.execute("SELECT count(*), count(DISTINCT volume), "
                        "CAST(bit_xor(hash(rowid, record_id)) AS VARCHAR) FROM r").fetchone()
+
+
+def compact_table(con, parquet: str, cols: list):
+    """The table r of `cols` from the file, in its order, as ENUM_COLS and the VIRTUAL record_id,
+    label and crop make it small (see ENUM_COLS)."""
+    src = f"read_parquet({sql_str(parquet)})"
+    types = {c: t for c, t, *_ in con.execute(f"DESCRIBE SELECT * FROM {src}").fetchall()}
+    for c in ENUM_COLS:
+        if c in cols:
+            con.execute(f"CREATE TYPE {c}_t AS ENUM "
+                        f"(SELECT DISTINCT {c} FROM {src} WHERE {c} IS NOT NULL ORDER BY 1)")
+            types[c] = f"{c}_t"
+    stored = [c for c in cols if c not in ("record_id", "crop")]
+    box = "CAST(volume AS VARCHAR) || '$' || CAST(leaf AS VARCHAR) || '/' || cx || ',' || cy || ',' " \
+          "|| cw || ',' || ch || '/full/' || crot || '/default.jpg'"
+    con.execute(f"""CREATE TABLE r ({', '.join(f'{c} {types[c]}' for c in stored)},
+        cx USMALLINT, cy USMALLINT, cw USMALLINT, ch USMALLINT, crot USMALLINT, crop_other VARCHAR,
+        record_id VARCHAR GENERATED ALWAYS AS
+            (CAST(volume AS VARCHAR) || ':' || CAST(leaf AS VARCHAR) || ':' || CAST(line AS VARCHAR)) VIRTUAL,
+        crop VARCHAR GENERATED ALWAYS AS (CASE WHEN crop_other IS NOT NULL THEN crop_other
+            WHEN cx IS NOT NULL THEN 'https://iiif.archive.org/iiif/' || {box} END) VIRTUAL)""")
+    part = lambda k: f"TRY_CAST(nullif(b.{k}, '') AS USMALLINT)"  # noqa: E731
+    con.execute(f"""INSERT INTO r ({', '.join(stored)}, cx, cy, cw, ch, crot, crop_other)
+        SELECT {', '.join(stored)}, {', '.join(part(k) for k in 'xywh')}, {part('rot')},
+               CASE WHEN crop IS NOT NULL AND nullif(b.x, '') IS NULL THEN crop END
+        FROM (SELECT *, regexp_extract(crop, {sql_str(CROP_URL)}, ['x', 'y', 'w', 'h', 'rot']) AS b
+              FROM {src})""")
 
 
 def write_index(parquet: str, out: str | None = None) -> Path:
@@ -203,6 +236,13 @@ class Records:
         self.rows, self.volumes, fingerprint = load_records(
             self.con, parquet, memory, extra=[c for c in EXTRA_COLS if c in have])
         self.fingerprint = fingerprint
+        self.hit_cols = COLS + [c for c in ("standin_box",) if c in have]     # what a hit carries
+        # each word printed right after a house number, and how often: a street's own count, for
+        # find_address.real_streets (~1 s)
+        self.con.execute(r"""CREATE TABLE streetn AS SELECT w AS term, count(*) AS n FROM (
+            SELECT unnest(regexp_extract_all(lower(coalesce(address_resolved, '') || ' '
+                || coalesce(home_address_resolved, '')), '(?:^|[^a-z0-9])[hr]?[0-9]+[a-z]?[^a-z0-9]+([a-z]+)', 1)) AS w
+            FROM r) GROUP BY w""")
         path = Path(index) if index else index_path(parquet)
         if index_stamp(path) == (self.rows, fingerprint):
             self.con.execute(f"CREATE VIEW words AS SELECT * FROM read_parquet({sql_str(path)})")
@@ -295,11 +335,12 @@ class Records:
             f"SELECT rowid FROM r WHERE rowid IN (SELECT unnest(?)) AND regexp_matches("
             f"lower(coalesce(raw_line, '')), {sql_str(re2(ends_near(number)))}){year_clause(years)}",
             [rids]).fetchall()] if rids else [] for number, _, rids in jobs]
-        nid = "regexp_replace(a.record_id, '[0-9]+$', '') || " \
-              "(TRY_CAST(regexp_extract(a.record_id, '[0-9]+$') AS BIGINT) + 1)"
+        # the next line by record_id (volume:leaf:line), as its three parts: record_id may be a
+        # VIRTUAL column (compact_table), rebuilt for every row a join reads
         rows = {x["rid"]: x for x in self._dicts(
             f"SELECT a.rowid AS rid, {', '.join('a.' + c for c in GRADE_COLS)}, "
-            f"n.raw_line AS next_raw FROM r a JOIN r n ON n.record_id = {nid} "
+            "n.raw_line AS next_raw "
+            "FROM r a JOIN r n ON n.volume = a.volume AND n.leaf = a.leaf AND n.line = a.line + 1 "
             "WHERE a.rowid IN (SELECT unnest(?))", [sorted(set().union(*ends))])}
         return [[rows[i] for i in e if i in rows and (not shape or shape.search(
             f"{rows[i]['raw_line'] or ''} {rows[i]['next_raw'] or ''}".lower()))]
@@ -333,6 +374,10 @@ class Records:
             mark[0] = time.time()
         all_streets, forms, near = self.terms(numbers, anchor, dist)
         all_streets, dropped = fa.other_streets(all_streets, anchor)
+        counts = dict(self.con.execute(
+            f"SELECT term, n FROM streetn WHERE term IN ({quoted([anchor] + [t for t, _ in all_streets])})"
+        ).fetchall()) if re.fullmatch("[a-z0-9]+", anchor) else {}
+        others = fa.real_streets(all_streets, anchor, counts)
         lap("terms")
         # a numbered street's own spelling is never the house number
         streets = {n: [s for s in all_streets if s[0] != n] if fa.ordinal(anchor) else all_streets
@@ -343,20 +388,23 @@ class Records:
         shapes = {n: address_shape(n, words, dist) for n in numbers}
         graded = {n: self.to_grade(rids[n], shapes[n], years) if rids[n] else [] for n in numbers}
         hits = {n: [(best, r) for r in graded[n]
-                    if (best := fa.best_reading(r, n, words, kind, dist, skip))] for n in numbers}
+                    if (best := fa.best_reading(r, n, words, kind, dist, skip, others))] for n in numbers}
         lap("grade")
         found = {n: {r["rid"] for _, r in hits[n]} for n in numbers}
         # the number last, the street on the next line
         wrap = dict(zip(numbers, self.to_read_wrapped([(n, shapes[n], rids[n]) for n in numbers], years)))
         for n in numbers:
+            # Not tested on the next line's layout role: "...h 27" + "Terry David E. photographer"
+            # is no 27 Ferry, but Trow 1922's run-overs are laid out as starts too ("...diamonds
+            # 170" + "Bway R206"), and the rule lost 21 right lines for 5 wrong (PIPELINE #44)
             wrap[n] = [r for r in wrap[n] if r["rid"] not in found[n]]
             for r in wrap[n]:
-                if (best := fa.read_wrapped(r, r["next_raw"], n, words, kind, dist, skip)):
+                if (best := fa.read_wrapped(r, r["next_raw"], n, words, kind, dist, skip, others)):
                     hits[n].append((best, r))
         lap("wrap")
         wanted = sorted({r["rid"] for n in numbers for _, r in hits[n]})
         full = {x.pop("rid"): x for x in self._dicts(
-            f"SELECT rowid AS rid, {', '.join(COLS)} FROM r WHERE rowid IN (SELECT unnest(?))",
+            f"SELECT rowid AS rid, {', '.join(self.hit_cols)} FROM r WHERE rowid IN (SELECT unnest(?))",
             [wanted])} if wanted else {}
         out = []
         for n in numbers:
@@ -452,7 +500,7 @@ class Records:
             if (n := fa.name_of({"name_resolved": name})) in want and lname.startswith(n[0])
         ] if names else []
         by_name = {}
-        for p in self._dicts(f"SELECT {', '.join(COLS)} FROM r WHERE rowid IN (SELECT unnest(?)) "
+        for p in self._dicts(f"SELECT {', '.join(self.hit_cols)} FROM r WHERE rowid IN (SELECT unnest(?)) "
                              "ORDER BY year, volume, leaf, line", [rids]) if rids else []:
             by_name.setdefault(fa.name_of(p), []).append(p)
         out = {}

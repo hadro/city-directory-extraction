@@ -389,14 +389,21 @@ def links(crop: str) -> str:
             f'</button></span>')
 
 
+# A line no OCR layer placed (line_source model-only) has a stand-in box, so its crop shows some
+# other line: no line image, and the page without a box (PIPELINE #44: 88,835 usable lines)
+STANDIN_NOTE = '<span title="The OCR placed no box for this line">no line image</span> · '
+PAGE_ONLY = ('<span class="crop-links"><button type="button" class="crop-page" '
+             'title="the whole page">page</button></span>')
+
+
 def page_view(h: dict) -> str:
     """CROP_JS's data-page for a line with an IA crop: the page's IIIF base, its rotation and the
-    line's box; "" without one."""
+    line's box (none for a stand-in box); "" without one."""
     if not (h.get("crop") or "").startswith("https://iiif.archive.org/iiif/"):
         return ""
     parts = h["crop"].split("/")
     try:
-        box = [int(v) for v in parts[-4].split(",")]
+        box = None if h.get("standin_box") else [int(v) for v in parts[-4].split(",")]
     except ValueError:
         box = None
     return json.dumps({"base": "/".join(parts[:-4]), "rot": parts[-2], "box": box,
@@ -416,7 +423,7 @@ def row_html(h: dict, show_grade: bool = False) -> str:
         badge = f' <span class="flag" title="{e(why)}">{e(label)}</span>' + badge
     grade = f'<span class="flag">{e(h["grade"])}</span> ' if show_grade and h.get("grade") else ""
     img = ""
-    if h.get("crop"):      # LAZY_JS sets src from data-src once on screen, data-fallback on error
+    if h.get("crop") and not h.get("standin_box"):  # LAZY_JS sets src once on screen, fallback on error
         img = (f'<img data-src="{e(resize(h["crop"], ",64", "64,"))}" '
                f'data-fallback="{e(resize(h["crop"], "max", "max"))}" alt="line image">')
     name = h.get("name_resolved") or "(no name read)"
@@ -426,7 +433,8 @@ def row_html(h: dict, show_grade: bool = False) -> str:
     return (f'{row}<td class="y">{h["year"] or ""}</td><td><div class="name">{e(name)}{occ}</div>{img}'
             f'<div class="raw">{e(h["raw_line"] or "")}</div>'
             f'<div class="meta">{grade}{e(h.get("label") or h["volume"])} · {e(h["record_id"])} · '
-            f'{links(h.get("crop"))}{badge}</div></td></tr>')
+            f'{STANDIN_NOTE + PAGE_ONLY if h.get("standin_box") and view else links(h.get("crop"))}'
+            f'{badge}</div></td></tr>')
 
 
 def lines_html(shown_hits: list) -> list:
@@ -458,8 +466,10 @@ def lines_html(shown_hits: list) -> list:
         shown = other[:NEAR_SHOWN]
         out.append(f'<details{" open" if not hits else ""}><summary><b>Another street: '
                    f'{len(other):,}</b>. The same number and name with another direction or type '
-                   f'(E 110th for W 110th, Park av for Park pl): a different street, not a '
-                   f'misreading.</summary><table class="hits">'
+                   f'(E 110th for W 110th, Park av for Park pl), or a street the directories '
+                   f'print in its own right a letter or two off (Frost for Front): most likely a '
+                   f'different street, though a common misreading lands here too (Malden for '
+                   f'Maiden).</summary><table class="hits">'
                    f'{"".join(row_html(h, True) for h in shown)}</table></details>')
     return out
 
@@ -592,6 +602,11 @@ def page_image(crop: str) -> str:
     return f"{m.group(1)}/full/1200,/0/default.jpg" if m else ""
 
 
+def line_image(h: dict) -> str | None:
+    """The line's crop for a CSV, none where its box is a stand-in (STANDIN_NOTE)."""
+    return None if h.get("standin_box") else h.get("crop")
+
+
 def write_csv(address: str, kind: str, columns: list, rows: list) -> str:
     """A CSV of `rows` in a fresh temporary folder (Gradio serves it from there), named after
     the search: 155-franklin_matches.csv."""
@@ -608,12 +623,12 @@ def exports(res: dict, places: list) -> tuple:
     """The matches shown (the place filter applied) and the resident trace, as CSV paths."""
     shown = [h for h in res["hits"] if h["place"] in places]
     matches = [dict(h, place_marker=h["marker"], directory=h.get("label"), matched=h["how"],
-                    line_image=h.get("crop"), page_image=page_image(h.get("crop")))
+                    line_image=line_image(h), page_image=page_image(h.get("crop")))
                for h in shown]
     names = {" ".join(fa.name_of(h)) for h in shown if h["grade"] != "near"}
     # every traced line, the set-aside ones too: `left_out` says why, so a reader can filter
     trace = [dict(p, traced_name=name, directory=p.get("label"), gives_address=p["grade"] or "no",
-                  place_marker=p["marker"], line_image=p.get("crop"),
+                  place_marker=p["marker"], line_image=line_image(p),
                   page_image=page_image(p.get("crop")))
              for name, rows in res["people"].items() if name in names for p in rows]
     columns = MATCH_COLUMNS + (ERA_COLUMNS if "groups" in res else [])
@@ -814,7 +829,9 @@ def browse_row(h: dict, marks: set) -> str:
     # the line image only when asked for (CROP_JS): the row carries its URLs, the slot takes it
     row, crop = "<tr>", ""
     view = page_view(h)
-    if view:
+    if view and h.get("standin_box"):
+        row, crop = f'<tr data-page="{e(view)}">', " · " + STANDIN_NOTE + PAGE_ONLY
+    elif view:
         big = resize(h["crop"], "max", "max")
         row = (f'<tr class="line-crop" data-thumb="{e(resize(h["crop"], ",64", "64,"))}" '
                f'data-big="{e(big)}" data-page="{e(view)}">')
@@ -837,7 +854,7 @@ def browse_html(res: dict) -> str:
     marks = {t for terms in res["spellings"] for t, _ in terms}
     pages = f' · page {res["page"] + 1:,} of {res["pages"]:,}' if res["pages"] > 1 else ""
     toggle = ('<button type="button" class="crop-all">Show all line images</button>'
-              if any(h.get("crop") for h in res["rows"]) else "")
+              if any(h.get("crop") and not h.get("standin_box") for h in res["rows"]) else "")
     out = [f'<p><b>{res["total"]:,} lines</b>{pages} · {res["seconds"]:.1f} s{toggle}</p>']
     if res["spellings"] and any(len(t) != 1 for t in res["spellings"]):
         out.append('<p class="terms">Words searched: ' + "; ".join(
@@ -894,7 +911,7 @@ def browse_csv(*args):
     rows = browser.export(**browse_args(*args))
     if not rows:
         return gr.File(visible=False)
-    rows = [dict(h, label=browser.labels.get(h["volume"], ("",))[0], line_image=h.get("crop"),
+    rows = [dict(h, label=browser.labels.get(h["volume"], ("",))[0], line_image=line_image(h),
                  page_image=page_image(h.get("crop"))) for h in rows]
     cols = [c for c in rows[0] if c != "crop"]
     return gr.File(value=write_csv(args[0] or "all", "lines", cols, rows), visible=True)

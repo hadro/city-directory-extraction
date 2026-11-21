@@ -98,7 +98,8 @@ def main(argv=None) -> int:
                    OR r.root = (SELECT keep_root FROM twice t WHERE t.volume = r.volume))"""
     con.execute(f"""
         COPY (
-          SELECT {cols}, CAST(split_part(r.record_id, ':', 3) AS INTEGER) AS line, v.label
+          SELECT {cols}, CAST(split_part(r.record_id, ':', 3) AS INTEGER) AS line, v.label,
+                 coalesce(r.line_source = 'model-only', false) AS standin_box
           FROM b.records r LEFT JOIN b.volumes v USING (volume)
           WHERE {keep}
           ORDER BY r.year, r.volume, r.leaf, line

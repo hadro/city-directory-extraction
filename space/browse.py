@@ -47,7 +47,7 @@ SORTS = {"directory order": "rowid", "newest first": "year DESC, rowid",
          "name A-Z": "name_resolved NULLS LAST, rowid"}
 SHOW = ["record_id", "year", "label", "volume", "leaf", "line", "printed_page", "role", "usable",
         "name_resolved", "occupation_role", "employer", "address_resolved",
-        "home_address_resolved", "spouse_name", "raw_line", "crop"]
+        "home_address_resolved", "spouse_name", "raw_line", "crop", "standin_box"]
 PAGE = 50
 CSV_MAX = 50_000
 MAX_SPELLINGS = 300       # a word* or a misspelling stands for at most this many words

@@ -324,7 +324,31 @@ document.addEventListener('click', e => {
 });
 </script>
 """
-HEAD = LAZY_JS + CROP_JS + ERA_JS
+# GoatCounter (goatcounter.com: no cookies, nothing personal) when GOATCOUNTER_CODE names a site
+# (the "code" in https://code.goatcounter.com; unset, nothing loads): the page view, and an event
+# per search by its kind, never what was typed. allow_frame: the Space's page holds the app in an
+# iframe, which count.js skips by default; it never counts localhost.
+GOAT = os.environ.get("GOATCOUNTER_CODE", "")
+GOAT_JS = """
+<script data-goatcounter="https://%s.goatcounter.com/count" data-goatcounter-settings='{"allow_frame": true}'
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(() => {
+  const count = path => { try { window.goatcounter.count({path, title: path, event: true}); } catch (e) {} };
+  const hit = (e, sel) => e.target.closest && e.target.closest(sel);
+  document.addEventListener('click', e => {
+    const b = hit(e, '#go, #locate, #b-go');
+    if (b) count({go: 'search', locate: 'search-here', 'b-go': 'browse-search'}[b.id]);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey) return;
+    if (hit(e, '#address')) count('search');
+    else if (hit(e, '#b-query')) count('browse-search');
+  });
+})();
+</script>
+""" % GOAT if re.fullmatch(r"[a-z0-9-]+", GOAT) else ""
+HEAD = LAZY_JS + CROP_JS + ERA_JS + GOAT_JS
 
 records = Records(PARQUET)
 browser = browse.Browser(records, PARQUET)
@@ -885,7 +909,7 @@ with gr.Blocks(title="City directories") as demo:
             "a misspelled street, a number in look-alike characters, or an address split across "
             "two lines. Each line shows its image from the Internet Archive scan, to check against.")
         # On a phone in Manhattan or Brooklyn: the building in front of you (here.py)
-        locate = gr.Button("📍 Search where I'm standing")
+        locate = gr.Button("📍 Search where I'm standing", elem_id="locate")
         gr.HTML('<p class="terms">Asks your browser for your location, finds the nearest '
                 'buildings with NYC GeoSearch (the city\'s address lookup), and searches the '
                 'nearest one. This page keeps nothing.</p>')
@@ -960,7 +984,7 @@ with gr.Blocks(title="City directories") as demo:
             "reads as a directory entry with a name.")
         with gr.Row():
             b_query = gr.Textbox(label="Search", placeholder="smith grocer", scale=3,
-                                 info="Every word must be in the line.")
+                                 info="Every word must be in the line.", elem_id="b-query")
             b_in = gr.Dropdown(list(browser.in_columns), value="any column", label="Search in",
                                scale=1)
             b_dist = gr.Radio([("exact", 0), ("1 letter off", 1), ("2 letters off", 2)], value=0,
@@ -973,7 +997,7 @@ with gr.Blocks(title="City directories") as demo:
             b_usable = gr.Checkbox(label="Usable lines only", value=True)
             b_sort = gr.Dropdown(list(browse.SORTS), value="directory order", label="Order")
         with gr.Row():
-            b_go = gr.Button("Search", variant="primary")
+            b_go = gr.Button("Search", variant="primary", elem_id="b-go")
             b_clear = gr.Button("Clear")
         start = browser.browse(usable=True)      # the facets' first counts, as b_usable starts
         with gr.Row():

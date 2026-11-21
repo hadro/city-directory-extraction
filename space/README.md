@@ -116,6 +116,11 @@ request IA leaves hanging frees its slot after 15 s. The context link and the pa
 Browse tab's, with the line's box drawn on the page) fetch only when clicked. Measured in headless Chrome on 2026-11-01: no image in a closed section was requested,
 and none from a previous search. IA took 10–25 s an image that day, so rows fill in slowly.
 
+**Analytics.** With `GOATCOUNTER_CODE` set (a Space variable: the `code` of
+`https://code.goatcounter.com`), the page loads GoatCounter, which keeps no cookies and nothing
+personal: the page view, and an event per search by its kind (`search`, `search-here`,
+`browse-search`), never the address or words typed, nor the location. Unset, nothing loads.
+
 **Where it is today.** After the lines come up, `where.py` puts a map of the address as it is
 today above them, one per borough with lines found (Manhattan, Brooklyn; not "Elsewhere"). The
 point comes from NYC GeoSearch (NYC Planning Labs, open data, no key), and the map is an

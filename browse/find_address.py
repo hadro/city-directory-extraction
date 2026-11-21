@@ -169,6 +169,21 @@ def street_dist(anchor: str, dist: int) -> int:
     return min(dist, 1 if len(anchor) < 8 else 2 if len(anchor) < 12 else 3)
 
 
+def after_phone(toks: list, i: int) -> bool:
+    """Is token i a telephone number: right after a telephone word, or after `No.` after one
+    ("Tel. Call, 137 South", "Telephone Call, No. 137"), but not "Telephone Co 810 Bway", a firm's
+    address?"""
+    before = [re.sub(r"[^a-z0-9]", "", t.lower()) for t in toks[max(0, i - 2):i]]
+    return bool(before) and (before[-1] in PHONE or before[-1] == "no" and len(before) == 2
+                             and before[0] in PHONE)
+
+
+def phone_numbers(raw: str) -> set:
+    """The numbers a line prints as telephone numbers (after_phone), as as_number reads them."""
+    toks = (raw or "").split()
+    return {n for i, t in enumerate(toks) if after_phone(toks, i) and (n := as_number(t))}
+
+
 def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut: int | None = None,
                  skip=frozenset(), others=frozenset()):
     """The best reading of number-then-street in `toks` as (grade, how, note, tail) or None;
@@ -204,10 +219,8 @@ def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut
             ngrade = "near"
         else:
             continue
-        before = [clean(t) for t in toks[max(0, i - 2):i]]
-        if before[-1:] and (before[-1] in PHONE or before[-1] == "no" and before[:1] and before[0] in PHONE):
-            continue                    # "Tel. Call, 137 South", "Telephone Call, No. 137"; not
-                                        # "Telephone Co 810 Bway", a firm's address
+        if after_phone(toks, i):
+            continue
         start, line_dir = i + 1, ""
         if start + 1 < len(toks) and clean(toks[start]) in DIRECTIONS:
             line_dir = DIRECTIONS[clean(toks[start])]
@@ -294,10 +307,14 @@ def misreading(spelling: str, anchor: str) -> bool:
 
 def best_reading(r, number: str, words: list, kind: str, dist: int, skip=frozenset(),
                  others=frozenset()):
-    """The best grade any of a row's FIELDS gives, as match_tokens returns it, or None."""
-    best = None
+    """The best grade any of a row's FIELDS gives, as match_tokens returns it, or None. A number
+    the line prints as a telephone number counts in no field: the model copies "Tel. Call, 137
+    South." into the address as "137 South" (232 lines of 137 South alone)."""
+    best, phones = None, phone_numbers(r["raw_line"])
     for f in FIELDS:
         m = match_tokens((r[f] or "").split(), number, words, kind, dist, skip=skip, others=others)
+        if m and f != "raw_line" and as_number(m[1].split()[0]) in phones:
+            continue
         if m and (best is None or GRADES.index(m[0]) < GRADES.index(best[0])):
             best = m
     return best
@@ -431,6 +448,10 @@ def self_test():
     south = lambda s: match_tokens(s.split(), "137", ["south"], "", 2)  # noqa: E731
     assert south("Tel. Call, 137 South.") is None and south("Telephone Call, No. 137. } SOUTH") is None
     assert south("Lask Edmund M. cashier, 137 South")[0] == "exact", "a telephone word only just before"
+    tel = {"raw_line": "H. SCHENCK, Prop. Tel. Call, 137 South.", "address_resolved": "137 South",
+           "home_address_resolved": ""}
+    assert best_reading(tel, "137", ["south"], "", 2) is None, "nor where the model copied it to an address"
+    assert best_reading(dict(tel, raw_line="Smith J 137 South, Tel. 2304 Broad"), "137", ["south"], "", 2)
     assert match_tokens("Smith & Co Tel 123 John, 45 Wall".split(), "45", ["wall"], "", 2)[0] == "exact"
     assert match_tokens("—Line Telephone Co 810 Bway".split(), "810", ["bway"], "", 2)[0] == "exact", \
         "a telephone firm's address"

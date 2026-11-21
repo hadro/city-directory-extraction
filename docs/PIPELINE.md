@@ -3943,6 +3943,40 @@ telephone number counts in no field (`phone_numbers`, lab `bcb4af6`): on the 48 
 lines gone, every one a telephone number ("Tel. Call, N South", "Telephone, N Bay Ridge"), none
 new. Live after it: "137 South" 1 exact line, a real one; "37 Front" 19 street lines flagged Frost.
 
+**46. The finder: the Bronx, a typed place, split fractions, one edition's label; Upington's lost
+marks measured. DONE 2026-11-21 (asked by hadro, after #44's spot check).**
+
+*The Bronx.* Trow's lists the Bronx unmarked from 1874 (the West Bronx joined the city then, the
+East in 1895), and the finder had no Bronx: 565 Courtlandt av and 594 Prospect av were Manhattan's,
+and the map looked there. `space/boroughs.py` keys NYC's street centerline (NYC Open Data
+`inkn-q76z`, Manhattan's and the Bronx's segments, fetched 2026-11-21; 3,194 street names, with
+their house-number runs, in `space/streets_mn_bx.csv`) the way `find_address.parse` reads an
+address. A line placed in Manhattan (no marker, or only "N. Y."), from 1874, goes to the Bronx when
+the street's span of numbers there reaches its number and Manhattan's does not. A place `Bronx`
+joins the boxes and the maps (`where.MAPPED`); the badge says why. Two drafts measured and
+replaced: a name only the Bronx has decided without the number, and Manhattan's 6th av went to the
+Bronx (776 of 300,000 sampled lines: the city lists it as Avenue of the Americas, and the Bronx has
+a lane "6 AVE" numbered 30131-30134); the runs, not the span, decided, and E 150 st's runs leave
+405-745 to segments with no numbers. Kept: runs from 10000 up are dropped (Third av 40023). In a
+sample of 300,000 usable lines of New York directories from 1874, the share sent to the Bronx:
+0.3% (1870s), 6.8% (1900s), 9.5% (1910s), 13.2% (1922); the commonest streets all the Bronx's (3d
+av past 2381, Brook av, Prospect av, St Ann's av, Webster av, Bathgate av, E 135th-139th past
+Manhattan's numbers). Not done: here.py's "where I'm standing" still covers Manhattan and
+Brooklyn only (its tax-lot code is theirs).
+
+*Also.* A place typed after the street ("229 B'way N.Y.", "Bklyn") picks the places (`split_place`;
+"N. Y." is Manhattan and the Bronx; "12 Flushing" stays a street). A split fraction (`81 1 2
+Harman`, 81 1/2) is neither 1 nor 2 Harman: two more lines of the 50 addresses went, both such
+(`115 1 2 Chamber`, `34 1 2 Wall`). `longworthsameric3818long` is "1813/14 Longworth" (its title page
+reads "for the year of our Lord 1814"; the catalog had 1813, as for the other copy).
+
+*Upington 1906-1908, measured, not fixed.* The three BPL volumes lost the ditto mark on 10-15% of
+lines (51-58% of lines open on a mark, against 66-70% in 1902-1904 and 1909), and 5.5-5.9% of their
+usable names open on a given name (8,663-9,257 a volume) against 2.1% around them: some 16,000
+names with no surname. The given names there (Harry, Thomas) are surnames too, and a whole run of
+marks goes at once, so the order rule has no marked neighbour. A carry rule for volumes that lose
+their marks could take it; not built while another session reworks the layout role.
+
 ## Larger, and the ones that unblock claims
 
 **10. A whole-volume gold slice.** Hand-label ~200 lines sampled across one volume's *listing*

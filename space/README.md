@@ -78,7 +78,7 @@ The files:
 - **`here.py`:** the buildings where you're standing (below). Run it directly with a point:
   `uv run --with duckdb==2.0.0 python space/here.py 40.78002 -73.97748`.
 
-**Where an address is.** The "Where the address is" boxes (Manhattan, Brooklyn, Elsewhere) filter
+**Where an address is.** The "Where the address is" boxes (Manhattan, Brooklyn, Bronx, Elsewhere) filter
 on each line's own place, not its directory's. A marker printed right after the matched street
 decides it: Trow's prints Brooklyn homes as "h 217 Berkeley pl Bklyn", and Brooklyn's
 directories print New York addresses as "107 Fulton, N. Y." or "Mhtn" (`MARKERS` in `search.py`,
@@ -89,6 +89,16 @@ York's, which before 1898 was the City of New York. Each line's badge says which
 decided. Where a directory left the marker out, or the OCR lost it, the line goes to the
 directory's city: 2 Trow's lines for one Brooklyn street show as Manhattan.
 "45 Fulton" splits 2,318 Brooklyn / 1,711 Manhattan / 15 elsewhere.
+
+**The Bronx.** The West Bronx joined the city in 1874 and the East Bronx in 1895, and Trow's lists
+their people unmarked, so a New York directory's line went to Manhattan whatever its street. From
+1874, such a line (or one marked only "N. Y.") goes to the Bronx when the street's house numbers
+there reach its number today and Manhattan's do not (`boroughs.py`, from NYC's street centerline:
+`streets_mn_bx.csv`; Third av at 2900 is the Bronx's, at 1200 Manhattan's; Courtlandt av is the
+Bronx's only). A street renamed or gone since decides nothing, nor does a number past today's
+range. In a sample of 300,000 Trow lines, 6.8% of the 1900s addresses went to the Bronx, 9.5% of
+the 1910s, 13.2% of 1922's (PIPELINE #46). A place typed after the street ("229 B'way N.Y.",
+"62 Euclid av Bklyn") picks the places to show; "N. Y." means Manhattan and the Bronx.
 
 **Downloads.** After a search, "Download the matches" gives every line found as a CSV, near
 misses included (the page shows at most 300 of those), with the place filter applied: grade,
@@ -136,7 +146,7 @@ held the old table to 3.6 GB but made searches 3-4x slower, and DuckDB's in-memo
 saved nothing; neither is used.
 
 **Where it is today.** After the lines come up, `where.py` puts a map of the address as it is
-today above them, one per borough with lines found (Manhattan, Brooklyn; not "Elsewhere"). The
+today above them, one per borough with lines found (Manhattan, Brooklyn, Bronx; not "Elsewhere"). The
 point comes from NYC GeoSearch (NYC Planning Labs, open data, no key), and the map is an
 OpenStreetMap embed. Each map carries the caveat that streets were renumbered, renamed and cut
 through, so an old line's building may not be the one pinned. A map is pinned only when

@@ -29,7 +29,7 @@ import browse
 import eras
 import here
 import where
-from search import PLACES, TRACE_YEARS, Records, fa, index_path
+from search import PLACES, TRACE_YEARS, Records, fa, index_path, split_place
 
 HERE = Path(__file__).resolve().parent
 # deployed, the records sit beside this file; in the repo, build_parquet.py's output
@@ -418,7 +418,9 @@ def row_html(h: dict, show_grade: bool = False) -> str:
     if flag.startswith("OTHER STREET"):
         badge = f' <span class="flag">{e(flag[len("OTHER STREET "):].strip("()"))}</span>'
     if h.get("place"):     # how it was decided: the line's marker, or the directory's own place
-        why = f"marked {h['marker']}" if h["marker"] else "no marker: the directory's own place"
+        why = (f"marked {h['marker']}" if h["marker"] else
+               "no marker, and only the Bronx has this street today (NYC's street centerline)"
+               if h.get("place_by") == "street" else "no marker: the directory's own place")
         label = h["place"] + (f" · {h['marker']}" if h["marker"] else "")
         badge = f' <span class="flag" title="{e(why)}">{e(label)}</span>' + badge
     grade = f'<span class="flag">{e(h["grade"])}</span> ' if show_grade and h.get("grade") else ""
@@ -551,7 +553,7 @@ def where_html(res: dict | None, places: list) -> str:
         return ""
     e = html.escape
     out = []
-    for w in where.locate(res, places or []):
+    for w in where.locate(res, res.get("places") or places or []):
         named = w["label"].split(",")[0].title() if "lat" in w else w["query"]   # GeoSearch's own
         head = f'<p><b>{e(named)}, {e(w["place"])}, today</b></p>'
         if "error" in w:
@@ -642,6 +644,13 @@ def search(address: str, dist: int, people: bool, places: list, narrow: bool = T
     hide = gr.DownloadButton(visible=False)
     if not (address or "").strip():
         return "", hide, hide, None
+    # a place typed after the street ("229 B'way N.Y.") narrows the places, not the street
+    address, named = split_place(address.strip())
+    said = ""
+    if named:
+        places = [p for p in (places or []) if p in named] or named
+        said = (f'<p class="terms">Searched {html.escape(address)} in {" and ".join(places)}, the '
+                f'place typed after it.</p>')
     try:
         # Brooklyn's old numbers only where Brooklyn is searched (eras.py: None where it has none)
         plan = eras.forms(CROSSWALK, address.strip()) if CROSSWALK and "Brooklyn" in (places or []) \
@@ -650,11 +659,11 @@ def search(address: str, dist: int, people: bool, places: list, narrow: bool = T
     except SystemExit as err:                     # find_address.parse's message for a bad address
         return f"<p>{html.escape(str(err))}</p>", hide, hide, None
     matches, trace = exports(res, places or [])
-    return (render(res, places or [], narrow),
+    return (said + render(res, places or [], narrow),
             gr.DownloadButton(value=matches, visible=bool(matches)),
             gr.DownloadButton(value=trace, visible=bool(trace)),
             # a typed range has no address to put on a map
-            None if plan and plan.get("range") else {"address": res["address"], "hits": [
+            None if plan and plan.get("range") else {"address": res["address"], "places": places, "hits": [
                 {k: h.get(k) for k in ("place", "grade", "flag", "how", "year", *fa.FIELDS)}
                 for h in res["hits"]]})
 
@@ -950,7 +959,8 @@ with gr.Blocks(title="City directories") as demo:
             info="A place printed after the address decides (Bklyn, Mhtn, N. Y., N J); without one, "
                  "it is the directory's own city. Trow's lists Brooklyn homes marked Bklyn; Brooklyn's "
                  "directories mark New York addresses N. Y. or Mhtn. Before 1898 \"Manhattan\" is the "
-                 "City of New York.")
+                 "City of New York. A New York directory's line on a street only the Bronx has today "
+                 "is the Bronx's, from 1874. A place typed after the street (N.Y., Bklyn) picks it.")
         go = gr.Button("Search", variant="primary", elem_id="go")
         # 155 Franklin: 20 lines 1845-1912, and Petzholt's laundry at 165 in 1906, 155 after.
         # 62 Euclid av: "Euelid" (1912), and Keiser August at "02 Euclid av" (1906), 62 elsewhere.

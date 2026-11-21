@@ -208,6 +208,9 @@ def match_tokens(toks: list, number: str, words: list, kind: str, dist: int, cut
         n = as_number(tok)
         if n is None:
             continue
+        if (tok == "1" and i > 0 and as_number(toks[i - 1]) and toks[i + 1:i + 2] in (["2"], ["2,"])
+                or tok.rstrip(",") == "2" and i > 1 and toks[i - 1] == "1" and as_number(toks[i - 2])):
+            continue                    # "81 1 2 Harman": 81½ Harman, neither 1 nor 2 Harman
         raw = tok.strip(".:;,'\"()")
         if raw[:1] in ("h", "r") and raw[1:].translate(FOLD).isdigit():
             raw = raw[1:]
@@ -460,6 +463,9 @@ def self_test():
         "Court, h is not rejoined into courth"
     assert match_tokens("Brewster Seabury, mer. 161 Broadway, h. 229 B. way".split(), "229", ["bway"], "", 2), \
         "a letter's period is no word end"
+    assert match_tokens("Hughes Robert, caulker 81 1 2 Harman".split(), "1", ["harman"], "", 2) is None, \
+        "81 1 2 is 81 and a half"
+    assert match_tokens("Ludlam Stephen, city surveyor 1 Harman".split(), "1", ["harman"], "", 2)[0] == "exact"
     frost = match_tokens("McGinn Patrick S. mason, h 37 Frost".split(), "37", ["front"], "", 2, others={"frost"})
     assert frost[:1] == ("street",) and frost[2] == "Frost"
     assert real_streets([("front", 9), ("frost", 9), ("frout", 9), ("malden", 9)], "front",

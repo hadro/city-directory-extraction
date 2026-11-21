@@ -22,6 +22,8 @@ from pathlib import Path
 
 import duckdb
 
+import boroughs
+
 try:
     import find_address as fa                     # deployed: copied in beside this file
 except ImportError:                               # in the repo: browse/find_address.py
@@ -39,7 +41,7 @@ EXTRA_COLS = ["publisher", "role", "scan", "employer", "spouse_name", "printed_p
 # same (2026-11-21). The 41 crops not in CROP_URL's form are kept whole in crop_other.
 ENUM_COLS = ["volume", "city", "borough", "publisher", "role", "scan", "label"]
 CROP_URL = r"/([0-9]+),([0-9]+),([0-9]+),([0-9]+)/full/([0-9]+)/default\.jpg$"
-PLACES = ["Manhattan", "Brooklyn", "Elsewhere"]
+PLACES = ["Manhattan", "Brooklyn", "Bronx", "Elsewhere"]
 TRACE_YEARS = 10       # a traced line further than this from every year at the address is left out
 # Place markers as the directories print them after an address, letters only, lowercased: Trow's
 # (Manhattan) "h 217 Berkeley pl Bklyn", a Brooklyn directory's "107 Fulton, N. Y.". OCR forms
@@ -48,11 +50,32 @@ MARKERS = {
     "Brooklyn": re.compile(r"[be]k?l[yi]?n|[be]kn|bk[yi]n|bklyn\w*|brklyn|brooklyn|wmsburgh?"
                            r"|williamsburgh?|wburgh|wmsbg|bkiyvo"),
     "Manhattan": re.compile(r"mhtn|mhta|mhn|manh|manhattan|ny|newyork|nyc"),
-    "Elsewhere": re.compile(r"nj|li|si|lic|jerseycity|jc|hoboken|newark|bronx|queens|flush(ing)?"
+    "Bronx": re.compile(r"bronx|bx|brx"),
+    "Elsewhere": re.compile(r"nj|li|si|lic|jerseycity|jc|hoboken|newark|queens|flush(ing)?"
                             r"|jamaica|astoria|yonkers|statenisland|stapleton|tompkinsville"
                             r"|newbrighton|paterson|chicago|boston|phila(delphia)?|baltimore"
                             r"|buffalo|albany|montreal|london|paris"),
 }
+# A marker that says Manhattan itself; "N. Y." is the City of New York, the Bronx too after 1874
+SAYS_MANHATTAN = re.compile(r"mhtn|mhta|mhn|manh|manhattan")
+
+
+def split_place(address: str) -> tuple:
+    """(the address, the places it names) from a typed address that ends on a place marker:
+    "229 B'way N.Y." -> ("229 B'way", ["Manhattan", "Bronx"]), "62 Euclid av Bklyn" -> ("62 Euclid
+    av", ["Brooklyn"]); (address, None) without one. A number and one street word always stay
+    ("12 Flushing" is a street)."""
+    toks = address.split()
+    for k in (2, 1):
+        if len(toks) > k + 1:
+            cand = re.sub(r"[^a-z]", "", "".join(toks[-k:]).lower())
+            for place, pat in MARKERS.items():
+                if cand and pat.fullmatch(cand):
+                    city = place == "Manhattan" and not SAYS_MANHATTAN.fullmatch(cand)
+                    return " ".join(toks[:-k]), [place] + (["Bronx"] if city else [])
+    return address, None
+
+
 TEXT = "lower(coalesce(raw_line, '') || ' ' || coalesce(address_resolved, '') || ' ' " \
        "|| coalesce(home_address_resolved, ''))"
 WORDS = f"regexp_split_to_array({TEXT}, '[^a-z0-9]+')"
@@ -237,6 +260,7 @@ class Records:
             self.con, parquet, memory, extra=[c for c in EXTRA_COLS if c in have])
         self.fingerprint = fingerprint
         self.hit_cols = COLS + [c for c in ("standin_box",) if c in have]     # what a hit carries
+        self.streets = boroughs.Streets()     # today's Manhattan and Bronx streets, for place_by
         # each word printed right after a house number, and how often: a street's own count, for
         # find_address.real_streets (~1 s)
         self.con.execute(r"""CREATE TABLE streetn AS SELECT w AS term, count(*) AS n FROM (
@@ -378,6 +402,7 @@ class Records:
             f"SELECT term, n FROM streetn WHERE term IN ({quoted([anchor] + [t for t, _ in all_streets])})"
         ).fetchall()) if re.fullmatch("[a-z0-9]+", anchor) else {}
         others = fa.real_streets(all_streets, anchor, counts)
+        bronx = {n: self.streets.bronx(n, words, kind) for n in numbers}
         lap("terms")
         # a numbered street's own spelling is never the house number
         streets = {n: [s for s in all_streets if s[0] != n] if fa.ordinal(anchor) else all_streets
@@ -413,8 +438,13 @@ class Records:
             lines = []
             for (grade, how, note, tail), r in mine:
                 place, marker = place_of(tail, r)
+                by = ""
+                # a New York directory's line on a street only the Bronx has today (boroughs.py)
+                if place == "Manhattan" and bronx[n] and (r["year"] or 0) >= boroughs.BRONX_FROM \
+                        and not SAYS_MANHATTAN.fullmatch(re.sub(r"[^a-z]", "", marker.lower())):
+                    place, by = "Bronx", "street"
                 lines.append(dict(r, grade=grade, how=how, flag=fa.flag_of(grade, note, r, at),
-                                  place=place, marker=marker))
+                                  place=place, marker=marker, place_by=by))
             lines.sort(key=lambda h: (fa.GRADES.index(h["grade"]), h["year"] or 0, h["volume"],
                                       h["leaf"], h["line"]))
             out.append({"address": address, "number": n, "anchor": anchor, "kind": kind,

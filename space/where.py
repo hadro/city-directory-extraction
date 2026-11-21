@@ -41,7 +41,7 @@ KINDS = {"st": "Street", "av": "Avenue", "pl": "Place", "rd": "Road", "ro": "Roa
          "co": "Court", "sq": "Square", "te": "Terrace", "al": "Alley", "la": "Lane", "dr": "Drive",
          "bl": "Boulevard"}
 DIRS = {"w": "West", "e": "East", "n": "North", "s": "South"}
-MAPPED = ("Manhattan", "Brooklyn")       # "Elsewhere" is anywhere from Jersey City to London
+MAPPED = ("Manhattan", "Brooklyn", "Bronx")   # "Elsewhere" is anywhere from Jersey City to London
 
 
 def fetch(url: str) -> dict:

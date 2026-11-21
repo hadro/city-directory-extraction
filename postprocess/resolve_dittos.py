@@ -577,6 +577,75 @@ def street_runover(raw_line: str, sur: str) -> bool:
     return len(toks) > k and toks[k].rstrip(".,;") in STREET_WORDS
 
 
+# A LINE THAT CONTINUES THE ENTRY ABOVE (#43). Trow 1915-1922 prints a firm's officers after it,
+# and a wrapped officer line opens on a given name: under `" Woven Label Mfg Co Inc (N Y)`,
+# `Maurice B Ripin pres, Seymour H` set the carry, and the 20 lines of the "New York &" block
+# below it came out "Maurice Argentine S", "Maurice E R". An officer is a given name, initials, a
+# word that is no given name, then a title; a surname line has a given name or an initial before
+# its title (`Ripin Maurice B pres`), and a comma after its name (`Frank Mathias, agt.`, Brooklyn).
+# Also a first word that closes a clause (`Pres;`, `Sec;`: an officer list run over). A word
+# closing a parenthesis is different: `Alpert) woolens 43 Delancey` ends the partners of a firm in
+# the Alpert block, "(Herman Alpert, Jennie Arnow)", so it still sets the carry, without its `)`.
+# Not `Cohen:` (1897BPL's misread comma, a real entry).
+OFFICER = re.compile(r"^(?P<given>[A-Z][a-z]+)(?:\s+[A-Z]\.?)*\s+(?P<sur>[A-Z][a-z'’]+)\s+(?i:pres|sec"
+                     r"|treas|v-p|vice-pres|mgr|sec-treas|pres-treas|supt|chmn|genl|gen|asst|agt|mngr"
+                     r"|dir)\b")
+CLOSES = re.compile(r"[A-Za-z][\w'’.-]*;")
+CLOSED = re.compile(r"(?P<word>[A-Za-z][\w'’.-]*)\),?")
+
+
+def continues_entry(raw_line: str, given) -> bool:
+    """True for an officer line or a first word closing `;`; `given` is given_harvest(3), the
+    loose list (Maurice is seen 16 times, Marcus 12)."""
+    toks = (raw_line or "").split()
+    if toks and CLOSES.fullmatch(toks[0]):
+        return True
+    m = OFFICER.match(raw_line or "")
+    return bool(m) and _given(m["given"], given) and not _given(m["sur"], given)
+
+
+# A FIRM BLOCK UNDER A TWO-WORD NAME (#43). Trow's "New York" block prints its ditto for both
+# words: under `NEW YORK & ALBANY LIGHTERAGE CO`, `" & E R Ferry Co` is New York & E R Ferry Co
+# (Trow 1922/23 p2 p. 1328, read on the page), and the carry, one word, gave "New" at best. The lead
+# is kept BESIDE the surname carry and given only to a ditto on an N page whose own name, the
+# capitalised words it opens on, is a firm's (FIRM_WORDS; a person's `" Jas B sec-treas
+# Nightingale Co` names an employer); not to one that prints the lead's second word. Only New
+# York: Long Island (845 dittos) and United States are as common, but in Brooklyn 1910 `" States
+# Steam Laundry` under United States Fire Ins Co shows the mark standing for United alone, and
+# "East River" broke the East block; none of them was read on a page.
+FIRM_LEADS = re.compile(r"^(?i:new york)\b")
+FIRM_WORDS = re.compile(r"\b(?:Co|Cos|Corp|Corporation|Company|Inc|Assn|Association|Ltd|Bank|"
+                        r"Society|Club|Exchange|Lines?|R ?R|Railway|Railroad|Laboratories|Works|"
+                        r"Mfg|Agency|Hotel|Press)\b|\((?:N ?Y|N ?J|RTN|R ?T ?N|Del|Me|Pa|Conn|Mass|"
+                        r"Ill|Va|W ?Va|Md|Ohio)\)")
+
+
+def firm_lead(raw_line: str) -> str | None:
+    """`New York` from `NEW YORK & ALBANY LIGHTERAGE CO` or `New York Wood Co`, else None."""
+    m = FIRM_LEADS.match(raw_line or "")
+    return m.group(0).title() if m else None
+
+
+def next_block(sur: str, lead: str) -> bool:
+    """Does a line whose surname is `sur` end the firm `lead`? One under the lead's own letter
+    does: it may open a block (`Newark`; `National` after a New York advertisement on a Na page,
+    Trow 1908), so `Nassau,` (an advertiser's run-over in the block) ends it too. One under another
+    letter is noise the leaf's letters let through (`Madison Sq 3459;`, `Tel Gramercy 3163`,
+    `Mary`), and the lead holds across it."""
+    return sur[:1].lower() == lead[:1].lower()
+
+
+def firm_ditto(words: list, lead: str) -> bool:
+    """Does a ditto line whose words after the mark are `words` take the two-word `lead`? Its name
+    is the run of words it opens on that start with a capital, a digit or `&`, and the two after
+    (a `(N Y)`); a person's stops at the occupation (`Jas B sec-treas ...`)."""
+    if not words or words[0] == lead.split()[1] or [w.strip(".") for w in words[:2]] == ["N", "Y"]:
+        return False                       # it prints York itself (`" N Y & Bklyn Transfer Co`)
+    k = next((j for j, w in enumerate(words) if not (w[:1].isupper() or w[:1].isdigit() or w[:1] == "&")),
+             len(words))
+    return bool(FIRM_WORDS.search(" ".join(words[:k + 2])))
+
+
 # THE ORDER OF A BLOCK'S GIVEN NAMES (#35, batch 2). A block prints its people sorted by given
 # name, so a line can be read two ways and the order says which: as a ditto (its first word a given
 # name) or as a new surname (its SECOND word the given name). `Bernard J lawyer` between `Benj H` and
@@ -673,7 +742,7 @@ def can_set_carry(sur: str, leaf, ranges, given=frozenset()) -> bool:
 
 def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), given=frozenset(),
                        lone=False, prefixed=False, streets=False, order=False,
-                       harvest=frozenset()):
+                       harvest=frozenset(), runovers=False, leads=False):
     """Sequential surname carry over `rows` = [(leaf, raw_line), ...] in reading order.
 
     `glued` is the per-volume set of marks printed without a space (Trow's `-`), empty by default
@@ -717,6 +786,13 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
     order; and a ditto-led line whose word after the mark is no given name, breaks the order as a
     ditto and keeps it as a surname line, sets the carry (mark_spurious: `" Ulmer A liquors`).
 
+    `runovers` (default off) makes a line that continues the entry above (continues_entry: a
+    firm's officers, `Maurice B Ripin pres`; `Macher)`) transparent, as `streets` does a street;
+    `leads` keeps a firm block's two-word name (firm_lead: `New York`) beside the carry, set by a
+    line that sets the carry or by an all-capitals firm line (`NEW YORK & ALBANY LIGHTERAGE CO`,
+    which never sets the carry), and gives it to the dittos on the lead's pages that are firms
+    (firm_ditto), until a line under its letter sets the carry (next_block) (#43).
+
     Flags, any of which may be set together:
       cross_leaf      the antecedent came from a previous leaf -- a page boundary was crossed
       letter_conflict the carried surname disagrees with this leaf's own modal letter, on a leaf
@@ -735,6 +811,7 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
     ranges = leaf_letter_ranges(rows) if (strict or markers) else {}
     heads = heads or {}
     prev, prev_leaf, prev_header = None, None, None
+    firm, firm_row = None, None                  # `leads`: the two-word name beside the carry
     if lone and rows:
         lone = sum(is_ditto_lead(raw, glued) for _l, raw in rows) / len(rows) >= LONE_MIN_DITTO_SHARE
     gkey = []                                    # each row's given name, as a sort key, or None
@@ -742,6 +819,8 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
         # only where blocks print given names under a ditto: the early books sort `Martin
         # Sheldon`, `Lewis Reuben` as surname lines, the same shape (LONE_MIN_DITTO_SHARE)
         order = sum(is_ditto_lead(raw, glued) for _l, raw in rows) / len(rows) >= LONE_MIN_DITTO_SHARE
+        loose = given_harvest(3)
+    if runovers:
         loose = given_harvest(3)
     if order:
         for _l, raw in rows:
@@ -760,20 +839,25 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
         return None
 
     def carried(leaf, raw, lead, extra=()):
-        """A row that takes the carry (prev is set)."""
-        flags = ["cross_leaf"] if prev_leaf != leaf else []
+        """A row that takes the carry (prev or, for a firm, the firm lead, is set)."""
         m = modal.get(leaf)
-        if m and not m[1] and prev[0].upper() != m[0]:
+        use_firm = (bool(firm) and (not m or m[0] == firm[0])         # on the block's own pages
+                    and firm_ditto(_words_after_mark(raw, glued), firm))
+        res = firm if use_firm else prev
+        flags = ["cross_leaf"] if prev_leaf != leaf else []
+        if m and not m[1] and res[0].upper() != m[0]:
             flags.append("letter_conflict")
-        out = {"leaf": leaf, "raw_line": raw, "lead": lead, "resolved": prev,
+        out = {"leaf": leaf, "raw_line": raw, "lead": lead, "resolved": res,
                "status": "resolved", "flags": flags + list(extra)}
-        if prev_header:
+        if use_firm:
+            out["firm_row"] = firm_row             # the line the firm lead came from
+        elif prev_header:
             out["header"] = prev_header
         return out
 
     for i, (leaf, raw) in enumerate(rows):
         if i in heads and (not strict or can_set_carry(heads[i], leaf, ranges)):
-            prev, prev_leaf, prev_header = heads[i], leaf, heads[i]
+            prev, prev_leaf, prev_header, firm = heads[i], leaf, heads[i], None
         # The glued test runs FIRST so an opted-in mark is never re-read as something else.
         # Without it a Trow line is INERT rather than wrong: `first_letter` anchors at position 0,
         # the dash is not a letter, so surname_token abstains and is_ditto_lead sees no mark --
@@ -794,13 +878,29 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
                        "status": "not_ditto", "flags": [], "mark": mk[0]}
                 continue
             else:
-                prev, prev_leaf, prev_header = sur, leaf, None
+                prev, prev_leaf, prev_header, firm = sur, leaf, None, None
                 yield {"leaf": leaf, "raw_line": raw, "lead": mk[0], "resolved": sur,
                        "status": "not_ditto", "flags": [], "mark": mk[0]}
                 continue
         sur = None if gl else surname_token(raw)
         if prefixed and not gl:
             sur = particle_surname(raw, given) or sur or prefixed_surname(raw)
+        if runovers and sur and (c := CLOSED.fullmatch(sur)):
+            sur = c["word"]          # `Alpert)`: the partner of a firm in the block (#43)
+        if runovers and not gl and continues_entry(raw, loose):
+            # `Maurice B Ripin pres`: the entry above's officers, never a surname (#43); before
+            # the given-name rules, so `Wm H Raid v-p` does not take the carry as a lost mark
+            yield {"leaf": leaf, "raw_line": raw, "lead": raw.split()[0], "resolved": "",
+                   "status": "not_ditto", "flags": []}
+            continue
+        fl = firm_lead(raw) if leads and not gl and sur is None else None
+        if fl and FIRM_WORDS.search(raw.title()) and (not strict or can_set_carry(fl, leaf, ranges)):
+            # `NEW YORK & ALBANY LIGHTERAGE CO`: an advertiser in capitals, so no surname; it sets
+            # the firm lead only, and a person's ditto below it keeps the carry (#43)
+            firm, firm_row = fl, i
+            yield {"leaf": leaf, "raw_line": raw, "lead": fl, "resolved": "",
+                   "status": "not_ditto", "flags": []}
+            continue
         if streets and sur is not None and street_runover(raw, sur):
             # `Atlantic av, tel Prospct 2325`: the run-over of an address, never a surname (#35)
             yield {"leaf": leaf, "raw_line": raw, "lead": sur, "resolved": "",
@@ -843,6 +943,9 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
                 continue
         if sur is not None:
             prev, prev_leaf, prev_header = sur, leaf, None
+            here = firm_lead(raw) if leads else None    # `New York Wood Co`: New, and New York
+            if here or not firm or next_block(sur, firm):
+                firm, firm_row = here, i
             yield {"leaf": leaf, "raw_line": raw, "lead": sur, "resolved": sur,
                    "status": "not_ditto", "flags": []}
             continue
@@ -873,7 +976,7 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
                 pg, ng, k, y = neighbour(i, -1), neighbour(i, 1), given_key(x), given_key(after[1])
                 if pg and ng and y and (k < pg or k > ng) and y <= ng:
                     # `" Ulmer A liquors` before `" A liquors`: a new block, the mark misread
-                    prev, prev_leaf, prev_header = x, leaf, None
+                    prev, prev_leaf, prev_header, firm = x, leaf, None, None
                     yield {"leaf": leaf, "raw_line": raw, "lead": lead, "resolved": x,
                            "status": "not_ditto", "flags": ["mark_spurious"]}
                     continue
@@ -1335,6 +1438,71 @@ def self_test() -> int:
     check("a firm on a street still sets it", list(resolve_cross_line(
         m_page + [(12, "Morningside Avenue Garage 12 W 110th"), (12, '" Co h 3 Main')],
         strict=True, streets=True))[-1]["resolved"], "Morningside")
+    # #43: the New York block of Trow 1922/23 p2 leaf 310 (page 1328), as printed and as the OCR
+    # read it (the `&` after each mark is the page's, lost on that page)
+    n_page = [(310, f"N{s} Jas h {n} Main") for n, s in enumerate(("ash", "eal", "elson", "ewman"))]
+    ny = n_page + [(310, "NEW YORK WOOD WORKING CORPORATION (N Y), Charles H P Stepanek Pres"),
+                   (310, "Pres; Edward Vail Sec; Cabinetmak-"), (310, '" Woven Label Mfg Co Inc (N Y)'),
+                   (310, "Maurice B Ripin pres, Seymour H"), (310, '" Yarn House Inc (N Y) 15 W Houston'),
+                   (310, "NEW YORK & ALBANY LIGHTERAGE CO (N Y), Jas E Hams Pres"),
+                   (310, '" E R Ferry Co (N Y) B R Roome pres 61 Bway R1916'),
+                   (310, "Marcus Loew pres Nicholas M Schenck"), (310, '" Florida Dock Co (Del) 50 E42d')]
+    on43 = dict(on, runovers=True, leads=True)
+    got = list(resolve_cross_line(ny, **on43))
+    check("#43: officers and `Pres;` never set the carry; a firm's ditto takes New York",
+          [r["resolved"] for r in got[-9:]],
+          ["", "", "New York", "", "New York", "", "New York", "", "New York"])
+    check("...and says which line the lead came from (NEW YORK & ALBANY)",
+          (got[-3].get("firm_row"), got[-3].get("header")), (len(n_page) + 5, None))
+    # the three the first draft broke, in Brooklyn 1905 and 1910
+    longs = [(85, f"L{s} Jas h {n} Main") for n, s in enumerate(("add", "ane", "ee", "ewis"))] + [
+        (85, "Long Jacob carpr h 1 Main"), (85, "Long Island Storage Warehouses 12 Main"),
+        (85, '" Leopold clk h 2 Main'), (85, '" Island Warehouse Co 3 Main')]
+    check("Long Island in the Long block: a person keeps Long",
+          [r["resolved"] for r in resolve_cross_line(longs, **on43)][-2:], ["Long", "Long"])
+    us = [(1035, f"U{s} Jas h {n} Main") for n, s in enumerate(("hl", "lrich", "nger", "pton"))] + [
+        (1035, "United States Fire Ins Co 30 Court"), (1035, '" States Steam Laundry 5 Main'),
+        (1035, '" Typewriter Exchange 6 Main')]
+    check("United States is no lead: its dittos stay United",
+          [r["resolved"] for r in resolve_cross_line(us, **on43)][-2:], ["United", "United"])
+    check("firm_ditto: the name it opens on", [firm_ditto(s.split(), "New York") for s in (
+        "Jas B sec-treas Nightingale Co h28", "E R Ferry Co (N Y) B R Roome", "Brooklyn Millinery Dispatch (RTN)",
+        "York Bay Co 5 Main", "N Y & Bklyn Transfer Co")], [False, True, True, False, False])
+    r_page = [(700, f"R{s} Jas h {n} Main") for n, s in enumerate(("ay", "eed", "ice", "oss", "yan"))]
+    left = n_page + [(310, "NEW YORK TRUST COMPANY. Harvey")] + r_page + [(700, '" Display Fixture Co (N Y) 5 Main')]
+    check("the lead stays on its N pages", list(resolve_cross_line(left, **on43))[-1]["resolved"], "Ryan")
+    nelson = n_page + [(369, "Nelson Aaron clothing 84 Mhtn av"),
+                       (369, "NEW YORK FRAME & PICTURE CO 5 Main"), (369, '" Chas carpr h 226 57th')]
+    check("a New York advertisement in capitals leaves the Nelsons alone",
+          [r["resolved"] for r in resolve_cross_line([(369, t) for _l, t in nelson], **on43)][-1], "Nelson")
+    check("#43 off: Maurice and Marcus set it", [r["resolved"] for r in resolve_cross_line(ny, **on)][-3:],
+          ["Maurice", "Marcus", "Marcus"])
+    loose = given_harvest(3)
+    check("continues_entry", [continues_entry(s, loose) for s in (
+        "Maurice B Ripin pres, Seymour H", "Marcus Loew pres Nicholas", "Macher) 252 W17th",
+        "Ripin Maurice B pres Woven Label Co", "Frank Mathias, agt. h 62 Wythe av",
+        "Henry Wm pres Acme Co 12 Pine", "Loew Marcus pres 1540 Bway", '(3) " Jos mgr',
+        "Cohen: Jos. glazier, h 59 Boerum", "Pres; Edward Vail", "Leslie And'w sec 92 Chambers")],
+          [True, True, False, False, False, False, False, False, False, True, False])
+    a_page = [(208, f"A{s} Jas h {n} Main") for n, s in enumerate(("bel", "dams", "llen", "lpha"))]
+    alpert = a_page + [(208, "Alpert Herman woolens 43 Delancey"), (208, '" & Arnow (Herman Alpert, Jennie'),
+                       (208, "Alpert) woolens 43 Delancey"), (208, '" & Arnow 43 Delancey')]
+    check("`Alpert)` sets the carry without its parenthesis",
+          [r["resolved"] for r in resolve_cross_line(alpert, **on43)][-2:], ["Alpert", "Alpert"])
+    noise = n_page + [(310, "NEW YORK TRUST COMPANY. Harvey"), (310, "Madison Sq 3459; Graduate School of"),
+                      (310, "Tel Gramercy 3163"), (310, '" Wet Wash Laundry Co 732 E144th'),
+                      (310, "Newark Jas clk h 1 Main"), (310, '" Wire Co 5 Main')]
+    check("the firm lead holds across noise, and the next block ends it",
+          [r["resolved"] for r in resolve_cross_line(noise, **on43)][-3:], ["New York", "Newark", "Newark"])
+    # on the real pages the leaf's letters let Madison and Tel through, so next_block decides;
+    # `Nassau,` and `Nickel,` (an advertiser's run-overs) end the lead: a known cost
+    check("next_block", [next_block(s, lead) for s, lead in (
+        ("Madison", "New York"), ("Tel", "New York"), ("Nassau,", "New York"), ("Newark", "New York"),
+        ("Long", "Long Island"), ("Nickel,", "New York"), ("National", "New York"))],
+          [False, False, True, True, True, True, True])
+    check("firm_lead", [firm_lead(s) for s in ("NEW YORK & ALBANY", "New York Times Co", "NEW YORKER HEROLD",
+                                               "Long Island R R", "Newark Wm")],
+          ["New York", "New York", None, None, None])
 
     # the address slot grammar, on duncan1794's gold addresses in their printed order
     duncan = ["71 Dey-street.", "27 Ann do.", "11 Rector do.", "30 Ferry-street", "Mott do.",

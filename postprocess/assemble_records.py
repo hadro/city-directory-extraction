@@ -97,7 +97,8 @@ AND WHAT IT KNOWS ABOUT THE LINE, AS FLAGS, NOT FILTERS
                         reocr tier's 39), and this is the only thing on the row that says which
 
 `usable` is the conservative export: entry-shaped, a start (or thin) line, on a listing page, not
-held out, not a duplicate. Nothing is dropped; a consumer filters on the flags.
+held out, not a duplicate, with a name_resolved (#43, 2026-11-20). Nothing is dropped; a consumer
+filters on the flags.
 
 The summary sets usable records against the volume's printed name count
 (book_says.stated_name_count, survey_counts.py): on Doggett 1845 run 1's named start lines came
@@ -494,7 +495,8 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
     # is a lost ditto mark (#34, 2026-11-01)
     carry = list(resolve_cross_line(seq, glued, heads=heads, strict=True, markers=markers,
                                     given=given_only_names(), lone=True, prefixed=True, streets=True,
-                                    order=True, harvest=given_harvest()))
+                                    order=True, harvest=given_harvest(), runovers=True,
+                                    leads=True))
     addresses = list(resolve_address_run(rec.get("address") for _ln, rec in pairs))
     sources = line_sources(ident, lines)
     dups = tesseract_duplicates(lines, sources)
@@ -510,11 +512,13 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
             # the firm's name as printed: "Blumner, Goldfarb & Metzger"
             given = FIRM_LEAD.sub("", rec.get("name") or "")
             name_resolved = f"{cr['resolved']}, {given}".strip(", ")
-            source = None if cr.get("header") else last_surname
+            source = (rids[cr["firm_row"]] if "firm_row" in cr     # the firm lead's line (#43)
+                      else None if cr.get("header") else last_surname)
         elif cr["status"] == "resolved":
             given = strip_lead(rec.get("name"), cr["lead"])
             name_resolved = f"{cr['resolved']} {given}".strip()
-            source = None if cr.get("header") else last_surname
+            source = (rids[cr["firm_row"]] if "firm_row" in cr     # the firm lead's line (#43)
+                      else None if cr.get("header") else last_surname)
         else:
             name_resolved = "" if cr["status"] == "orphan" else (rec.get("name") or "")
             if cr.get("mark"):
@@ -535,8 +539,10 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
         xywh = canvas_xywh(ident, leaf, bbox) if bbox and len(bbox) == 4 else None
         entry = is_entry(rec)
         held = ctx.get("eval_holdout")
+        # and a name: `entry` reads the model's `name`, which the carry or name_fragment may have
+        # emptied (`nna caps 41 E4th`, a cut line; `treas autos 1896 Bway`, a run-over): #43
         usable = bool(entry and role in ("start", "thin") and leaf not in non_entry and not held
-                      and i not in dups)
+                      and i not in dups and name_resolved)
         rows.append({
             "record_id": rids[i], "volume": ident, "leaf": leaf,
             "printed_page": (folios.get(leaf) or (None, None))[0],

@@ -501,6 +501,12 @@ default so every number above still reproduces:
 construction. The record that is not: at 1,802 printed headers the carry agrees with the header
 **41.3% → 79.8%** (`results/carry_rules.py`).
 
+**Since 2026-11-20 (#43)** two more opt-ins, both on: `runovers` keeps a line that continues the
+entry above (a firm's officers, `Maurice B Ripin pres`) from setting the carry, and `leads` gives
+Trow's New York block its two-word mark (`" & Harlem R R Co` -> "New York & Harlem R R Co", where
+it read "Marcus & Harlem R R Co"). And
+`usable` needs a `name_resolved`. Header agreement on the three tiers 77.22% → 77.62%.
+
 It **does not detect non-entries** and shouldn't — on an advertisement leaf it will happily resolve
 nonsense, because page type is stage 1/3's problem.
 
@@ -3799,6 +3805,79 @@ private. Not done: the lab pushed; the v1 release; the test Space (`hadro/cde-sp
 the old data. The model's habit is the cause, probably
 learned from training data whose house numbers skew small (`data_prep/` generator); a retrain could
 fix it at the source, unmeasured.
+
+**43. ~~"Maurice E R" for New York & E R Ferry Co; usable lines with no name~~ DONE 2026-11-20
+(found by hadro in the finder).** Trow 1922/23 p2 p. 1328 (`trowsgenerald192223p2trow:310:226`)
+prints `" & E R Ferry Co (N Y)` in the "New York &" block; the record read "Maurice E R". Four
+causes, read on the page:
+1. `Maurice B Ripin pres, Seymour H`, the Woven Label Co's officers run over onto a line of their
+   own, set the carry, and the 20 dittos below it took Maurice (then `Marcus Loew pres …`, Marcus).
+   Junk before it had done the same: `Macher)`, `Lines`, `Nassau,`, `Pres;`.
+2. The block's mark stands for two words, New York, and the carry is one word: "New" at best.
+3. The OCR lost the printed `&` on that page's lines.
+4. The model read "E R" as initials (`name` = `" E R`), so "Ferry Co" is not in the name at all.
+
+*The rules as built* (`resolve_dittos.resolve_cross_line`, two opt-ins, both on in
+`assemble_records`, off by default so earlier numbers reproduce):
+- **`runovers`**: a line that continues the entry above never sets the carry (`continues_entry`):
+  an officer line, a given name, initials, a word that is no given name, then a title
+  (`Maurice B Ripin pres`; `Ripin Maurice B pres` and Brooklyn's `Frank Mathias, agt.` are
+  entries), or a first word closing a clause (`Pres;`). A first word closing a parenthesis
+  (`Alpert) woolens 43 Delancey`, the end of "(Herman Alpert, Jennie Arnow)") still sets it, without
+  the `)`: that word is usually the block's own surname. An officer line also no longer takes the
+  carry as a lost mark (`Barnes Chas Baumbruck` -> `Chas Baumbruck`).
+- **`leads`**: the New York lead is kept beside the surname carry (`firm_lead`), set by a line
+  opening "New York" that sets the carry or by an all-capitals firm line (`NEW YORK & ALBANY
+  LIGHTERAGE CO`, which sets nothing else). A ditto takes it only on a page whose letter is N, only
+  if its own name (the capitalised words it opens on, and a `(N Y)` after) is a firm's, and not if
+  it prints the York itself (`" N Y & Bklyn Transfer Co`). A line under N that sets the carry ends
+  it (`next_block`: `National` after a New York advertisement); one under another letter on those
+  pages is noise and does not (`Madison Sq 3459;`, `Tel Gramercy 3163`).
+- **`usable` needs a `name_resolved`** (`assemble_records`): `is_entry` read the model's `name`,
+  which the carry or `name_fragment` may empty afterwards (`nna caps 41 E4th`, a cut line;
+  `treas autos 1896 Bway`, a run-over set flush).
+
+*Four drafts were measured and replaced*, each on the data: a two-word list (Long Island, United
+States, East River, …) gave "Long Island Louis" in Brooklyn 1905's Long block, "United States
+States Steam Laundry" (Brooklyn 1910 prints `" States` under United States Fire Ins Co: there the
+mark is United alone) and broke the East block, so only New York, read on the page, is a lead;
+the lead set the carry itself, so a capitals advertisement (`NEW YORK FRAME & PICTURE …`) turned
+Brooklyn 1910's Nelson block into "New York Chas"; `:` and `]` closed a clause, but `Cohen: Jos.
+glazier` (1897BPL) is an entry; `)` made a line transparent, and "Alpert) & Arnow" became "Alpha &
+Arnow"; the lead outlived its pages ("New York" on R and W pages, from advertisements), and read a
+person's employer as a firm (`" Jas B sec-treas Nightingale Co`).
+
+*Measured*, all three tiers (153 volumes):
+- **Header agreement** (`results/carry_rules.py`'s check: at each printed surname header the full
+  carry applies, the carry without it against the header): **50,969 -> 51,234 of 66,004 (77.22%
+  -> 77.62%)**. Trow 1922/23 p1 +113, p2 +91, 1917 +38, 1915 +22, 1914 p2 and p3 +1; one loss,
+  `Duncan A Butler pres` (1914 p1), an entry the officer rule reads as an officer.
+- **Records**: 20,174 `name_resolved` changed in 31 volumes (1922/23 p2 8,048, p1 6,841, 1915
+  2,403, 1917 2,333, no other over 60): the `)` dropped 12,263, carried past a continuation line
+  5,493, an officer line keeps its own name 1,780, a firm takes New York 626, other 12. `usable`
+  14,176,765 -> 14,140,358 (-36,407), every one a row with no `name_resolved`. No other field
+  moved (`ditto_source` points at the lead's line where the lead was used).
+- **On the page**, 21 changes at random, weighted to the ones that move a surname: 17 right after
+  (14 of them wrong before), 1 closer (`Charles) ins 80 Maiden la` -> "King Charles", the
+  King-Charles Co), 3 wrong before and after (the Lockwood block's `" Wm H` has a given-name
+  line's "Louis" for an officer line's "Lily"; `Bass sec Leon Cohen treas`, a run-over; `Ricken
+  Herman`, a mark the OCR invented), **0 made worse**.
+
+*Not done.* The `&`: of 78 dittos in all the data under a "NEW YORK &" line, 25 lack it, 22 on p.
+1328 and 3 on 1915 p. 1230; an OCR loss on two pages, not a rule. "Ferry Co": the model's `name`,
+which assembly never rewrites. So the finder's line now reads "New York E R". Known costs:
+`Nassau,` (an advertiser's run-over in the block) ends the lead until the next New York line;
+`Angel Alejandro pres-treas` and `Duncan A Butler pres` are entries the officer rule refuses.
+
+*Downstream* (GUARD_NUMBERS_HANDOFF's commands, assembled to scratch first and diffed row by row
+against the 2026-11-19 files before any were replaced). `browse/build_db.py`: 153 files reloaded,
+0 removed, records 15,776,206 and superseded 310,932 as before, usable 14,140,358 (44 min).
+`space/build_parquet.py`: 15,497,151 rows as before. `addresses/build.py`: the crosswalk is
+byte-identical (8,933 anchors); `events.csv` lost two weak Manhattan events, Monroe and Orchard
+1917 -> 1922 (5 years apart, so `weak`), whose movers were names the carry had wrong; `eras.py`'s
+self-test passes. The finder (:7873) and any Datasette need a restart to see the files. Not done:
+the Hub data (`NYUEngelberg/nyc-directory-finder-data`) and the public Space, the pipeline
+repo's port, the v1 release (its card quotes the old usable count).
 
 ## Larger, and the ones that unblock claims
 

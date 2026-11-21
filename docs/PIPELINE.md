@@ -3287,6 +3287,18 @@ In order, on arrival:
    calibrated decision model) was measured on IA's dead OCR of these same volumes. This run is
    the first chance to replace it. Until then that number is not evidence about the re-OCR'd
    corpus.
+   **DONE 2026-11-21: 30.1% -> 5.1% on the same volume, 6.8% over the tier.** `entry_rate.py` on
+   `data/volumes_reocr_v2` (the 4B, guarded): micro_IABROOKLYN_0013 3,862 records over 78 leaves,
+   198 not entries. Part is scope: the 24 leaves the survey now leaves out of the listing were
+   77.2% not-real (336 of 435). On the 75 leaves both runs read, **21.8% (535 of 2,454; IA's
+   tesseract + the 2B) -> 5.2% (195 of 3,757; LightOn + the 4B)**; OCR and model changed together,
+   so this does not split them. All 39 volumes: 34,465 of 508,836 (**6.8%**; median 4.9%, p90
+   11.6%, worst micro_IABROOKLYN_0003 17.5% of 1,324, then 0047 13.2%, 0002 11.8%, Brooklyn 1912
+   11.6%). The thin tier now fabricates about as the dense one does (1906BPL 5.6%), so the 5.4x
+   gap that sized a learned classifier is gone. ⚠️ `usable` already requires `is_entry`, so these
+   lines are already out of `usable`; what this proxy cannot see is an entry-SHAPED non-entry inside
+   it (an ad line with an address). That needs a uniform sample of `usable` rows read on the image
+   (#11).
 
 Also waiting on NYU, neither blocking: their **option 2** A/B (2,000 lines from each of two
 chunks plus `BATCH=64`, on one node) to separate node from data from batch size — the 11.88
@@ -3919,9 +3931,17 @@ dropped `229 B. way`; flagging by count alone marked Malden, Beckman and Chamber
 VIRTUAL `record_id` and `crop` (`label` an ENUM): **5,773 -> 2,674 MB**, every value of 15.5M rows
 the same as the Parquet's; searches 1.46 -> 0.73 s median, since the wrapped read now joins on
 volume, leaf and line. A 3 GB `memory_limit` held 3.6 GB but searches ran 3-4x slower; COMPRESS
-saved nothing. Rebuilt: the Parquet and its indexes. Not done: the Hub data and the Space; the
-Bronx label (Trow covers the Bronx after 1898; needs a street-to-borough list); names without a
-surname in Upington 1908.
+saved nothing. Rebuilt: the Parquet and its indexes. Not done: the Bronx label (Trow covers the
+Bronx after 1898; needs a street-to-borough list); names without a surname in Upington 1908.
+
+*Deployed 2026-11-21 (hadro's OK).* `NYUEngelberg/nyc-directory-finder-data` commit `bf49c46`
+(the three Parquets, sha256 checked); the Space's code from city-directory-hub `8e8b9db` and
+`e731458` (Space `35edf13`, then `aa59313`), RUNNING. Checking it through its API found the
+telephone rule short: the model copies "Tel. Call, 137 South." into `address_resolved` as "137
+South", so 232 lines still matched that address exactly. Now a number the line prints as a
+telephone number counts in no field (`phone_numbers`, lab `bcb4af6`): on the 48 addresses 529 more
+lines gone, every one a telephone number ("Tel. Call, N South", "Telephone, N Bay Ridge"), none
+new. Live after it: "137 South" 1 exact line, a real one; "37 Front" 19 street lines flagged Frost.
 
 ## Larger, and the ones that unblock claims
 
@@ -3940,6 +3960,13 @@ a clean listing body, and an ad strip.** Ditto-lead density is 0.7% in the top d
 ([`results/leaf_band_structure_1906BPL.py`](../results/leaf_band_structure_1906BPL.py)). So the unit
 is a band within a leaf, not the leaf — and `--interior drop`'s recorded cost of ~172 leaves is
 ~172 *clean listing bodies* discarded to remove their strips.
+
+> **Re-sized 2026-11-21 (#27 step 5):** the 30.1% that made this the largest gap was IA's dead OCR.
+> On the re-OCR'd thin tier it is 6.8% (0013 itself 5.1%), and those lines are already out of
+> `usable` by `is_entry`. The open question is narrower: how many `usable` rows are entry-shaped
+> non-entries. Read a uniform sample of `usable` rows per tier on the image before building
+> anything; the band rule on Brooklyn 1912 (PAGE_TYPE_CLASSIFIER "STATUS 4") is worth running only
+> if that sample finds them in the strips.
 
 **12. ~~Run a whole volume on the 4B, on the HPC.~~ DONE 2026-09-28**, five volumes, 310,932 lines.
 See "The first whole-volume 4B run" under stage 6. It produced items 21–24.

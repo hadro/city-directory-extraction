@@ -3977,6 +3977,13 @@ names with no surname. The given names there (Harry, Thomas) are surnames too, a
 marks goes at once, so the order rule has no marked neighbour. A carry rule for volumes that lose
 their marks could take it; not built while another session reworks the layout role.
 
+*Deployed 2026-11-21 (hadro's OK).* Space code from city-directory-hub `22837cf` (Space `c398c21`);
+the data, built once with #45's records (the other session swapped them in and rebuilt browse.db;
+we split the work so build_parquet and the upload ran once): `NYUEngelberg/nyc-directory-finder-data`
+`bfaa08f`, 15,497,151 rows, usable 14,376,880, sha256 checked, the Space restarted and checked
+("1 Harman" lists 1813 and 1813/14 Longworth; "565 Courtlandt av" is the Bronx's). The Upington
+carry rule will ride #47's NYU delta re-assembly.
+
 ## Larger, and the ones that unblock claims
 
 **10. A whole-volume gold slice.** Hand-label ~200 lines sampled across one volume's *listing*

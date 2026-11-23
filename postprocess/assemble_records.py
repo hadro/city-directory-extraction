@@ -496,7 +496,7 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
     carry = list(resolve_cross_line(seq, glued, heads=heads, strict=True, markers=markers,
                                     given=given_only_names(), lone=True, prefixed=True, streets=True,
                                     order=True, harvest=given_harvest(), runovers=True,
-                                    leads=True))
+                                    leads=True, lost_marks=True))
     addresses = list(resolve_address_run(rec.get("address") for _ln, rec in pairs))
     sources = line_sources(ident, lines)
     dups = tesseract_duplicates(lines, sources)

@@ -245,8 +245,10 @@ for v in books_damaged_v7 books_first_clean_v3 reocr_v3; do python3 postprocess/
 then assemble each with its new root (`--out data/records_books_damaged`, `data/records_books_first_clean`,
 and the reocr tier to `data/records`, with the summaries as in GUARD_NUMBERS_HANDOFF), then
 `browse/build_db.py --rebuild` (25.4 GB; check free disk first) and tell the finder session,
-which rebuilds the Parquet and uploads to the Hub. The finder session's 1906-08BPL carry rule
-(default off, measured) is meant to ride this re-assembly. Once merged, the three old roots
+which rebuilds the Parquet and uploads to the Hub. PIPELINE #48's carry rule rides this
+re-assembly: `assemble_records` passes `lost_marks=True` (it switches itself on for 1906-1908BPL
+only; checked on the current records, 1908BPL 7,309 name_resolved change and no other field,
+1904BPL none). Once merged, the three old roots
 (`_v6`, `_first_clean_v2`, `reocr_v2`) can go.
 
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have

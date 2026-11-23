@@ -969,7 +969,7 @@ CUT_GLUE = 0.3          # ...and one that abuts the next word closer than this i
 CUT_SPACE = 2.0         # ...and none is the line's that sits further than this from the words the tile showed
 
 
-def uncut(row: dict, tile_x0: int, char_w: float) -> bool:
+def uncut(row: dict, tile_x0: int, char_w: float, film: bool = False) -> bool:
     """A printed line the column's tile cut into: the layer's words that begin left of the tile,
     pasted back over the model's reading of their stubs (PIPELINE #35 (6a)). The column rule set
     Trow 1909 vol 1 leaf 479's c0 tiles at x 265 and the column's text at 205, so LightOn saw the
@@ -985,6 +985,15 @@ def uncut(row: dict, tile_x0: int, char_w: float) -> bool:
     # cut text runs on into the line; a speck out in the margin is not the line's
     if s == 0 or s == len(ws) or ws[s][0] - ws[s - 1][2] > CUT_SPACE * char_w:
         return False
+    # `film`: the microfilm's fresh tesseract, where what lies left of a tile is as often a speck
+    # or a garbled stub as a cut word. Re-dumped without these, 2,596 lines gained a speck (`_
+    # Grogan Bernard`, `| Thompson Robert`), and a model line read whole gained a stub (`ff
+    # Cunningham Edward`) or a dash off a speck glued to the word (`—Jackson Wilber`, printed
+    # without). So on film: nothing with no letter or digit comes back, uncut adds no dash (a real
+    # one is in the row's words, and dittos() writes it back where the page uses dashes), and a
+    # line the model began inside its tile has no stub to replace (PIPELINE #35)
+    if film and not any(ch.isalnum() for w in ws[:s] for ch in w[5]):
+        return False
     toks = row["text"].split()
     pair = pair_words([norm(w[5]) for w in ws], [norm(t) for t in toks])
     j = next((j for j in sorted(pair) if pair[j] >= s), None)
@@ -996,10 +1005,12 @@ def uncut(row: dict, tile_x0: int, char_w: float) -> bool:
     seen = {pair[t]: t for t in range(j) if t in pair and pair[t] < s}
     if len(seen) == s and all(len(norm(toks[t])) >= len(norm(ws[i][5])) - 1
                               and sim(norm(toks[t]), norm(ws[i][5])) >= PAIR for i, t in seen.items()):
-        if DITTO_OPEN.match(ws[0][5]) and not DITTO_OPEN.match(toks[0]):
+        if not film and DITTO_OPEN.match(ws[0][5]) and not DITTO_OPEN.match(toks[0]):
             row["text"] = f"—{row['text'].lstrip()}"
             return True
         return False
+    if film and j == 0:
+        return False       # the model began the line inside its tile: no stub to put back over
     out = []
     for i, w in enumerate(ws[:s]):
         if out and w[0] - ws[i - 1][2] < CUT_GLUE * char_w:
@@ -1085,7 +1096,8 @@ def boxed_lines(rec: dict, tiles: dict) -> list:
     return out
 
 
-def page_rows(rec: dict, tiles: dict, answers: dict, marks: frozenset = frozenset()) -> tuple:
+def page_rows(rec: dict, tiles: dict, answers: dict, marks: frozenset = frozenset(),
+              film: bool = False) -> tuple:
     """A page's paired rows in reading order, dittos decided: (rows, median_h, char_w). `tiles`
     maps a tile name (c0_h0, ...) to its box; `answers` maps it to (model lines, bleed) or to None
     where the model has no answer (that tile keeps tesseract's lines). `marks`: the volume's
@@ -1117,13 +1129,13 @@ def page_rows(rec: dict, tiles: dict, answers: dict, marks: frozenset = frozense
             r["source"] = "bleed" if bleed and r["source"] != "tesseract" else r["source"]
             r["x0"], r["x1"] = tiles[name][0], tiles[name][2]
             if r["source"] != "tesseract" and tiles[name][0] > 0:
-                uncut(r, tiles[name][0], char_w)
+                uncut(r, tiles[name][0], char_w, film)
             rows.append(r)
     return dittos(rows, median_h, marks), median_h, char_w
 
 
 def page_dump(rec: dict, tiles: dict, answers: dict, with_starts: bool = False,
-              marks: frozenset = frozenset(), paired: tuple = None) -> tuple:
+              marks: frozenset = frozenset(), paired: tuple = None, film: bool = False) -> tuple:
     """One re-OCR'd page as a word-dump record's lines: (lines, sources). The page's rows
     (page_rows) put through the post-passes in reading order, then every line's text spread over
     its tesseract words (respell), or given boxes where tesseract never saw it (synth_line).
@@ -1147,7 +1159,7 @@ def page_dump(rec: dict, tiles: dict, answers: dict, with_starts: bool = False,
     tesseract read at 196, which then looked indented and were joined on as run-overs.
 
     `paired`: page_rows' result for `rec`, where the caller has it already (better_layer)."""
-    rows, median_h, char_w = paired or page_rows(rec, tiles, answers, marks)
+    rows, median_h, char_w = paired or page_rows(rec, tiles, answers, marks, film)
     texts = post([r["text"] for r in rows])
     built = []
     for i, (r, text) in enumerate(zip(rows, texts)):
@@ -1327,7 +1339,7 @@ def dump(args) -> int:
                 rec, paired = better_layer(rec, json.loads(alt_f.read_text(encoding="utf-8")),
                                            tiles, answers, marks)
             lines, sources, starts = page_dump(rec, tiles, answers, with_starts=True, marks=marks,
-                                               paired=paired)
+                                               paired=paired, film=args.film)
             # 1 only where the MODEL read the line as part of the entry above. A tesseract line
             # (a tile with no answer, or one the model skipped) carries no start flag and no
             # reading either, so it is 0: the joiner keeps the indent rule for it.
@@ -1365,7 +1377,7 @@ def dump(args) -> int:
                                       + (f" / {args.prefer}" if getattr(args, "prefer", None) else ""),
                             "root": str(root.relative_to(REPO)),
                             "ia_dump": f"data/survey_ocr/{vol}_words.ia.jsonl.gz", **dict(stats),
-                            "layers": dict(layers),
+                            "layers": dict(layers), **({"film": True} if args.film else {}),
                             "dumped": __import__("datetime").date.today().isoformat()}
             side.write_text(json.dumps(doc, indent=1), encoding="utf-8")
         print(f"{vol}: {stats['leaves_replaced']} leaves replaced ({stats['tiles_answered']}/"
@@ -2108,6 +2120,20 @@ def _self_test() -> int:
     r = cut_row("Smith John h 4 Main", [(150, 230, "xx"), (232, 250, "yy"), (300, 400, "Smitb"),
                                         (410, 470, "John"), (480, 490, "h")])
     assert not uncut(r, 265, 14.0), "more words outside than stubs: nothing to put back"
+    # a film speck outside the tile (0033 leaf 264, `_ Grogan Bernard`): pasted on a book scan's
+    # layer, never on the microfilm's (`film`); a cut word still comes back there
+    speck = [(248, 258, "_"), (270, 380, "Grogan"), (390, 480, "Bernard")]
+    r = cut_row("Grogan Bernard, ship-carpenter", speck)
+    assert uncut(r, 265, 14.0) and r["text"].startswith("_ "), "book layer: as before"
+    r = cut_row("Grogan Bernard, ship-carpenter", speck)
+    assert not uncut(r, 265, 14.0, film=True) and r["text"] == "Grogan Bernard, ship-carpenter"
+    r = cut_row("n H h 70 W 55th", [(205, 276, "—Wm"), (297, 315, "H"), (336, 348, "h")])
+    assert uncut(r, 265, 14.0, film=True) and r["text"] == "—Wm H h 70 W 55th", "a cut word on film"
+    r = cut_row("Isaac lawyer 61 Park row", [(200, 290, "—Isaaec"), (305, 380, "lawyer"), (395, 420, "61")])
+    assert not uncut(r, 265, 14.0, film=True), "film: no dash from uncut, dittos() decides"
+    r = cut_row("Cunningham Edward, stone-mason", [(240, 258, "ff"), (266, 400, "unningham"),
+                                                   (410, 480, "Edward,")])
+    assert not uncut(r, 265, 14.0, film=True), "film: read whole, nothing to replace (0033 leaf 178)"
 
     first, re_read = "lightonocr-3-1b-greedy-vllm", "lightonocr-3-1b-greedy-vllm-notables"
     with tempfile.TemporaryDirectory() as d:
@@ -2149,6 +2175,9 @@ def main(argv=None) -> int:
     ap.add_argument("--alt-page-dir", help="dump: a second word layer for the same pages (a book "
                     "scan's fresh tesseract, reocr_books.py tesseract); each page takes it where it "
                     "leaves clearly fewer of the model's lines unpaired (better_layer)")
+    ap.add_argument("--film", action="store_true", help="dump: the microfilm's fresh tesseract "
+                    "layer, where a speck left of a tile is not pasted back (uncut); recorded in "
+                    "the sidecar's reocr block")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args(argv)
     if args.self_test:

@@ -270,7 +270,7 @@ The page and the script give the same lines: since 2026-11-04 the script runs th
 the same Parquet. So neither shows a held-out row, such as line 1906BPL:1193:111
 (an `adjacent` holdout), which the script found when it read browse.db.
 
-## Old numbers on renumbered streets (2026-11-15, local only, not on the test Space)
+## Old numbers on renumbered streets (2026-11-15; on the test Space since 2026-11-22, not public)
 
 Brooklyn renumbered most streets between its 1871 and 1875 directories (docs/RENUMBERING_PLAN.md),
 so "465 Court st" before the change was about 643-651. For a Brooklyn address inside a fitted chain
@@ -432,6 +432,11 @@ Private, on ZeroGPU, made 2026-11-05 to time the finder (PIPELINE #39). hadro: k
 it may be overwritten later. It sleeps after 48 h without visitors and wakes on the next visit.
 
 **What is on it** (since 2026-11-07; Space history squashed that day, see below):
+- Since 2026-11-22 (Space commit d15c12d): every code file from 9746b94, the renumbering groups
+  included: `app.py`, `search.py`, `browse.py`, `where.py`, `here.py`, `eras.py`, `boroughs.py`
+  with `streets_mn_bx.csv`, and copies of `addresses/fit.py` and `browse/find_address.py`. The
+  Space's own README (a private note) was not replaced. Running 31 s after the push; "294 Court
+  st", "600 Court st" and "151 Harrison st" checked through `gradio_client`.
 - Since 2026-11-14 (Space commit dce3f32): `app.py`, `search.py` and `here.py` from c4da8a6, the
   location search. Before it, checked against the repo: `app.py` and `browse.py` were fc53696's,
   `search.py` 83c8cce's, `where.py` 3fe99b1's, `find_address.py` 82769e8's, and the last four
@@ -448,7 +453,11 @@ it may be overwritten later. It sleeps after 48 h without visitors and wakes on 
   (`HfApi().set_space_volumes`, a `Volume(type='dataset', ...)`). `get_space_runtime().volumes`
   reads None, but the mount works.
 
-**Its data** is the three files of `data/space/` as `build_parquet.py` wrote them on 2026-11-07
+**Its data** since 2026-11-22 (dataset commit ccf38b0) is the four files of `data/space/` as
+built 2026-11-21: the records with #42-#46 (15,497,151 rows, 14,376,880 usable, the same counts
+as the public finder's bfaa08f), their two indexes, and `crosswalk.csv`. The three Parquets'
+sha256 were checked against the local files after the upload. Before it, the 2026-11-07 build:
+the three files of `data/space/` as `build_parquet.py` wrote them then
 (83c8cce), in the dataset `hadro/cde-space-data`:
 - 15,497,151 lines from 152 volumes, 1786-1922, with 14,176,765 of them usable.
 - That is every row of browse.db except the `eval_holdout` ones. After #41, browse.db has

@@ -1,5 +1,5 @@
 {
- "derived": "2026-11-20",
+ "derived": "2026-11-21",
  "run": "4b-100k+guard",
  "root": "data/volumes_books_first_clean_v2",
  "volumes": {
@@ -559,13 +559,13 @@
   },
   "1871BPL": {
    "rows": 91679,
-   "usable": 85597,
+   "usable": 85602,
    "named": 90061,
    "entry_shaped": 87504,
    "roles": {
-    "start": 88232,
-    "runover": 1101,
-    "other": 2346
+    "start": 88239,
+    "runover": 1108,
+    "other": 2332
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -611,13 +611,13 @@
   },
   "1875BPL": {
    "rows": 115258,
-   "usable": 108042,
+   "usable": 108060,
    "named": 113576,
    "entry_shaped": 109163,
    "roles": {
-    "start": 111311,
-    "runover": 1723,
-    "other": 2224
+    "start": 111331,
+    "runover": 1724,
+    "other": 2203
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -983,9 +983,9 @@
    "named": 169637,
    "entry_shaped": 165204,
    "roles": {
-    "other": 2538,
+    "other": 2522,
     "runover": 1688,
-    "start": 168053
+    "start": 168069
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1096,13 +1096,13 @@
   },
   "1889BPL": {
    "rows": 198028,
-   "usable": 188057,
+   "usable": 188058,
    "named": 194885,
    "entry_shaped": 190019,
    "roles": {
-    "start": 193010,
-    "other": 3350,
-    "runover": 1668
+    "start": 193022,
+    "other": 3337,
+    "runover": 1669
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1210,13 +1210,13 @@
   },
   "1899xBPL": {
    "rows": 291971,
-   "usable": 266663,
+   "usable": 266753,
    "named": 286852,
    "entry_shaped": 278488,
    "roles": {
-    "start": 272727,
-    "other": 8374,
-    "runover": 10870
+    "start": 272838,
+    "other": 8258,
+    "runover": 10875
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1324,13 +1324,13 @@
   },
   "1903BPL": {
    "rows": 175211,
-   "usable": 157845,
+   "usable": 157853,
    "named": 170103,
    "entry_shaped": 161114,
    "roles": {
-    "runover": 5188,
-    "start": 164306,
-    "other": 5717
+    "runover": 5202,
+    "start": 164314,
+    "other": 5695
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1379,13 +1379,13 @@
   },
   "1904BPL": {
    "rows": 169959,
-   "usable": 155252,
+   "usable": 155330,
    "named": 165325,
    "entry_shaped": 158453,
    "roles": {
-    "runover": 4462,
-    "start": 159822,
-    "other": 5675
+    "runover": 4472,
+    "start": 159907,
+    "other": 5580
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1436,13 +1436,13 @@
   },
   "1906BPL": {
    "rows": 202980,
-   "usable": 167649,
+   "usable": 167676,
    "named": 198037,
    "entry_shaped": 190237,
    "roles": {
-    "start": 183723,
-    "runover": 11911,
-    "other": 7346
+    "start": 183751,
+    "runover": 11915,
+    "other": 7314
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 12664,
@@ -1493,13 +1493,13 @@
   },
   "1907BPL": {
    "rows": 182503,
-   "usable": 158016,
+   "usable": 158048,
    "named": 178063,
    "entry_shaped": 171718,
    "roles": {
-    "start": 162456,
-    "runover": 13857,
-    "other": 6190
+    "start": 162488,
+    "runover": 13879,
+    "other": 6136
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1987,14 +1987,14 @@
   },
   "flushingnewyork188586boyd": {
    "rows": 2296,
-   "usable": 1747,
+   "usable": 1748,
    "named": 2210,
    "entry_shaped": 1837,
    "roles": {
     "start": 2063,
-    "other": 165,
+    "other": 162,
     "runover": 64,
-    "thin": 4
+    "thin": 7
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -2034,13 +2034,14 @@
   },
   "flushingnewyork189192boyd": {
    "rows": 3630,
-   "usable": 2748,
+   "usable": 2751,
    "named": 3450,
    "entry_shaped": 2932,
    "roles": {
-    "other": 484,
+    "other": 476,
     "start": 3077,
-    "runover": 69
+    "runover": 69,
+    "thin": 8
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -2626,12 +2627,12 @@
   },
   "merceinscitydire00merc": {
    "rows": 20315,
-   "usable": 18786,
+   "usable": 18787,
    "named": 20299,
    "entry_shaped": 19310,
    "roles": {
-    "start": 20010,
-    "other": 119,
+    "start": 20025,
+    "other": 104,
     "runover": 186
    },
    "non_entry_page_rows": 0,
@@ -2806,13 +2807,13 @@
   },
   "trowsgenerald192223p1trow": {
    "rows": 464946,
-   "usable": 350418,
+   "usable": 374906,
    "named": 453799,
    "entry_shaped": 386158,
    "roles": {
-    "start": 422351,
-    "runover": 9324,
-    "other": 33271
+    "start": 452757,
+    "runover": 10050,
+    "other": 2139
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -2829,7 +2830,7 @@
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 88
+    "usable_model_set": 100
    },
    "ditto": {
     "carried": 342779,
@@ -2862,13 +2863,13 @@
   },
   "trowsgenerald192223p2trow": {
    "rows": 515698,
-   "usable": 390834,
+   "usable": 423190,
    "named": 503985,
    "entry_shaped": 432704,
    "roles": {
-    "start": 465684,
-    "runover": 8304,
-    "other": 41710
+    "start": 505244,
+    "runover": 9034,
+    "other": 1420
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -2885,7 +2886,7 @@
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 105
+    "usable_model_set": 120
    },
    "ditto": {
     "carried": 380351,
@@ -2970,13 +2971,13 @@
   },
   "trowsgeneraldir1910p2trow": {
    "rows": 182754,
-   "usable": 175592,
+   "usable": 175655,
    "named": 181877,
    "entry_shaped": 179425,
    "roles": {
-    "start": 178145,
-    "other": 1166,
-    "runover": 3443
+    "start": 178223,
+    "other": 1084,
+    "runover": 3447
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3024,13 +3025,13 @@
   },
   "trowsgeneraldir1910p3trow": {
    "rows": 154043,
-   "usable": 147555,
+   "usable": 148273,
    "named": 153274,
    "entry_shaped": 151198,
    "roles": {
-    "runover": 2805,
-    "start": 149542,
-    "other": 1696
+    "runover": 2838,
+    "start": 150284,
+    "other": 921
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3078,13 +3079,13 @@
   },
   "trowsgeneraldir1911p1trow": {
    "rows": 188045,
-   "usable": 182252,
+   "usable": 182352,
    "named": 186886,
    "entry_shaped": 183493,
    "roles": {
-    "start": 185546,
-    "runover": 1343,
-    "other": 1156
+    "start": 185679,
+    "runover": 1349,
+    "other": 1017
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3238,12 +3239,12 @@
   },
   "trowsgeneraldir1912p1trow": {
    "rows": 198183,
-   "usable": 189777,
+   "usable": 189867,
    "named": 196647,
    "entry_shaped": 193365,
    "roles": {
-    "start": 192727,
-    "other": 1793,
+    "start": 192817,
+    "other": 1703,
     "runover": 3663
    },
    "non_entry_page_rows": 0,
@@ -3400,13 +3401,13 @@
   },
   "trowsgeneraldir1914p2trow": {
    "rows": 207766,
-   "usable": 196469,
+   "usable": 199438,
    "named": 206277,
    "entry_shaped": 202889,
    "roles": {
-    "other": 6267,
-    "start": 199542,
-    "runover": 1957
+    "other": 3019,
+    "start": 202628,
+    "runover": 2119
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3457,13 +3458,13 @@
   },
   "trowsgeneraldire19142trow": {
    "rows": 197381,
-   "usable": 180374,
+   "usable": 185680,
    "named": 195862,
    "entry_shaped": 190843,
    "roles": {
-    "other": 9615,
-    "start": 184527,
-    "runover": 3239
+    "other": 3677,
+    "start": 190197,
+    "runover": 3507
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3480,7 +3481,7 @@
     "form": null,
     "star_meaning": "advertiser",
     "usable_marked": 0,
-    "usable_model_set": 22
+    "usable_model_set": 26
    },
    "ditto": {
     "carried": 152954,
@@ -3517,13 +3518,13 @@
   },
   "trowsgeneraldire1915trow": {
    "rows": 1041950,
-   "usable": 868743,
+   "usable": 949418,
    "named": 1032348,
    "entry_shaped": 957425,
    "roles": {
-    "start": 941400,
-    "runover": 3048,
-    "other": 97502
+    "start": 1030421,
+    "runover": 3533,
+    "other": 7996
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -3540,7 +3541,7 @@
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 383
+    "usable_model_set": 441
    },
    "ditto": {
     "carried": 786723,
@@ -3569,17 +3570,17 @@
    },
    "stated_name_count": 1104676,
    "stated_approximate": false,
-   "usable_per_stated_name": 0.786
+   "usable_per_stated_name": 0.859
   },
   "trowsgeneraldire1917trow": {
    "rows": 1112536,
-   "usable": 942224,
+   "usable": 1018932,
    "named": 1105875,
    "entry_shaped": 1029163,
    "roles": {
-    "start": 1018378,
-    "runover": 3675,
-    "other": 90483
+    "start": 1103675,
+    "runover": 4199,
+    "other": 4662
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 1437,
@@ -3596,7 +3597,7 @@
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 436
+    "usable_model_set": 489
    },
    "ditto": {
     "carried": 852028,

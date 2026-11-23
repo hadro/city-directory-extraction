@@ -1,5 +1,5 @@
 {
- "derived": "2026-11-20",
+ "derived": "2026-11-21",
  "run": "4b-100k+guard",
  "root": "data/volumes_reocr_v2",
  "volumes": {
@@ -1004,13 +1004,13 @@
   },
   "micro_IABROOKLYN_0023": {
    "rows": 10738,
-   "usable": 10231,
+   "usable": 10233,
    "named": 10726,
    "entry_shaped": 10434,
    "roles": {
-    "other": 140,
+    "other": 135,
     "runover": 103,
-    "start": 10495
+    "start": 10500
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1050,13 +1050,13 @@
   },
   "micro_IABROOKLYN_0024": {
    "rows": 10492,
-   "usable": 9964,
+   "usable": 9966,
    "named": 10486,
    "entry_shaped": 10163,
    "roles": {
     "runover": 96,
-    "start": 10251,
-    "other": 145
+    "start": 10258,
+    "other": 138
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1152,9 +1152,9 @@
    "named": 13832,
    "entry_shaped": 13306,
    "roles": {
-    "start": 13416,
+    "start": 13423,
     "runover": 188,
-    "other": 248
+    "other": 241
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1245,13 +1245,13 @@
   },
   "micro_IABROOKLYN_0031": {
    "rows": 23108,
-   "usable": 21516,
+   "usable": 21518,
    "named": 23042,
    "entry_shaped": 22155,
    "roles": {
-    "start": 22373,
-    "runover": 268,
-    "other": 467
+    "start": 22391,
+    "runover": 269,
+    "other": 448
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1499,13 +1499,13 @@
   },
   "micro_IABROOKLYN_0040": {
    "rows": 50558,
-   "usable": 42466,
+   "usable": 42788,
    "named": 49669,
    "entry_shaped": 45793,
    "roles": {
-    "start": 45843,
-    "runover": 2165,
-    "other": 2550
+    "start": 46213,
+    "runover": 2182,
+    "other": 2163
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1521,8 +1521,8 @@
    "race": {
     "form": "(col.)",
     "star_meaning": "eastern_district",
-    "usable_marked": 554,
-    "usable_model_set": 905
+    "usable_marked": 558,
+    "usable_model_set": 913
    },
    "ditto": {
     "carried": 179,
@@ -1563,13 +1563,13 @@
   },
   "micro_IABROOKLYN_0042": {
    "rows": 54756,
-   "usable": 50178,
+   "usable": 50192,
    "named": 54111,
    "entry_shaped": 52046,
    "roles": {
-    "start": 52195,
-    "runover": 1566,
-    "other": 995
+    "start": 52224,
+    "runover": 1573,
+    "other": 959
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1767,13 +1767,14 @@
   },
   "micro_IABROOKLYN_0046": {
    "rows": 6038,
-   "usable": 5336,
+   "usable": 5338,
    "named": 5775,
    "entry_shaped": 5491,
    "roles": {
-    "start": 5629,
-    "other": 199,
-    "runover": 210
+    "start": 5637,
+    "other": 188,
+    "runover": 210,
+    "thin": 3
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
@@ -1813,7 +1814,7 @@
    },
    "stated_name_count": 7345,
    "stated_approximate": false,
-   "usable_per_stated_name": 0.726
+   "usable_per_stated_name": 0.727
   },
   "micro_IABROOKLYN_0047": {
    "rows": 7044,

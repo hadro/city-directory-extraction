@@ -1,0 +1,1288 @@
+{
+ "roots": {
+  "data/volumes_books_first_clean_v2": {
+   "lines": 10511908,
+   "changed": 257848,
+   "flips": {
+    "other->start": 254182,
+    "other->runover": 3284,
+    "runover->start": 303,
+    "start->other": 47,
+    "start->runover": 21,
+    "other->thin": 11
+   }
+  },
+  "data/volumes_books_damaged_v6": {
+   "lines": 4755462,
+   "changed": 13943,
+   "flips": {
+    "other->start": 13118,
+    "other->runover": 760,
+    "start->other": 38,
+    "runover->start": 20,
+    "start->runover": 7
+   }
+  },
+  "data/volumes_reocr_v2": {
+   "lines": 508836,
+   "changed": 472,
+   "flips": {
+    "other->start": 444,
+    "other->runover": 25,
+    "other->thin": 3
+   }
+  },
+  "data/volumes_run1": {
+   "lines": 310932,
+   "changed": 398,
+   "flips": {
+    "other->start": 284,
+    "other->runover": 84,
+    "other->thin": 23,
+    "runover->start": 3,
+    "start->thin": 3,
+    "runover->other": 1
+   }
+  }
+ },
+ "volumes": {
+  "data/volumes_books_first_clean_v2:1871BPL": {
+   "lines": 91679,
+   "flips": {
+    "other->start": 14,
+    "start->runover": 7
+   }
+  },
+  "data/volumes_books_first_clean_v2:1875BPL": {
+   "lines": 115258,
+   "flips": {
+    "other->start": 21,
+    "start->runover": 1
+   }
+  },
+  "data/volumes_books_first_clean_v2:1886BPL": {
+   "lines": 172279,
+   "flips": {
+    "other->start": 16
+   }
+  },
+  "data/volumes_books_first_clean_v2:1889BPL": {
+   "lines": 198028,
+   "flips": {
+    "other->start": 12,
+    "other->runover": 1
+   }
+  },
+  "data/volumes_books_first_clean_v2:1899xBPL": {
+   "lines": 291971,
+   "flips": {
+    "other->start": 111,
+    "other->runover": 5
+   }
+  },
+  "data/volumes_books_first_clean_v2:1903BPL": {
+   "lines": 175211,
+   "flips": {
+    "other->runover": 5,
+    "other->start": 17,
+    "start->runover": 9
+   }
+  },
+  "data/volumes_books_first_clean_v2:1904BPL": {
+   "lines": 169959,
+   "flips": {
+    "other->start": 85,
+    "other->runover": 10
+   }
+  },
+  "data/volumes_books_first_clean_v2:1906BPL": {
+   "lines": 202980,
+   "flips": {
+    "other->runover": 4,
+    "other->start": 28
+   }
+  },
+  "data/volumes_books_first_clean_v2:1907BPL": {
+   "lines": 182503,
+   "flips": {
+    "other->start": 32,
+    "other->runover": 22
+   }
+  },
+  "data/volumes_books_first_clean_v2:flushingnewyork188586boyd": {
+   "lines": 2296,
+   "flips": {
+    "other->thin": 3
+   }
+  },
+  "data/volumes_books_first_clean_v2:flushingnewyork189192boyd": {
+   "lines": 3630,
+   "flips": {
+    "other->thin": 8
+   }
+  },
+  "data/volumes_books_first_clean_v2:merceinscitydire00merc": {
+   "lines": 20315,
+   "flips": {
+    "runover->start": 2,
+    "other->start": 13,
+    "other->runover": 2
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgenerald192223p1trow": {
+   "lines": 464946,
+   "flips": {
+    "other->start": 30315,
+    "other->runover": 824,
+    "runover->start": 98,
+    "start->other": 7
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgenerald192223p2trow": {
+   "lines": 515698,
+   "flips": {
+    "other->start": 39473,
+    "other->runover": 823,
+    "start->other": 6,
+    "runover->start": 97,
+    "start->runover": 4
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldir1910p2trow": {
+   "lines": 182754,
+   "flips": {
+    "other->start": 78,
+    "other->runover": 4
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldir1910p3trow": {
+   "lines": 154043,
+   "flips": {
+    "other->start": 738,
+    "other->runover": 37,
+    "runover->start": 4
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldir1911p1trow": {
+   "lines": 188045,
+   "flips": {
+    "other->start": 133,
+    "other->runover": 6
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldir1912p1trow": {
+   "lines": 198183,
+   "flips": {
+    "other->start": 90
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldir1914p2trow": {
+   "lines": 207766,
+   "flips": {
+    "other->start": 3088,
+    "other->runover": 162,
+    "start->other": 2
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldire19142trow": {
+   "lines": 197381,
+   "flips": {
+    "other->start": 5675,
+    "other->runover": 268,
+    "start->other": 5
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldire1915trow": {
+   "lines": 1041950,
+   "flips": {
+    "other->start": 88950,
+    "other->runover": 573,
+    "start->other": 17,
+    "runover->start": 88
+   }
+  },
+  "data/volumes_books_first_clean_v2:trowsgeneraldire1917trow": {
+   "lines": 1112536,
+   "flips": {
+    "other->start": 85293,
+    "other->runover": 538,
+    "runover->start": 14,
+    "start->other": 10
+   }
+  },
+  "data/volumes_books_damaged_v6:brooklynnewyor1912p3broo": {
+   "lines": 64800,
+   "flips": {
+    "other->start": 28,
+    "start->other": 2
+   }
+  },
+  "data/volumes_books_damaged_v6:brooklynnewyork1909p1geor": {
+   "lines": 95919,
+   "flips": {
+    "other->start": 59,
+    "other->runover": 16
+   }
+  },
+  "data/volumes_books_damaged_v6:brooklynnewyorkc1905geor": {
+   "lines": 96870,
+   "flips": {
+    "other->start": 37,
+    "other->runover": 9
+   }
+  },
+  "data/volumes_books_damaged_v6:brooklynnewyorkc1909geor": {
+   "lines": 98037,
+   "flips": {
+    "other->start": 29
+   }
+  },
+  "data/volumes_books_damaged_v6:brooklynnewyorkc1910geor": {
+   "lines": 106221,
+   "flips": {
+    "other->start": 23,
+    "other->runover": 5
+   }
+  },
+  "data/volumes_books_damaged_v6:longworthsameric1826newy": {
+   "lines": 26584,
+   "flips": {
+    "other->start": 11,
+    "runover->start": 4
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1903p1trow": {
+   "lines": 151640,
+   "flips": {
+    "other->start": 90
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1903p2trow": {
+   "lines": 156789,
+   "flips": {
+    "other->start": 222,
+    "other->runover": 6
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1903p3trow": {
+   "lines": 107103,
+   "flips": {
+    "other->start": 245,
+    "other->runover": 5
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1904p1trow": {
+   "lines": 147648,
+   "flips": {
+    "other->start": 177,
+    "other->runover": 20
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1904p2trow": {
+   "lines": 159508,
+   "flips": {
+    "other->start": 89
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1905p1trow": {
+   "lines": 147809,
+   "flips": {
+    "other->start": 295,
+    "other->runover": 8
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1905p2trow": {
+   "lines": 152640,
+   "flips": {
+    "other->start": 440,
+    "other->runover": 49,
+    "start->other": 3
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1905p3trow": {
+   "lines": 110011,
+   "flips": {
+    "other->start": 134,
+    "other->runover": 8
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1906p1trow": {
+   "lines": 143801,
+   "flips": {
+    "other->start": 142,
+    "other->runover": 6
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1906p2trow": {
+   "lines": 163121,
+   "flips": {
+    "other->runover": 4,
+    "other->start": 522
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1906p3trow": {
+   "lines": 124082,
+   "flips": {
+    "other->start": 160,
+    "other->runover": 10
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1907p1trow": {
+   "lines": 152089,
+   "flips": {
+    "other->start": 738,
+    "other->runover": 66,
+    "runover->start": 7
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1907p2trow": {
+   "lines": 182900,
+   "flips": {
+    "other->start": 443,
+    "other->runover": 4
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1908p1trow": {
+   "lines": 128150,
+   "flips": {
+    "other->start": 190,
+    "other->runover": 1
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1908p2trow": {
+   "lines": 140869,
+   "flips": {
+    "other->start": 255
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1908p3trow": {
+   "lines": 131476,
+   "flips": {
+    "other->runover": 3,
+    "other->start": 88
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1908p4trow": {
+   "lines": 93046,
+   "flips": {
+    "other->start": 304,
+    "other->runover": 32
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1909p1trow": {
+   "lines": 170560,
+   "flips": {
+    "other->start": 636,
+    "other->runover": 34,
+    "start->other": 17
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1909p2trow": {
+   "lines": 175544,
+   "flips": {
+    "other->start": 1103,
+    "other->runover": 154,
+    "runover->start": 9,
+    "start->other": 2
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1909p3trow": {
+   "lines": 124673,
+   "flips": {
+    "other->start": 430,
+    "other->runover": 22
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1914p1trow": {
+   "lines": 209330,
+   "flips": {
+    "other->start": 2629,
+    "other->runover": 70,
+    "start->runover": 7
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldir1914p3trow": {
+   "lines": 157289,
+   "flips": {
+    "other->start": 2351,
+    "other->runover": 70
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldire19073trow": {
+   "lines": 127286,
+   "flips": {
+    "other->start": 977,
+    "other->runover": 119,
+    "start->other": 14
+   }
+  },
+  "data/volumes_books_damaged_v6:trowsgeneraldire19091trow": {
+   "lines": 143569,
+   "flips": {
+    "other->start": 271,
+    "other->runover": 39
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0023": {
+   "lines": 10738,
+   "flips": {
+    "other->start": 5
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0024": {
+   "lines": 10492,
+   "flips": {
+    "other->start": 7
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0027": {
+   "lines": 13852,
+   "flips": {
+    "other->start": 7
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0031": {
+   "lines": 23108,
+   "flips": {
+    "other->start": 18,
+    "other->runover": 1
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0040": {
+   "lines": 50558,
+   "flips": {
+    "other->start": 370,
+    "other->runover": 17
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0042": {
+   "lines": 54756,
+   "flips": {
+    "other->start": 29,
+    "other->runover": 7
+   }
+  },
+  "data/volumes_reocr_v2:micro_IABROOKLYN_0046": {
+   "lines": 6038,
+   "flips": {
+    "other->start": 8,
+    "other->thin": 3
+   }
+  },
+  "data/volumes_run1:1906BPL": {
+   "lines": 194201,
+   "flips": {
+    "other->start": 21
+   }
+  },
+  "data/volumes_run1:merceinscitydire00merc": {
+   "lines": 20366,
+   "flips": {
+    "other->start": 14,
+    "other->runover": 10,
+    "runover->start": 2
+   }
+  },
+  "data/volumes_run1:micro_IABROOKLYN_0030": {
+   "lines": 14250,
+   "flips": {
+    "other->thin": 12,
+    "other->runover": 12,
+    "other->start": 45,
+    "runover->start": 1
+   }
+  },
+  "data/volumes_run1:micro_IABROOKLYN_0036": {
+   "lines": 17535,
+   "flips": {
+    "other->start": 204,
+    "other->runover": 62,
+    "other->thin": 11,
+    "start->thin": 3,
+    "runover->other": 1
+   }
+  }
+ },
+ "sample": [
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:594:59",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    130,
+    2425,
+    719,
+    2474
+   ],
+   "raw_line": "\" G & Son (Giosue & Antonio) contrs 2078 Prospect av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1783:144",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    711,
+    1266,
+    1270,
+    1290
+   ],
+   "raw_line": "\" Benj meats 2619, 8th av h15 W112th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:686:317",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1386,
+    3274,
+    1969,
+    3323
+   ],
+   "raw_line": "\" Morris U (Dawes, Abbott & Chester) h54 Montgomery pl Bkn"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1907p1trow:1121:78",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    279,
+    2942,
+    964,
+    2969
+   ],
+   "raw_line": "\" Chas jr clerk Custom h h Rahway N J"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:392:176",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    563,
+    3188,
+    1141,
+    3215
+   ],
+   "raw_line": "\" Ernest E v-p Calkins & Holden h370"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:797:35",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    79,
+    2228,
+    356,
+    2252
+   ],
+   "raw_line": "line) 179 Macdougal"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:845:215",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    657,
+    3233,
+    1015,
+    3256
+   ],
+   "raw_line": "\" Edw chauf h401 W21st"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:237:211",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    640,
+    4357,
+    1226,
+    4403
+   ],
+   "raw_line": "\" Jas R pres Ashley Garages Inc h351 W86th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p2trow:175:195",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    628,
+    3281,
+    1215,
+    3304
+   ],
+   "raw_line": "\" Safe Deposit Co (N Y) Alex S Webb"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1696:489",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1910,
+    4360,
+    2376,
+    4383
+   ],
+   "raw_line": "\" Regina (wid Saml) h640 E9th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:743:312",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1295,
+    2263,
+    1762,
+    2286
+   ],
+   "raw_line": "s Morris H slsmn r49 Lenox av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:499:426",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1936,
+    3310,
+    2083,
+    3330
+   ],
+   "raw_line": "261 W45th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1622:218",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    745,
+    3986,
+    1333,
+    4035
+   ],
+   "raw_line": "\" Isaac pres N Y Millinery & Supply Co h166 W87th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:82:133",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    676,
+    1623,
+    1266,
+    1652
+   ],
+   "raw_line": "\" Amilleno Giuseppe pntr h202 E114th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1845:321",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1357,
+    3222,
+    1636,
+    3245
+   ],
+   "raw_line": "Jos lab h340 W49th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:928:42",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    93,
+    2005,
+    591,
+    2031
+   ],
+   "raw_line": "Kovitch Wolfe carver h639 E12th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p2trow:646:177",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    817,
+    2733,
+    1394,
+    2780
+   ],
+   "raw_line": "\" Jos (S & S Specialty Shop) r1218 Vyse av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1412:260",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1304,
+    1324,
+    1657,
+    1345
+   ],
+   "raw_line": "\" Bruce sten r656 E176th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1456:421",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1978,
+    2944,
+    2386,
+    2965
+   ],
+   "raw_line": "Louis mach h1636 Washn av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:632:80",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    79,
+    3402,
+    632,
+    3425
+   ],
+   "raw_line": "Glocks Fredk cooper 115 W25th h 19th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p2trow:570:414",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2108,
+    2755,
+    2231,
+    2775
+   ],
+   "raw_line": "Elizabeth"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1750:239",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    677,
+    4094,
+    1034,
+    4119
+   ],
+   "raw_line": "\" Michl carp h144 E17th"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1909p2trow:531:135",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    859,
+    1465,
+    1277,
+    1490
+   ],
+   "raw_line": "—Abraham jeweler 783 8th av"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1907p1trow:429:262",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1372,
+    3360,
+    2058,
+    3414
+   ],
+   "raw_line": "\" Persen M Insp 58 William R 33 h Elizabeth N J"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1904p1trow:183:143",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1055,
+    1672,
+    1456,
+    1697
+   ],
+   "raw_line": "\" Exerciser Co 1123 Bway"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:838:424",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2044,
+    1535,
+    2598,
+    1581
+   ],
+   "raw_line": "Morris glass 29 Roosevelt h1088 Washn av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1652:235",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    697,
+    4060,
+    1231,
+    4082
+   ],
+   "raw_line": "\" Geza mus dir h766 Cauldwell av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1680:533",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2572,
+    1148,
+    2950,
+    1174
+   ],
+   "raw_line": "Benj tailor h1445, 5th av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:268:428",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1999,
+    3619,
+    2531,
+    3643
+   ],
+   "raw_line": "Buzzone Franco wirewkr h434 E118th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1255:430",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1891,
+    2907,
+    2476,
+    2956
+   ],
+   "raw_line": "\" & Nashville R R Co (Ky) Charlton A Swope east frt agt 291 Bway R907"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:610:67",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    716,
+    845,
+    1303,
+    928
+   ],
+   "raw_line": "GENERAL, SUPPLY & REPAIR CO (RTN) (AnthoiiT Geoghan, Frederick"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire19142trow:763:239",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1025,
+    839,
+    1304,
+    863
+   ],
+   "raw_line": "\" Mishok John packer h145 E78th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:712:407",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1991,
+    3025,
+    2376,
+    3046
+   ],
+   "raw_line": "\" Wm E driver h216 E102d"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:631:328",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1881,
+    644,
+    2472,
+    718
+   ],
+   "raw_line": "Five & Fifty-Seven East Sixty-Fifth St Corp (N Y) Dorothy McLaurry pres Caroline H Bartlett sec Wm F Hamilton treas 55 E65th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1702:270",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1306,
+    1756,
+    1730,
+    1779
+   ],
+   "raw_line": "\" Cath (wid Hy) h563 W37th"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "longworthsameric1826newy:905:48",
+   "old": "runover",
+   "new": "start",
+   "bbox": [
+    473,
+    2884,
+    1101,
+    2920
+   ],
+   "raw_line": "Sharpe & Sutphen, whip-makers"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldire19073trow:797:334",
+   "old": "other",
+   "new": "runover",
+   "bbox": [
+    1332,
+    2583,
+    1460,
+    2602
+   ],
+   "raw_line": "113 Watts"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:286:124",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    699,
+    901,
+    1276,
+    950
+   ],
+   "raw_line": "\" Paul sec-treas Bencoe Exp & Imp Co Inc h White Plains N Y"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1914p3trow:121:225",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1303,
+    763,
+    1794,
+    787
+   ],
+   "raw_line": "Rosenhammer John M gilder h473 St Anns av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:467:236",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    720,
+    3877,
+    1310,
+    3951
+   ],
+   "raw_line": "Carrier Air Conditioning Co of Am (N Y) Koythan & Pryor agts 39 Courtlandt R900"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1905p1trow:117:15",
+   "old": "other",
+   "new": "runover",
+   "bbox": [
+    343,
+    1910,
+    518,
+    1938
+   ],
+   "raw_line": "'■*' Attorney."
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:790:173",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    805,
+    2322,
+    1365,
+    2395
+   ],
+   "raw_line": "S Co Inc (N Y) Saml Froehlich pres Harry Popolow v-p Harry Josephs treas trimmings 38 White"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1517:172",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    754,
+    2776,
+    1058,
+    2796
+   ],
+   "raw_line": "Florence h415 W134th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:411:193",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    662,
+    2665,
+    1244,
+    2739
+   ],
+   "raw_line": "DeGrauw Aymar & Co (N Y) Maude A Schmid pres Geo F Schmid v-p Chas A Berry sec Fredk M Nichols"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1001:395",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1940,
+    1480,
+    2408,
+    1501
+   ],
+   "raw_line": "\" Edw A carrier PO h340 E151st"
+  },
+  {
+   "root": "data/volumes_run1",
+   "record_id": "micro_IABROOKLYN_0036:228:38",
+   "old": "other",
+   "new": "runover",
+   "bbox": [
+    1514,
+    929,
+    2911,
+    1016
+   ],
+   "raw_line": "av. h. Jersey City :"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:299:520",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2522,
+    1848,
+    3107,
+    1894
+   ],
+   "raw_line": "\" Irving H (A Bernstein & Son) h2 W 111th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1732:81",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    71,
+    3361,
+    467,
+    3385
+   ],
+   "raw_line": "Chas B mfrs agt 78 Gold"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:732:85",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    138,
+    3049,
+    723,
+    3073
+   ],
+   "raw_line": "\" Jno C (Hatzel & Buehler) h89 W119th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1657:400",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1947,
+    1620,
+    2535,
+    1670
+   ],
+   "raw_line": "Tabor Bernhard com mer 31 Union sq W R306 h619 W141st"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1517:190",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    750,
+    3537,
+    1305,
+    3582
+   ],
+   "raw_line": "Geo F (Ga Nun & Parsons) h410 Riverside dr"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:676:461",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1991,
+    4247,
+    2351,
+    4270
+   ],
+   "raw_line": "Chas h1502 Crotona pk E"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p2trow:484:284",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1432,
+    2004,
+    1952,
+    2025
+   ],
+   "raw_line": "\" Haim (Rosen Bros) h218 W148th"
+  },
+  {
+   "root": "data/volumes_books_damaged_v6",
+   "record_id": "trowsgeneraldir1914p1trow:289:286",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1157,
+    3161,
+    1548,
+    3186
+   ],
+   "raw_line": "Brettman Addie G printer 43 W98th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p2trow:515:645",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2557,
+    3907,
+    3085,
+    3931
+   ],
+   "raw_line": "Blumenson pres Saml L Blumenson"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:382:544",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    2617,
+    2656,
+    3252,
+    2705
+   ],
+   "raw_line": "21. Melville adjuster 45 E17th R1520 h90 Pinehurst av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1917trow:1477:350",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1364,
+    3321,
+    1756,
+    3345
+   ],
+   "raw_line": "\" Edw F police h153 E86th"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldir1914p2trow:111:38",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    54,
+    1298,
+    573,
+    1349
+   ],
+   "raw_line": "\" Margaret T wid Wm T h130 Madison av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgenerald192223p1trow:222:298",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1329,
+    3373,
+    1653,
+    3398
+   ],
+   "raw_line": "\" Mary h901 Ogden av"
+  },
+  {
+   "root": "data/volumes_books_first_clean_v2",
+   "record_id": "trowsgeneraldire1915trow:1097:361",
+   "old": "other",
+   "new": "start",
+   "bbox": [
+    1326,
+    3250,
+    1684,
+    3271
+   ],
+   "raw_line": "Martin tmstr h228 E47th"
+  }
+ ]
+}

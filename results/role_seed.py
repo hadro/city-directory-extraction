@@ -5,6 +5,7 @@ with and without it, over every root the records are assembled from. No predicti
 
     python3 results/role_seed.py                   # -> results/role_seed.json
     python3 results/role_seed.py --sample 60       # + a uniform sample of changed lines to read
+    python3 results/role_seed.py --compare split   # the split-column peak instead (PIPELINE #45)
 
 Found 2026-11-04 on Trow 1909 p1 (round 13 lost 206 usable rows there): most boxes in a column
 started ~45 px left of their ink, the column's modal edge took them as the margin, and the lines
@@ -29,13 +30,13 @@ ROOTS = ["data/volumes_books_first_clean_v2", "data/volumes_books_damaged_v6",
 
 
 def one(args):
-    root, ident = args
+    root, ident, compare = args
     lines = []
     for p in sorted((REPO / root / ident).glob("chunk_*.jsonl")):
         lines += [json.loads(s) for s in p.read_text(encoding="utf-8").splitlines() if s.strip()]
     if not lines or not all((ln.get("context") or {}).get("page_size") for ln in lines):
         return root, ident, len(lines), Counter(), []
-    old, new = layout_roles(lines, names=False), layout_roles(lines)
+    old, new = layout_roles(lines, **{compare: False}), layout_roles(lines)
     per_leaf, flips, changed = Counter(), Counter(), []
     for ln, a, b in zip(lines, old, new):
         leaf = ln["context"]["leaf"]
@@ -50,9 +51,12 @@ def one(args):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--sample", type=int, default=0, help="changed lines to sample, uniformly")
-    ap.add_argument("--out", default=str(REPO / "results" / "role_seed.json"))
+    ap.add_argument("--compare", choices=("names", "split"), default="names",
+                    help="the layout_roles step to switch off for 'before' (split: PIPELINE #45)")
+    ap.add_argument("--out", help="default results/role_seed.json, or role_split.json")
     a = ap.parse_args(argv)
-    jobs = [(r, d.name) for r in ROOTS for d in sorted((REPO / r).iterdir())
+    a.out = a.out or str(REPO / "results" / ("role_seed.json" if a.compare == "names" else "role_split.json"))
+    jobs = [(r, d.name, a.compare) for r in ROOTS for d in sorted((REPO / r).iterdir())
             if d.is_dir() and any(d.glob("chunk_*.jsonl"))]
     out = {"roots": {}, "volumes": {}}
     pool_changed = []

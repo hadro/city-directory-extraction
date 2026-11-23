@@ -120,10 +120,10 @@ def _fit(pts):
     return mx - b * my, b
 
 
-def layout_roles(lines: list, names: bool = True) -> list:
+def layout_roles(lines: list, names: bool = True, split: bool = True) -> list:
     """Role of each line from its box alone: start | runover | other | thin (too few lines on the
-    leaf or in the column to fit a margin). `names=False` skips the surname seed (below), for
-    results/role_seed.py's before/after."""
+    leaf or in the column to fit a margin). `names=False` skips the surname seed (below), and
+    `split=False` the split-column peak, for results/role_seed.py's before/after."""
     roles = ["thin"] * len(lines)
     by_leaf = defaultdict(list)
     for i, ln in enumerate(lines):
@@ -137,7 +137,18 @@ def layout_roles(lines: list, names: bool = True) -> list:
              for i in ix}
         # column left edges: 2%-of-width bins holding >= 12% of the leaf's lines, merged within 6%
         bins = Counter(int(v * 50) for v in x.values())
-        peaks = sorted(b for b, c in bins.items() if c >= max(3, 0.12 * len(ix)))
+        need = max(3, 0.12 * len(ix))
+        peaks = [b for b, c in bins.items() if c >= need]
+        # ...or two neighbouring bins, neither enough alone, that are together: a column split
+        # across a bin edge. Trow 1915/1917 print five columns, ~20% of a leaf's lines each, so a
+        # split one is two ~10% bins, it merges into the column left of it, and off that margin
+        # every line is `other` (leaf 218 of 1915: 392 of 653; ~163k entry lines; PIPELINE #45).
+        # Only where no peak is within merge reach: beside one it would just move that column's
+        # left edge, and on Trow 1909 p2 leaf 237 that flipped the mode to the gutter boxes.
+        if split:
+            peaks += [b for b, c in bins.items() if bins[b + 1] < need <= c + bins[b + 1]
+                      and not any(b - 3 <= p <= b + 4 for p in peaks)]
+        peaks.sort()
         groups = []
         for b in peaks:
             if groups and b - groups[-1][1] <= 3:
@@ -828,6 +839,27 @@ def _self_test() -> int:
              for k, (x0, t) in enumerate(bpl)]
     roles = layout_roles(lines)
     assert roles[40:45] == ["start"] * 5, roles[40:45]
+    # A COLUMN SPLIT ACROSS A BIN EDGE is still a column. Trow 1915 leaf 218: five columns of
+    # ~130 lines on a 3273 px page; the middle three straddle 2% bins (76+55, 65+64, 75+46), none
+    # reaches 12% of the leaf alone, and they came out `other` off the first column's margin.
+    five = []
+    for c, (lo, hi) in enumerate([(85, 56), (76, 55), (65, 64), (75, 46), (118, 0)]):
+        edge = [131, 785, 1440, 2095, 2620][c]            # pixel x of the bin edge between lo / hi
+        five += [edge - 6] * lo + [edge + 6] * hi
+    lines = [{"raw_line": '" Jas clk h 1 Main', "context": {
+        "leaf": 5, "page_size": [3273, 4516], "bbox": [x0, 300 + 6 * k, x0 + 500, 322 + 6 * k]}}
+        for k, x0 in enumerate(five)]
+    assert Counter(layout_roles(lines)) == {"start": len(five)}, Counter(layout_roles(lines))
+    assert Counter(layout_roles(lines, split=False))["other"] == 381   # the defect it fixes
+    # ...but a split pair BESIDE a found column must leave it alone. Trow 1909 p2 leaf 237 (2327 px):
+    # a ditto column boxed at 1398 (`"` into the gutter) and 1445 (the ink), 16 more at ~1385 left
+    # of the bin edge; pulling those in made the gutter boxes the mode and the ink `runover`.
+    near = [(120, 87), (720, 99), (1385, 16), (1398, 31), (1445, 43)]
+    lines = [{"raw_line": '" Chas clk h 1 Main', "context": {
+        "leaf": 6, "page_size": [2327, 3660], "bbox": [x0, 300 + 6 * k, x0 + 500, 322 + 6 * k]}}
+        for k, x0 in enumerate(x0 for x0, n in near for _ in range(n))]
+    assert layout_roles(lines) == layout_roles(lines, split=False)
+    assert layout_roles(lines)[-43:] == ["start"] * 43, Counter(layout_roles(lines)[-43:])
     # align: a gold entry typed as one row matches a start + runover pair
     rows = [({"raw_line": t}, {}) for t in
             ["Holmes James M. fish, 42 Water, N. V. bh. Wash-", "ington av. n. Lafayette av",

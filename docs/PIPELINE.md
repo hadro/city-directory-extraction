@@ -4084,7 +4084,7 @@ the gate then refuses that opens on a capitalised word with an initial or an occ
 an address (`Gilman B notions 45 Greene`) takes the carry of its leaf or the one before, flagged
 `mark_lost`; and a firm's `& Davis express` takes its leaf's carry. A first draft without the
 capital and the address gave block surnames to advertisements ("Best of the World", "Call on us
-once"): 4,000 more changes, all of that kind.
+once"): 3,370 more changes over the three volumes, the sampled ones all of that kind.
 
 *Measured* on the current records' sequence (results of `resolve_cross_line` with and without it):
 1908BPL 7,629 carry results changed, 1907BPL 5,614, 1906BPL 5,858, every other volume tried 0

@@ -53,10 +53,16 @@ SPELLED = {"first": "1", "second": "2", "third": "3", "fourth": "4", "fifth": "5
 # streets.py's: "56 Bedford av, E. D."
 DISTRICT = re.compile(r"[, ]+([ew])\.? ?d\.?$", re.I)
 KINDS = {"av", "pl", "rd", "ct", "sq", "te", "al", "la", "dr", "bl", "ro", "co"}   # registry.KIND
-RANGE = re.compile(r"(\d+)-(\d+)\s+(.+?)(?:,?\s+before\s+(\d{4})(?:-\d+)?)?")
-NOTE = ("{street} was renumbered between the {y0} and {y1} directories, and this number is past "
-        "what the mapping reaches (or on a side it has no answer for): a line from before {y1} "
-        "may be about another house.")
+# a typed range: the link's "644-696 Court st, 1871 and earlier", or the older "..., before 1871-75"
+RANGE = re.compile(r"(\d+)-(\d+)\s+(.+?)(?:,?\s+(?:before\s+\d{4}(?:-\d+)?|\d{4}\s+and\s+earlier))?")
+# fit.graded's grades as the page labels an old group
+GRADES = {"A": "likely match", "B": "rough estimate"}
+INTRO = ("{street} in {place} was likely renumbered between the {y0} and {y1} directories, so the "
+         "same house may be listed under different numbers before and after. Below: listings at "
+         "{number} from {y1} on, then under the {olds} up to {y0}.")
+NOTE = ("{street} in {place} was likely renumbered between the {y0} and {y1} directories, but "
+        "there is not enough evidence to say what this number was before then: listings here from "
+        "{y0} and earlier may be for a different house.")
 
 
 def load(path) -> dict:
@@ -112,31 +118,35 @@ def printed(key: str) -> str:
     return " ".join([w.capitalize() for w in words] + [kind])
 
 
-def rests_on(chain: list, number: int, grade: str) -> str:
-    """What an answer rests on: the anchors of the chain's side within fit.NEAR of the number."""
+def rests_on(chain: list, number: int, grade: str, y1: int) -> str:
+    """What an answer rests on, for the page: the anchors of the chain's side within fit.NEAR of
+    the number (people listed at one number before the change and another after, and street-guide
+    corners), or for a B the nearest anchors either side."""
     side = [p for p in chain if p[1] % 2 == number % 2]
-    near = [p for p in side if abs(p[1] - number) <= fit.NEAR]
-    people = sum(not p[2] for p in near)
-    corners = len(near) - people
-    text = f"Grade {grade}: rests on {people} {'person' if people == 1 else 'people'} followed " \
-           f"across the change within {fit.NEAR} numbers"
-    text += f" and {corners} street-guide corner{'s' * (corners != 1)}" if corners else ""
     if grade == "B":
         lo = max(p[1] for p in side if p[1] <= number)
         hi = min(p[1] for p in side if p[1] >= number)
-        text += f"; the nearest on each side are at {lo} and {hi}"
-    return text + "."
+        return (f"The nearest houses that could be matched across the change are {lo} and {hi} in "
+                f"the {y1} numbering, so the old number here is less certain.")
+    near = [p for p in side if abs(p[1] - number) <= fit.NEAR]
+    people = sum(not p[2] for p in near)
+    corners = len(near) - people
+    parts = [f"{people} {'resident who' if people == 1 else 'residents who'} stayed put through "
+             f"the change, living within {fit.NEAR} house numbers of {number}"] if people else []
+    parts += [f"{corners} nearby {'corner' if corners == 1 else 'corners'} from the directory's "
+              f"street guide"] if corners else []
+    return "Based on " + ", and ".join(parts) + "."
 
 
 def old_form(numbers: list, rest: str, when: str, extra: dict) -> dict:
     """One group's search: the numbers (every other one of a bracket, at most 2 * AROUND + 1
-    around its middle), or none with a link for one too wide."""
+    around its middle), or none with a link for one too wide. `when` is the era, "1871 and earlier"."""
     lo, hi = numbers[0], numbers[-1]
     label = f"{lo}-{hi}" if lo != hi else str(lo)
     if len(numbers) > 2 * AROUND + 1:
         mid = (lo + hi) / 2
         numbers = sorted(sorted(numbers, key=lambda n: abs(n - mid))[:2 * AROUND + 1])
-    return {"title": f"As {label} {rest}, before {when} (renumbered between those directories)",
+    return {"title": f"Listed as {label} {rest}, {when}",
             "street": rest, "numbers": numbers, "only": True, **extra}
 
 
@@ -156,12 +166,12 @@ def forms(cw: dict, address: str, place: str = "Brooklyn") -> dict | None:
         if not street or not lo < hi or (hi - lo) // 2 + 1 > RANGE_MAX:
             return None
         y0, y1 = cw[(place, street)][:2]
-        when = f"{y0}-{str(y1)[2:]}"
-        return {"forms": [dict(old_form(list(range(lo, hi + 1, 2)), rest, when,
-                                        {"years": (None, y0), "era": f"before {when}",
-                                         "grade": "", "rests": "A range you asked for."}),
-                               title=f"As {lo}-{hi} {rest}, before {when}")], "note": "",
-                "range": True}
+        when = f"{y0} and earlier"
+        return {"forms": [old_form(list(range(lo, hi + 1, 2)), rest, when,
+                                   {"years": (None, y0), "era": when, "grade": "",
+                                    "rests": f"Every number from {lo} to {hi} on this side of the "
+                                             f"street, in the directories up to {y0}."})],
+                "note": "", "range": True}
     number, words, kind = fa.parse(address)
     rest = address.split(None, 1)[1]
     typed = street_key(words, kind, district)
@@ -170,7 +180,7 @@ def forms(cw: dict, address: str, place: str = "Brooklyn") -> dict | None:
     if not street or (typed != street and typed.partition(" ")[2] == street):
         return None
     y0, y1, chains, olds, others = cw[(place, street)]
-    when = f"{y0}-{str(y1)[2:]}"
+    when = f"{y0} and earlier"
     old = []
     for chain, old_key in zip(chains, olds):
         g = fit.graded(chain, int(number), 1)
@@ -178,24 +188,27 @@ def forms(cw: dict, address: str, place: str = "Brooklyn") -> dict | None:
             lo, hi, grade = g
             # the street the old numbers were printed under: what was typed unless that is another
             at = rest if old_key == typed else printed(old_key)
-            base = {"years": (None, y0), "era": f"before {when}", "grade": grade,
-                    "rests": rests_on(chain, int(number), grade)}
+            base = {"years": (None, y0), "era": when, "grade": grade,
+                    "rests": rests_on(chain, int(number), grade, y1)}
             if hi - lo > WIDE:
                 form = old_form([lo, hi], at, when, base)
-                form.update(numbers=[], span=(lo, hi), link=f"{lo}-{hi} {at}, before {when}")
+                form.update(numbers=[], span=(lo, hi), link=f"{lo}-{hi} {at}, {when}")
             else:
                 form = old_form(list(range(lo, hi + 1, 2)), at, when, base)
             old.append(form)
+    said = dict(street=printed(street.removesuffix(" (e.d.)")), place=place, number=number, y0=y0, y1=y1)
     if not old:
-        return {"forms": [], "note": NOTE.format(street=street.title(), y0=y0, y1=y1)}
+        return {"forms": [], "note": NOTE.format(**said)}
     # the directions the id's other keys lead the typed one with: "E. Baltic" lines are Baltic's
     same = sorted({k[:-len(typed)].strip().upper() for k in [street, *others]
                    if k.endswith(" " + typed)})
-    new = {"title": f"As {number} {rest}, {y1} on", "street": rest, "numbers": [int(number)],
-           "years": (y1, None), "only": False, "era": f"{y1} on", "same": same,
-           "grade": "", "rests": "Brooklyn's lines from before the change are not here: they used the "
-                                  "old numbers, below. Other places' lines are here in every year."}
-    return {"forms": [new, *old], "note": ""}
+    new = {"title": f"Listed as {number} {rest}, {y1} and later", "street": rest,
+           "numbers": [int(number)], "years": (y1, None), "only": False, "era": f"{y1} and later",
+           "same": same, "grade": "",
+           "rests": f"{place} listings from {y1} on. Earlier ones used the old numbers, below. "
+                    f"Listings outside {place} are shown from every year."}
+    olds = "old number it most likely had" if len(old) == 1 else "old numbers it may have had"
+    return {"forms": [new, *old], "note": INTRO.format(**said, olds=olds)}
 
 
 def five(cw: dict) -> dict:
@@ -211,12 +224,16 @@ def self_test():
                                                   [(893, 673, False), (967, 681, False)]])})
     p = forms(cw, "294 Court st")
     assert [f["title"] for f in p["forms"]] == [
-        "As 294 Court st, 1875 on",
-        "As 216 Court st, before 1871-75 (renumbered between those directories)"], p
+        "Listed as 294 Court st, 1875 and later", "Listed as 216 Court st, 1871 and earlier"], p
     assert p["forms"][1]["numbers"] == [216] and p["forms"][1]["grade"] == "A"
-    assert "followed across the change" in p["forms"][1]["rests"]
+    assert p["forms"][1]["rests"] == ("Based on 3 residents who stayed put through the change, "
+                                      "living within 10 house numbers of 294, and 1 nearby corner "
+                                      "from the directory's street guide."), p["forms"][1]["rests"]
+    assert "under the old number it most likely had up to 1871." in p["note"], p["note"]
+    assert p["note"].startswith("Court st in Brooklyn was likely renumbered between the 1871 and "
+                                "1875 directories"), p["note"]
     assert forms(cw, "100 Fulton st") is None and forms({}, "294 Court st") is None
-    assert forms(cw, "9999 Court st")["forms"] == [] and "past what the mapping reaches" in \
+    assert forms(cw, "9999 Court st")["forms"] == [] and "not enough evidence" in \
         forms(cw, "9999 Court st")["note"]
     # a bare name is the st, never the one other type there is; a typed type must match
     assert street_of(cw, "Brooklyn", ["myrtle"], "av") == "myrtle av"
@@ -234,12 +251,19 @@ def self_test():
     # a wide bracket is a note with the link that searches the range
     wide = five({("Brooklyn", "x"): (1871, 1875, [[(100, 10, False), (160, 20, False), (200, 40, False)]])})
     f = forms(wide, "30 X st")["forms"][1]
-    assert f["numbers"] == [] and f["link"] == "160-200 X st, before 1871-75", f
+    assert f["numbers"] == [] and f["link"] == "160-200 X st, 1871 and earlier", f
+    sparse = five({("Brooklyn", "x"): (1871, 1875, [[(100, 10, False), (200, 40, False)]])})
+    b = forms(sparse, "24 X st")["forms"][1]
+    assert b["grade"] == "B" and b["rests"].startswith("The nearest houses that could be matched "
+                                                       "across the change are 10 and 40 in the 1875 "
+                                                       "numbering"), b
     narrow = five({("Brooklyn", "x"): (1871, 1875, [[(100, 10, False), (110, 20, False)]])})
     assert forms(narrow, "14 X st")["forms"][1]["numbers"] == [100, 102, 104, 106, 108, 110]
-    # the link's form: every other number of the range, in the old years
-    r = forms(wide, "100-120 X st, before 1871-75")["forms"][0]
+    # the link's form: every other number of the range, in the old years; the older form still reads
+    r = forms(wide, "100-120 X st, 1871 and earlier")["forms"][0]
     assert r["numbers"] == list(range(100, 121, 2)) and r["years"] == (None, 1871)
+    assert r["title"] == "Listed as 100-120 X st, 1871 and earlier" and r["street"] == "X st", r
+    assert forms(wide, "100-120 X st, before 1871-75")["forms"][0]["numbers"] == r["numbers"]
     assert forms(wide, "100-9000 X st") is None
     # the renamed and merged streets, made up: each of old_street's numbers is the new number's,
     # one chain per old street, as export_crosswalk.py writes them (id, [(old_street, old)], new, keys)
@@ -267,31 +291,33 @@ def self_test():
 
     def heads(cw, text):
         p = forms(cw, text)
-        return p and [f["title"].split(", before")[0] for f in p["forms"][1:]], p and p["forms"][0]
-    when = "before 1871-75 (renumbered between those directories)"
+        return p and [f["title"].split(", 1871")[0] for f in p["forms"][1:]], p and p["forms"][0]
+    when = "1871 and earlier"
     # a Fulton av number is searched on Fulton av; a typed Fulton st keeps its own old numbers
-    assert forms(cw8, "100 Fulton st")["forms"][1]["title"] == f"As 52 Fulton st, {when}"
-    assert forms(cw8, "100 Fulton st")["forms"][2]["title"] == f"As 1174 Fulton av, {when}"
+    assert forms(cw8, "100 Fulton st")["forms"][1]["title"] == f"Listed as 52 Fulton st, {when}"
+    assert forms(cw8, "100 Fulton st")["forms"][2]["title"] == f"Listed as 1174 Fulton av, {when}"
     assert forms(cw8, "100 Fulton st")["forms"][2]["street"] == "Fulton av"
-    assert heads(cw8, "100 Fulton av")[0] == ["As 52 Fulton st", "As 1174 Fulton av"], "typed av reaches fulton"
+    assert heads(cw8, "100 Fulton av")[0] == ["Listed as 52 Fulton st", "Listed as 1174 Fulton av"], \
+        "typed av reaches fulton"
     # Baltic: "13 Baltic" was two houses; "E. Baltic" lines after 1875 are the new number's
     h, new_form = heads(cw8, "13 Baltic st")
-    assert h == ["As 13 E Baltic st", "As 13 W Baltic st"] and new_form["same"] == ["E", "W"], h
-    assert heads(cw8, "13 Warren st")[0] == ["As 13 E Warren st", "As 13 W Warren st"]
+    assert h == ["Listed as 13 E Baltic st", "Listed as 13 W Baltic st"] and new_form["same"] == ["E", "W"], h
+    assert heads(cw8, "13 Warren st")[0] == ["Listed as 13 E Warren st", "Listed as 13 W Warren st"]
     assert forms(cw8, "13 E Baltic st") is None, "an old form typed is not a new number"
     r = forms(cw8, "1-9 E Baltic st, before 1871-75")["forms"][0]
     assert r["street"] == "E Baltic st" and r["numbers"] == [1, 3, 5, 7, 9], r
     # Atlantic av: old numbers on Atlantic st and on Atlantic av, two streets; Atlantic st finds it
-    assert heads(cw8, "43 Atlantic av")[0] == ["As 37 Atlantic st", "As 107 Atlantic av"]
-    assert heads(cw8, "43 Atlantic")[0] == ["As 37 Atlantic", "As 107 Atlantic av"]   # typed as typed
-    assert heads(cw8, "9 Carroll pl")[0] == ["As 5 Carroll Park st"]
-    assert heads(cw8, "9 Duffield st")[0] == ["As 5 Stanton st"]
-    assert heads(cw8, "9 Fleet pl")[0] == ["As 5 Carll st", "As 7 Fleet pl"]
+    assert heads(cw8, "43 Atlantic av")[0] == ["Listed as 37 Atlantic st", "Listed as 107 Atlantic av"]
+    assert heads(cw8, "43 Atlantic")[0] == ["Listed as 37 Atlantic", "Listed as 107 Atlantic av"]   # typed as typed
+    assert heads(cw8, "9 Carroll pl")[0] == ["Listed as 5 Carroll Park st"]
+    assert heads(cw8, "9 Duffield st")[0] == ["Listed as 5 Stanton st"]
+    assert heads(cw8, "9 Fleet pl")[0] == ["Listed as 5 Carll st", "Listed as 7 Fleet pl"]
     # Elliott pl is S Elliott pl: typed either way, one old street, no direction to forgive in the
     # typed street's own key
-    assert heads(cw8, "30 Elliott pl")[0] == heads(cw8, "30 S Elliott pl")[0] == ["As 20 Elliott pl"]
+    assert heads(cw8, "30 Elliott pl")[0] == heads(cw8, "30 S Elliott pl")[0] == ["Listed as 20 Elliott pl"]
     assert heads(cw8, "30 Elliott pl")[1]["same"] == ["S"] and heads(cw8, "30 S Elliott pl")[1]["same"] == []
-    assert forms(cw0, "13 Baltic st")["forms"][1]["title"] == f"As 13 Baltic st, {when}", "old file"
+    assert forms(cw8, "30 Elliott pl")["note"].startswith("S Elliott pl in Brooklyn was likely")
+    assert forms(cw0, "13 Baltic st")["forms"][1]["title"] == f"Listed as 13 Baltic st, {when}", "old file"
     assert forms(cw0, "13 E Baltic st") is None
     assert printed("e baltic") == "E Baltic st" and printed("fulton av") == "Fulton av"
     assert fa.parse("13 " + printed("e baltic")) == ("13", ["e", "baltic"], "st")

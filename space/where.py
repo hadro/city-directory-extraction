@@ -79,22 +79,39 @@ def same_name(asked: str, today: str) -> bool:
 
 def today(number: str, words: list, kind: str, place: str) -> dict:
     """The address in `place` today: {"label", "lat", "lon"} for a pin, else {"streets"}: the
-    streets that might be it (none, or several). Raises if GeoSearch does not answer."""
+    streets that might be it (none, or several), and "street_today": whether GeoSearch has the
+    street there with other numbers. Raises if GeoSearch does not answer."""
     direction, street = fa.split_direction(words)
     asked = "".join(street)
     both_ways = not direction and fa.ordinal(asked) and place == "Manhattan"
     queries = [" ".join(x for x in (number, DIRS.get(d, ""), *street, KINDS.get(kind, "")) if x)
                + f", {place}" for d in (("e", "w") if both_ways else (direction,))]
-    found = {}
+    found, street_today = {}, False
     for q in queries:
         for borough, n, name, label, lat, lon in geosearch(q):
             d, s, k = street_of(name)
-            if (borough == place and n == number and same_name(asked, s)
+            if (borough == place and same_name(asked, s)
                     and (not direction or d == direction) and (not kind or k == kind)):
-                found.setdefault((d, s, k), dict(label=label, lat=lat, lon=lon))
+                if n == number:
+                    found.setdefault((d, s, k), dict(label=label, lat=lat, lon=lon))
+                street_today = True
     if len(found) == 1:
         return next(iter(found.values()))
-    return {"streets": [f["label"] for f in found.values()]}
+    return {"streets": [f["label"] for f in found.values()], "street_today": street_today}
+
+
+def nearest(number: str, words: list, kind: str, place: str) -> dict | None:
+    """The closest number on the same side of the street (same parity) that GeoSearch has today,
+    up to 6 either way, as today()'s pin with its "number"; None if there is none. 294 Court st
+    is not an address today (292 and 296 are), so this gives 292."""
+    if not number.isdigit():
+        return None
+    for step in (2, 4, 6):
+        for n in (int(number) - step, int(number) + step):
+            spot = today(str(n), words, kind, place) if n > 0 else {}
+            if "lat" in spot:
+                return dict(spot, number=str(n))
+    return None
 
 
 def metres(lat1, lon1, lat2, lon2) -> float:
@@ -163,6 +180,8 @@ def locate(res: dict, places: list) -> list:
             number, DIRS.get(direction, ""), *street, KINDS.get(k, "")) if x)
         try:
             spot = today(number, words, k, place)
+            if spot.get("street_today") and not spot["streets"]:
+                spot["nearest"] = nearest(number, words, k, place)
         except (OSError, ValueError, KeyError) as err:
             out.append({"place": place, "query": query, "error": str(err)})
             continue
@@ -179,5 +198,7 @@ if __name__ == "__main__":
     number, words, kind = fa.parse(sys.argv[1])
     spot = today(number, words, kind, sys.argv[2])
     print(spot)
+    if spot.get("street_today") and not spot["streets"]:
+        print("nearest:", nearest(number, words, kind, sys.argv[2]))
     if "lat" in spot:
         print(street_view(spot["lat"], spot["lon"]) if KEY else "no GOOGLE_MAPS_API_KEY")

@@ -158,6 +158,8 @@ why there is no pin:
 - "131 110th st" is East or West, so there's no pin, and both are listed.
 - Brooklyn's 45 Fulton is not there today: GeoSearch answers 415 Fulton and Manhattan's 45
   Fulton, which is why its own `match_type` is not trusted.
+- 294 Court st: the street is there today but the number is not (292 and 296 are), so the page
+  says so and links the nearest number on the same side, looking up to 6 either way.
 
 With `GOOGLE_MAPS_API_KEY` set (on the Space, a secret), each pin also gets a "Street View ↗"
 link. It appears only when Google's metadata request, which is free, finds Google's own outdoor
@@ -272,11 +274,14 @@ the same Parquet. So neither shows a held-out row, such as line 1906BPL:1193:111
 
 Brooklyn renumbered most streets between its 1871 and 1875 directories (docs/RENUMBERING_PLAN.md),
 so "465 Court st" before the change was about 643-651. For a Brooklyn address inside a fitted chain
-the finder also searches the old numbers, each form only in its own years, and shows GROUPS:
-"As 465 Court st, 1875 on" and "As 643-651 Court st, before 1871-75 (renumbered between those
-directories)", the old one with a line on what it rests on and the grade (A: an anchor's own
-number or anchors within 10 on both sides; B: a wider bracket; C, past a chain's end, gives no
-numbers, only a note that the mapping does not reach). Brooklyn 1871-75 only.
+the finder also searches the old numbers, each form only in its own years, and shows GROUPS under
+a note that the street was likely renumbered between the two directories: "Listed as 465 Court
+st, 1875 and later" and "Listed as 643-651 Court st, 1871 and earlier", the old one with a label
+for its grade and a line in plain words on what it rests on (A, "likely match": an anchor's own
+number or anchors within 10 on both sides, counted as residents who stayed put and street-guide
+corners; B, "rough estimate": a wider bracket, with the nearest anchors; C, past a chain's end,
+gives no numbers, only a note that there is not enough evidence). Brooklyn 1871-75 only. The
+wording (eras.INTRO, NOTE, GRADES, rests_on) was rewritten for general readers 2026-11-19.
 
 - **Data.** `crosswalk.csv` beside the records (`uv run --with duckdb==2.0.0 python
   addresses/export_crosswalk.py`, from `data/addresses/anchors.parquet`; 8,225 anchors, 344 KB).
@@ -286,14 +291,14 @@ numbers, only a note that the mapping does not reach). Brooklyn 1871-75 only.
 - **Renamed and merged streets (2026-11-16).** `crosswalk.csv`'s `street` is the registry's id
   (addresses/registry.py), not always a key as printed; its last two columns say the rest. `old_street`
   is the key a chain's old numbers were printed under: a group is titled with it and searched on it
-  ("As 1173 Fulton av, before 1871-75" for a Fulton st address; Atlantic av's old numbers are on
+  ("Listed as 1173 Fulton av, 1871 and earlier" for a Fulton st address; Atlantic av's old numbers are on
   "Atlantic" and on "Atlantic av", two searches; one Baltic or Warren number was two houses, so one
-  group per half, "As 13 E Baltic st" and "As 13 W Baltic st"). `keys` is the id's other printed keys
+  group per half, "Listed as 13 E Baltic st" and "Listed as 13 W Baltic st"). `keys` is the id's other printed keys
   (`registry.keys` in the later year, USED merges): a typed "Elliott pl" or "Atlantic" reaches "s
-  elliott pl" or "atlantic av" through it, and a typed "E Baltic st, before 1871-75" range (a bracket
+  elliott pl" or "atlantic av" through it, and a typed "E Baltic st, 1871 and earlier" range (a bracket
   link's form) through "e baltic". Nothing from addresses/ is read at run time. A file without the
   columns reads as before. A typed "13 E Baltic st" is the old form of a half, not a new number: no
-  groups, as before. In the "1875 on" group a Brooklyn line printed "E. Baltic" or "W. Baltic" (or "S.
+  groups, as before. In the "1875 and later" group a Brooklyn line printed "E. Baltic" or "W. Baltic" (or "S.
   Elliott pl" for a typed "Elliott pl") is not flagged another street: after 1875 it is the same
   number on the one run (Hirsh 303 E. Baltic 1875, 303 Baltic 1876-78; Schilling 247 Baltic 1878-83,
   247 W. Baltic 1880; Burke 154 W. Baltic = 154 Baltic 1884; about 35 lines of E./W. 1875-89 against
@@ -302,8 +307,8 @@ numbers, only a note that the mapping does not reach). Brooklyn 1871-75 only.
 - **Which forms.** `eras.forms`: per chain of the street, `fit.graded(chain, number, 1)`. A or B gives
   a bracket of old numbers, searched on the old side the chain is for, at most 5
   either side of its middle; a bracket wider than `WIDE` (20) is a note with a link, which types
-  "644-696 Court st, before 1871-75" into the box (a range address, every other number, the old
-  years). Two chains reaching one new number are two groups. Only when Brooklyn is among the places.
+  "644-696 Court st, 1871 and earlier" into the box (a range address, every other number, the old
+  years; the older form ", before 1871-75" still reads). Two chains reaching one new number are two groups. Only when Brooklyn is among the places.
 - **Years.** An old number is searched with `years=(None, 1871)` in SQL (`find(years=...)`), and its
   lines kept only where they are Brooklyn's (the marker rule). The new number is searched as
   before and Brooklyn's lines before 1875 dropped after grading, because "place" is decided from the

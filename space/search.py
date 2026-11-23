@@ -498,7 +498,7 @@ class Records:
                 best.setdefault(h["record_id"], h)
             groups.append(dict(f, hits=list(best.values())))
         main = dict(base, address=address) if plan["forms"][0]["only"] else base
-        return dict(main, groups=groups, hits=[h for g in groups for h in g["hits"]], note="",
+        return dict(main, groups=groups, hits=[h for g in groups for h in g["hits"]], note=plan["note"],
                     seconds=time.time() - t)
 
     def residents(self, hits: list, number, words, kind, dist) -> dict:

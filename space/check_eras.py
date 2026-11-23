@@ -17,8 +17,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-NEW = "As {a}, 1875 on"
-OLD = "As {a}, before 1871-75 (renumbered between those directories)"
+NEW = "Listed as {a}, 1875 and later"
+OLD = "Listed as {a}, 1871 and earlier"
 # The brackets are the built crosswalk's: when a rebuild moves an anchor, a case here moves too.
 # (PIPELINE #42 moved three, 2026-11-19: 462 Court, 677 Myrtle and 43 Atlantic had rested on the
 # 4B's digit swaps, 1871 "260 Court" for a printed 620 and the like.)
@@ -74,10 +74,12 @@ def run(base: str, dump: Path | None):
             page.click("#go")
             page.wait_for_function(
                 "() => /\\d+ lines in [\\d.]+ s/.test(document.body.innerText)", timeout=180000)
-            heads = [h.inner_text() for h in page.query_selector_all("h2")
-                     if h.inner_text().startswith("As ")]
-            rests = [t.inner_text() for t in page.query_selector_all("p.terms")
-                     if t.inner_text().startswith(("Grade", "Not searched"))]
+            # the heading without its grade label
+            heads = [h.evaluate("e => e.firstChild.textContent.trim()") for h in page.query_selector_all("h2")
+                     if h.inner_text().startswith("Listed as ")]
+            rests = [t.inner_text() for t in page.query_selector_all("h2 .flag, p.terms")
+                     if t.inner_text().startswith(("likely", "rough", "Based on", "The nearest",
+                                                   "The old number"))]
             n_links = len(page.query_selector_all("a.era-run"))
             print(f"{address!r}: {heads}\n    {rests}\n    links: {n_links}")
             assert heads == want, (address, heads)
@@ -99,7 +101,7 @@ def run(base: str, dump: Path | None):
         page.click("a.era-run")
         page.wait_for_function("() => document.querySelector('#address textarea').value.includes('198-230')")
         page.wait_for_function(
-            "() => [...document.querySelectorAll('h2')].some(h => h.innerText.startsWith('As 198-230'))"
+            "() => [...document.querySelectorAll('h2')].some(h => h.innerText.startsWith('Listed as 198-230'))"
             " && !document.querySelector('a.era-run')", timeout=300000)
         print("link:", page.input_value("#address textarea"), "->",
               [h.inner_text() for h in page.query_selector_all("h2")])

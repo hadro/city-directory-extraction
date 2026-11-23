@@ -73,6 +73,11 @@ CSS = """
 .flag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px;
         border: 1px solid var(--border-color-primary); white-space: nowrap; }
 .flag.look { border-color: #d97706; color: #d97706; }
+/* an old group's grade (eras.GRADES); darker in light mode for 4.5:1 at 11px */
+.flag.likely { border-color: #15803d; color: #15803d; }
+.flag.rough { border-color: #b45309; color: #b45309; }
+.dark .flag.likely { border-color: #4ade80; color: #4ade80; }
+.dark .flag.rough { border-color: #fbbf24; color: #fbbf24; }
 .terms { color: var(--body-text-color-subdued); font-size: 13px; }
 details.aside { margin: 4px 0 12px 16px; color: var(--body-text-color-subdued); }
 .where { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -480,14 +485,18 @@ def group_html(g: dict, places: list) -> str:
     """A group of a renumbered street (eras.py): its heading, what it rests on, and its lines, or
     for a bracket too wide to search the note and the link that runs the range."""
     e = html.escape
-    out = [f'<h2>{e(g["title"])}</h2>']
+    label = eras.GRADES.get(g["grade"])
+    chip = f' <span class="flag {"likely" if g["grade"] == "A" else "rough"}">{label}</span>' \
+        if label else ""
+    out = [f'<h2>{e(g["title"])}{chip}</h2>']
     if g["rests"]:
         out.append(f'<p class="terms">{e(g["rests"])}</p>')
     if g.get("link"):
         lo, hi = g["span"]
-        out.append(f'<p class="terms">Not searched: {hi - lo} numbers wide, more than {eras.WIDE}. '
-                   f'<a href="#" class="era-run" data-address="{e(g["link"])}">Search the range '
-                   f'{lo}-{hi} anyway</a> ({(hi - lo) // 2 + 1} numbers, searched together: it '
+        out.append(f'<p class="terms">The old number can only be narrowed down to somewhere '
+                   f'from {lo} to {hi}, too many to search automatically. '
+                   f'<a href="#" class="era-run" data-address="{e(g["link"])}">Search all of '
+                   f'{lo}-{hi}</a> ({(hi - lo) // 2 + 1} numbers on this side of the street; it '
                    f'takes a few seconds).</p>')
     else:
         out += lines_html([h for h in g["hits"] if h["place"] in places])
@@ -580,6 +589,17 @@ def where_html(res: dict | None, places: list) -> str:
                        + ", ".join(f'<a href="{osm_search(s)}" target="_blank">'
                                    f'{e(s.split(",")[0].title())}</a>' for s in w["streets"])
                        + '.</p></div>')
+        elif w["street_today"]:
+            number, street = w["query"].split(" ", 1)
+            near = w.get("nearest")
+            close = (f'The nearest number on its side is <a href="https://www.openstreetmap.org/?mlat='
+                     f'{near["lat"]}&mlon={near["lon"]}#map=18/{near["lat"]}/{near["lon"]}" '
+                     f'target="_blank">{e(near["label"].split(",")[0].title())} ↗</a>. '
+                     if near else "")
+            out.append(f'<div>{head}<p class="terms">{e(street)} is in {e(w["place"])} today, but '
+                       f'has no number {e(number)}: the lot may have been joined to a '
+                       f'neighbour\'s. {close}<a href="{osm_search(w["query"] + ", " + w["place"])}" '
+                       f'target="_blank">Search OpenStreetMap ↗</a></p></div>')
         else:
             out.append(f'<div>{head}<p class="terms">No such address in {e(w["place"])} today: the '
                        f'street may have been renamed or renumbered, or be gone. '

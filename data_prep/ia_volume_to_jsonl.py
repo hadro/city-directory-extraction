@@ -344,6 +344,41 @@ MODEL_INDENT = 0.5
 RUNNING_HEAD = re.compile(r"^(?=.*\b\d{1,4}\b)(?=.*[A-Z]{2})(?!.*[a-z])(?!.*-\s*$)\S+(?:\s+\S+){0,5}\s*$")
 # ...measured from where the entry's TEXT begins for a line that opens like a name (join_wraps).
 ENTRY_OPENING = re.compile(r"^[A-Z][a-z'’]+[A-Za-z'’-]*\s+(?:[A-Z][a-z]*\.?|&)(?:\s|$)")
+# Whether a line's TEXT starts an entry, for join_wraps' indent rule (PIPELINE #47). A printed
+# ditto mark always does (`— John engineer h 564 E 144th`, `—National Bank 35 Nassau`). Under an
+# entry that opens with a mark, so inside a block, so does a ditto line whose dash the OCR lost --
+# a given name the corpus prints at least GIVEN_MIN times, then an initial, `&`, `(` or a
+# lowercase word that is no street word (`Moses real estate`, `Thos A plumber`) -- and a surname
+# line, a capitalised word then such a given name (`McFaul Celia wid Chas`). Not a place: the
+# run-overs open on a place (`Ridge N J`, `Canaan Ct`, `Cove L I`, `St Nicholas av`).
+GIVEN_MIN = 5
+MARK_OPENING = re.compile(r'^[—–"“”„]')
+STREET_WORDS = frozenset("av ave st pl rd ct sq la al dr blvd pk".split())
+LOST_DASH_NEXT = re.compile(r"(?:[A-Z]\.?|&|\(.*|[a-z].*)")
+PLACE_PAIR = re.compile(r"\b(?:N\.?\s?[JY]|L\.?\s?I|S\.?\s?I)\b")
+_GIVEN = None
+
+
+def opens_entry(text: str, block: bool) -> bool:
+    global _GIVEN
+    if MARK_OPENING.match(text):
+        return True
+    t = text.split()
+    if not block or len(t) < 2 or PLACE_PAIR.search(" ".join(t[:4])):
+        return False
+    if _GIVEN is None:
+        _GIVEN = set()
+        for line in (REPO / "data_prep" / "names" / "given_harvested.tsv").read_text(
+                encoding="utf-8").splitlines():
+            name, _tab, n = line.partition("\t")
+            if n.strip().isdigit() and int(n) >= GIVEN_MIN:
+                _GIVEN.add(name.strip())
+    w0, w1 = t[0].rstrip(".,"), t[1].rstrip(".,")
+    if w1.lower() in STREET_WORDS or (len(t) > 2 and t[2].rstrip(".,").lower() in STREET_WORDS):
+        return False
+    if w0 in _GIVEN and LOST_DASH_NEXT.fullmatch(t[1]):
+        return True                                       # a ditto line, its dash lost
+    return re.fullmatch(r"[A-Z][a-z'’]+[A-Za-z'’-]*,?", t[0]) is not None and w1 in _GIVEN
 
 
 def word_parent(text):
@@ -559,6 +594,15 @@ def join_wraps(lines, med_h, deep_indent=False, indent_ratio=INDENT_RATIO, cont=
             # join_wraps runs before the filters that drop it (1879BPL at 1.25: "917 SMI" + "Smith
             # John, mason, h 72 Greenpoint av", 5 of 5 sampled joins; PIPELINE #32, 2026-10-29)
             capped = capped or (len(out) == 1 and RUNNING_HEAD.match(pt) is not None)
+            # A model-read start whose text starts an entry is not a run-over, however far in it
+            # sits: Trow hangs its dash in the margin and the layer reads some lines' starts late,
+            # so the next entry clears the indent (Trow 1907 p2 `— Fred F dentist 300 W 17th` +
+            # `— John engineer h 564 E 144th`; `— Moses clerk ...` + `Moses real estate ...`;
+            # PIPELINE #47). The indent cannot tell them apart; the text can (opens_entry).
+            capped = capped or (cont is not None and sources is not None and not cont[i]
+                                and sources[i] in ("model", "model-only")
+                                and opens_entry(text, starts[-1] is not None
+                                                or MARK_OPENING.match(pt) is not None))
             if (not capped and indent > floor * med_h
                     and 0 < box[1] - pb[1] < VGAP_RATIO * med_h
                     and min(box[2], pb[2]) - max(box[0], pb[0]) > OVERLAP_FRAC * (box[2] - box[0])):

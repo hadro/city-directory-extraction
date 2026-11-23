@@ -1998,7 +1998,16 @@ Lines harvested: **+180,098 over the book volumes** (Trow 1914's four parts +16.
 each, 1917 +8.3k, Brooklyn 1912 and c00broo +6.4k each), **+~11k over the microfilm**
 (brooklynnewyorkc19123broo +3,606, its banners 5,702 -> 2,107); samples read as entries. The
 microfilm was re-harvested, NOT re-dumped (it would bring #32's import changes, untested there):
-open. Round 13 restaged as one delta over the three tiers (BOOKSCAN_HANDOFF, update 2026-11-03
+open. **Tested 2026-11-21, NOT adopted:** re-dumped to scratch (`reocr_pair.py dump
+lightonocr-3-1b-greedy-torch --root data/reocr_halves --out-dir`), 4,406 of 12,044 pages change,
+5,086 lines' text. Of 24 read: run-overs joined (`— Wm J plumber h 260 Rogers av`, `Cornell
+Maria, wid. Isaac`), an entry recovered from junk (`—Ferdinand G coffee ... h 970 E 18th`), dashes
+put back (`— Karl M coffee`); but 6 of 24 gained a speck in front (`- South Brooklyn Market`,
+`_ Grogan Bernard`, `*. Rose John`, `| Thompson Robert`): 2,596 lines whose only change is a
+non-word token in front. Cause: `uncut` pastes back the layer's words left of a tile edge even
+where the model read the line whole and nothing outside is a word; on book scans those are cut
+words, on fresh tesseract over film they are specks. Needs a guard scoped to that layer (else
+it moves the book tiers' dumps too) and a second read before it rides a round. Round 13 restaged as one delta over the three tiers (BOOKSCAN_HANDOFF, update 2026-11-03
 evening): 287,920 prompts, 15 tasks.
 
 **36. The rest of the re-OCR import in parallel (found 2026-11-03, #35 batch 3's re-import; after
@@ -2876,6 +2885,8 @@ the cause is layout, not extraction:** 96,317 of 1915's rows have role `other` (
 leaf: half the leaves have none, a quarter 17-20%. These are the two camera-frame volumes (boxes
 tall and narrow on the IIIF canvas), so suspect `layout_roles`' margin on the turned frame. OPEN;
 the role is not in the 4B's input, so a fix needs a re-derive and re-assembly, no GPU.
+**Found and fixed 2026-11-21 as #45: not the frame, a column split across a bin edge** (Trow
+1915 0.786 -> 0.859 usable per printed name once re-assembled).
 (b) **The damaged tier's 6,318 table tiles re-read** (34 volumes; Longworth 1798 had none; 0 EMPTY,
 36 looped): `import --ids <35> --prefer lightonocr-3-1b-greedy-vllm-notables`, then the canary's 4
 for the figure fix (`--root data/reocr_books_halves --page-dir data/reocr_books`). On the 4,794
@@ -3943,6 +3954,38 @@ telephone number counts in no field (`phone_numbers`, lab `bcb4af6`): on the 48 
 lines gone, every one a telephone number ("Tel. Call, N South", "Telephone, N Bay Ridge"), none
 new. Live after it: "137 South" 1 exact line, a real one; "37 Front" 19 street lines flagged Frost.
 
+**45. Five-column pages lost their middle columns to `other`. FIXED 2026-11-21: code, records
+(re-assembled, checked row by row, swapped in), browse.db, and with #46's upload the Parquet and
+the Hub (`NYUEngelberg/nyc-directory-finder-data` bfaa08f, Space restarted and serving it:
+15,497,151 rows, usable 14,376,880) (found tracing round 12's open Trow 1915/1917 loss).** Trow 1915 had 97,502 rows `other` (83,183 entry-shaped) and Trow 1917 90,483
+(79,581), against 3% on Trow 1914 p2. Trow 1915 leaf 218 prints five columns of ~130 lines at x
+130, 757, 1368, 2010 and 2633 (3273 px page); `layout_roles` found two. A column counts only where
+one 2%-of-width bin holds 12% of the leaf's lines, and with five columns each is ~20%, so a column
+straddling a bin edge is two ~10% bins (76+55, 65+64, 75+46 there): it is not found, merges into
+the column left of it, and every line off that margin is `other`. Bimodal by leaf because it
+depends on where the edges fall; Trow 1917 leaf 1423 the same (54+60, 77+66, 57+69).
+The fix (`layout_roles(split=)`, default on, self-tested on both geometries): two neighbouring
+bins, neither enough alone, that are together, are a column -- but only where no found peak is
+within merge reach. A first version without that guard moved found columns' left edges, and on
+Trow 1909 p2 leaf 237 (a ditto column boxed at the `"` 1398 and the ink 1445, #38's geometry) it
+pulled 16 more lines in, flipped the mode to the gutter boxes and made the ink `runover`: 491
+lines left `start`, against 116 with the guard. Measured with `results/role_seed.py --compare
+split` over the four roots: **268,028 `other -> start`** (first/clean 254,182, damaged 13,118,
+reocr 444, run 1 284), 4,153 `other -> runover`, 323 `runover -> start`; **116 leave `start`**.
+Read: of 59 uniform gains 55 are entries by their text (`" T Chas sec Am News Co h45 E82d`,
+`Doggette Robt composer r145 W138th`) and 4 are ad or run-over text that is not entry-shaped
+(`Bathgate av`); of the 116 losses ~35 are ad copy (`Telephone, Barclay 6624`, `Send for`) and ~70
+real entries in short runs on single leaves (1909 p1 leaf 1023 16, Trow 1907 c3 leaf 123 14,
+1903BPL leaf 1011 9) -- a known cost. The three shipping tiers re-assembled into scratch and
+checked with `results/role_reassembly_check.py` (15,776,206 rows: only `role` and `usable` differ,
+`usable` only where the role did, no row-count mismatch): **usable +236,602, -80** (first/clean
++223,774, damaged +12,484, reocr +344). Trow 1915 868,743 -> 949,418, **0.786 -> 0.859 per printed
+name** (1,104,676); 1917 942,224 -> 1,018,932; 1922/23 p1 +24,488, p2 +32,356. Run 1 not
+re-assembled (the export leaves it out). **Landed** the same evening: the re-assembly moved over
+`data/records_books_first_clean`, `data/records_books_damaged` and `data/records` (reocr's 39) with
+their summaries, then `build_db.py --rebuild` (16,087,138 rows, 25.4 GB, 41 min; Trow 1915 `other`
+97,502 -> 7,996 in browse.db, total usable in `records` 14,376,880).
+
 **46. The finder: the Bronx, a typed place, split fractions, one edition's label; Upington's lost
 marks measured. DONE 2026-11-21 (asked by hadro, after #44's spot check).**
 
@@ -3983,6 +4026,33 @@ we split the work so build_parquet and the upload ran once): `NYUEngelberg/nyc-d
 `bfaa08f`, 15,497,151 rows, usable 14,376,880, sha256 checked, the Space restarted and checked
 ("1 Harman" lists 1813 and 1813/14 Longworth; "565 Courtlandt av" is the Bronx's). The Upington
 carry rule will ride #47's NYU delta re-assembly.
+
+**47. ~~The joiner glues the next entry under a dash-led one~~ BUILT 2026-11-21, NOT YET STAGED
+(the open item under #32, "the joiner still glues a lost-dash line under a dash-led entry").**
+A census of Trow 1907 p2's 4,238 joins of a model-read start (`cont` 0) found the glue is mostly
+NOT a lost dash any more: #32 (g) put the dash back at import (`— Fred F dentist 300 W 17th` +
+`— John engineer h 564 E 144th`, `— Jacob h 5 W 116th` + `— Jacob baker 12 Av D`), and the line
+still cleared the indent because its box starts where the layer read it, late. The rest: lost-dash
+given names (`— Moses clerk ...` + `Moses real estate ...`), surname lines (`— Saml K clerk ...` +
+`McFaul Celia wid Chas h 343 E 30th`). The real run-overs open on a place (`Cove L I`, `Centl pk W`,
+`Ridge N J`, `88th`). So the test is on the text (`ia_volume_to_jsonl.opens_entry`): a model-read
+start does not join on the indent when it opens with a ditto mark (also glued, `—National Bank`),
+or, under an entry that opens with one, on a harvested given name (count >= 5) then an initial,
+`&`, `(` or a lowercase word, or on a capitalised word then such a given name -- unless a street
+word follows (`St Nicholas av`, `Morris av`) or a place pair sits in the first four tokens (`N J`,
+`L I`). A first version (given names only) removed 19 joins on 1907 p2, every one glue.
+Measured with `eval/line_assembly.py joins HEAD` over all 153 re-OCR'd volumes: **3,102,407 joins,
+23,339 removed, 1,863 added** (Trow 1914 p2 -1,790, Trow 1914 vol 2 -1,491, 1922/23 p2 -1,402 +244,
+Brooklyn 1912 -934, 1922/23 p1 -759 +143). An addition is a run-over that the glue had held on the
+wrong entry and now joins its own. Read on page images, uniform (seed 46, 1907 p2, 1909 p1,
+Brooklyn 1905 p1): **removed 33: 31 glued entries, 2 ad or display lines, no run-over**
+(`—Fred & Co men's furng` + `Hale Albert bonds`; `249 W 17th ...` had been glued to Baskind and
+is Greenhut's run-over); **added 24: 23 run-overs onto their own entry** (`Adelphi Bklyn`, `Orange
+N J`, `Madison av`), one a scrap of OCR noise. 16 of 1922/23's additions read by text, all
+run-overs. Not built: a surname line opening on a lowercase word (`Kever barber h 229 Henry`), and
+capitals display entries (`HANOVER FIRE INS CO.`), where a run-over in capitals looks the same.
+Lands at a re-derive (the harvest), so every re-OCR'd volume's lines change and need the 4B: one
+delta round (~23k joins, so ~50k prompts, ~1.5 GPU-h).
 
 ## Larger, and the ones that unblock claims
 

@@ -375,8 +375,8 @@
    "publisher_tag_note": null,
    "year_tag": "1846",
    "hocr_lines": 84703,
-   "wrap_joins": 5867,
-   "candidates": 78836,
+   "wrap_joins": 5865,
+   "candidates": 78838,
    "wrap_calibration": {
     "indent_ratio": 1.5,
     "calibrated": true,
@@ -401,10 +401,10 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 72618,
+   "kept": 72619,
    "keep_rate": 0.9211,
    "dropped": {
-    "short": 3782,
+    "short": 3783,
     "banner": 1388,
     "allcaps": 1012,
     "bigtype": 28,
@@ -431,8 +431,8 @@
     22,
     6
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 5935687,
   "hocr_deleted": true,
@@ -441,8 +441,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 23,
   "end_leaf": 454,
   "first_letter": "A",
@@ -624,8 +624,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 514,
   "fitted_leaves": 484,
   "read_leaves": 332,
@@ -698,8 +698,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -959,8 +959,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/doggettsnewyorkc1846dogg_listing.jsonl.gz",
   "sections": [
    {
@@ -974,12 +974,12 @@
     "end_leaf": 454
    }
   ],
-  "kept": 66409,
+  "kept": 66410,
   "dropped": 6209,
   "kept_share": 0.9145,
   "kept_by_section": {
    "late_names": 318,
-   "listing": 66091
+   "listing": 66092
   }
  },
  "non_entry_pages": {

@@ -326,8 +326,8 @@
    "publisher_tag_note": null,
    "year_tag": "1856",
    "hocr_lines": 77633,
-   "wrap_joins": 21348,
-   "candidates": 56285,
+   "wrap_joins": 21345,
+   "candidates": 56288,
    "wrap_calibration": {
     "indent_ratio": 1.5,
     "calibrated": true,
@@ -339,7 +339,7 @@
     "trough_pairs": 81,
     "reason": "sharp runover mode",
     "start_cap": 5.72,
-    "run_over_joins": 18724
+    "run_over_joins": 18723
    },
    "model_runovers": 18918,
    "cont_dropped_leaves": 0,
@@ -352,10 +352,10 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 48820,
+   "kept": 48822,
    "keep_rate": 0.8674,
    "dropped": {
-    "short": 3604,
+    "short": 3605,
     "allcaps": 1936,
     "banner": 1894,
     "bigtype": 30,
@@ -382,8 +382,8 @@
     149,
     585
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 4494258,
   "elapsed_s": 4,
@@ -432,8 +432,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 65,
   "end_leaf": 390,
   "first_letter": "A",
@@ -628,8 +628,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 635,
   "fitted_leaves": 572,
   "read_leaves": 383,
@@ -806,8 +806,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1086,8 +1086,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/1856BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1111,11 +1111,11 @@
     "end_leaf": 584
    }
   ],
-  "kept": 43092,
+  "kept": 43094,
   "dropped": 5728,
   "kept_share": 0.8827,
   "kept_by_section": {
-   "listing": 27348,
+   "listing": 27350,
    "late_names": 413,
    "district: EASTERN DISTRICT,": 15331
   }

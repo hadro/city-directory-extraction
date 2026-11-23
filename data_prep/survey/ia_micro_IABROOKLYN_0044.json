@@ -367,23 +367,23 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1850/51",
-   "hocr_lines": 11494,
-   "wrap_joins": 517,
-   "candidates": 10977,
+   "hocr_lines": 11446,
+   "wrap_joins": 515,
+   "candidates": 10931,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 8147,
-    "mark_share": 0.1137,
-    "mode": 1.75,
-    "mode_pairs": 54,
+    "pairs": 8144,
+    "mark_share": 0.1141,
+    "mode": 2.0,
+    "mode_pairs": 52,
     "trough": 1.5,
-    "trough_pairs": 38,
+    "trough_pairs": 36,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "start_cap": null,
-    "run_over_joins": 107
+    "run_over_joins": 114
    },
-   "model_runovers": 321,
+   "model_runovers": 264,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -394,15 +394,15 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 7997,
-   "keep_rate": 0.7285,
+   "kept": 7998,
+   "keep_rate": 0.7317,
    "dropped": {
-    "short": 1621,
-    "allcaps": 689,
-    "bigtype": 374,
-    "banner": 181,
+    "short": 1594,
+    "allcaps": 671,
+    "bigtype": 381,
+    "banner": 171,
     "nonascii": 84,
-    "pagenum": 31
+    "pagenum": 32
    },
    "ditto_marks": [],
    "ditto_applied": 0,
@@ -423,20 +423,20 @@
     44,
     70,
     4,
-    24
+    158
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 905846,
+  "words_gz_bytes": 905632,
   "hocr_deleted": true,
   "elapsed_s": 18
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 16,
   "end_leaf": 210,
   "first_letter": "A",
@@ -701,11 +701,11 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 272,
   "fitted_leaves": 225,
-  "read_leaves": 151,
+  "read_leaves": 150,
   "segments": [
    {
     "first_leaf": 12,
@@ -729,7 +729,7 @@
     "first_page": 24,
     "last_page": 44,
     "leaves": 21,
-    "read": 17
+    "read": 16
    },
    {
     "first_leaf": 77,
@@ -791,8 +791,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "district",
@@ -893,8 +893,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0044_listing.jsonl.gz",
   "sections": [
    {
@@ -903,11 +903,11 @@
     "end_leaf": 210
    }
   ],
-  "kept": 6088,
+  "kept": 6089,
   "dropped": 1909,
   "kept_share": 0.7613,
   "kept_by_section": {
-   "listing": 6088
+   "listing": 6089
   }
  },
  "non_entry_pages": {
@@ -957,18 +957,24 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0044_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 378,
+  "tiles_preferred": 0,
   "tiles_answered": 373,
   "bleed_retry": 2,
   "loop_truncated": 0,
   "table_mode": 0,
   "pages": 189,
-  "lines_runover": 321,
-  "lines_tesseract": 1818,
-  "lines_model": 6317,
-  "lines_model-only": 304,
-  "lines_bleed": 3,
+  "lines_runover": 264,
+  "lines_tesseract": 1822,
+  "lines_model": 6260,
+  "lines_model-only": 310,
+  "lines_bleed": 2,
   "leaves_replaced": 189,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 189
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

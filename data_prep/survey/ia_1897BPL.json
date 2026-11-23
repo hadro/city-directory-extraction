@@ -534,8 +534,8 @@
    "publisher_tag_note": null,
    "year_tag": "1897",
    "hocr_lines": 355740,
-   "wrap_joins": 34049,
-   "candidates": 321691,
+   "wrap_joins": 33827,
+   "candidates": 321913,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -546,8 +546,8 @@
     "trough": 1.75,
     "trough_pairs": 928,
     "reason": "ditto marks: a dropped mark indents like a runover",
-    "start_cap": 10.17,
-    "run_over_joins": 29684
+    "start_cap": 10.12,
+    "run_over_joins": 29693
    },
    "model_runovers": 33489,
    "cont_dropped_leaves": 0,
@@ -560,13 +560,13 @@
     "leaves": 0
    },
    "marker_fixes": 1,
-   "kept": 273875,
+   "kept": 274083,
    "keep_rate": 0.8514,
    "dropped": {
-    "short": 27385,
-    "allcaps": 16180,
-    "banner": 2780,
-    "bigtype": 1160,
+    "short": 27390,
+    "allcaps": 16196,
+    "banner": 2775,
+    "bigtype": 1158,
     "nonascii": 300,
     "pagenum": 11
    },
@@ -591,8 +591,8 @@
     854,
     3
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-23"
   },
   "words_gz_bytes": 21230729,
   "hocr_deleted": true,
@@ -601,8 +601,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 29,
   "end_leaf": 1698,
   "first_letter": "A",
@@ -857,8 +857,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 1758,
   "fitted_leaves": 35,
   "read_leaves": 20,
@@ -883,8 +883,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1045,8 +1045,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/1897BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1060,12 +1060,12 @@
     "end_leaf": 1698
    }
   ],
-  "kept": 260071,
+  "kept": 260279,
   "dropped": 13804,
   "kept_share": 0.9496,
   "kept_by_section": {
    "late_names": 79,
-   "listing": 259992
+   "listing": 260200
   }
  },
  "non_entry_pages": {

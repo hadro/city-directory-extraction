@@ -389,8 +389,8 @@
    "publisher_tag_note": null,
    "year_tag": "1826",
    "hocr_lines": 33487,
-   "wrap_joins": 951,
-   "candidates": 32536,
+   "wrap_joins": 941,
+   "candidates": 32546,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -416,12 +416,12 @@
    },
    "marker_fixes": 0,
    "digit_fixes": 13,
-   "kept": 29187,
+   "kept": 29198,
    "keep_rate": 0.8971,
    "dropped": {
     "short": 1902,
     "allcaps": 772,
-    "banner": 618,
+    "banner": 617,
     "nonascii": 37,
     "bigtype": 14,
     "pagenum": 6
@@ -447,8 +447,8 @@
     61,
     141
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 2179866,
   "hocr_deleted": true,
@@ -457,8 +457,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 151,
   "end_leaf": 1123,
   "first_letter": "A",
@@ -859,8 +859,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 568,
   "fitted_leaves": 534,
   "read_leaves": 172,
@@ -893,8 +893,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -979,8 +979,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/longworthsameric1826newy_listing.jsonl.gz",
   "sections": [
    {
@@ -989,11 +989,11 @@
     "end_leaf": 1123
    }
   ],
-  "kept": 26608,
+  "kept": 26619,
   "dropped": 2579,
-  "kept_share": 0.9116,
+  "kept_share": 0.9117,
   "kept_by_section": {
-   "listing": 26608
+   "listing": 26619
   }
  },
  "non_entry_pages": {

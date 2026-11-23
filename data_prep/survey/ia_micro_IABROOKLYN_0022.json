@@ -377,26 +377,26 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'crowell' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1845",
-   "hocr_lines": 9306,
-   "wrap_joins": 433,
-   "candidates": 8873,
+   "hocr_lines": 9235,
+   "wrap_joins": 429,
+   "candidates": 8806,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 7448,
-    "mark_share": 0.0404,
+    "pairs": 7482,
+    "mark_share": 0.0402,
     "mode": 1.75,
-    "mode_pairs": 88,
+    "mode_pairs": 85,
     "trough": 1.5,
-    "trough_pairs": 50,
+    "trough_pairs": 47,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "held": [
      "mark share"
     ],
     "start_cap": null,
-    "run_over_joins": 130
+    "run_over_joins": 133
    },
-   "model_runovers": 230,
+   "model_runovers": 178,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -407,13 +407,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 7832,
-   "keep_rate": 0.8827,
+   "kept": 7795,
+   "keep_rate": 0.8852,
    "dropped": {
-    "short": 736,
+    "short": 714,
     "allcaps": 141,
-    "bigtype": 95,
-    "banner": 60,
+    "bigtype": 92,
+    "banner": 55,
     "nonascii": 7,
     "pagenum": 2
    },
@@ -438,18 +438,18 @@
     64,
     66
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 626932,
+  "words_gz_bytes": 625984,
   "hocr_deleted": true,
   "elapsed_s": 6
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 4,
   "end_leaf": 51,
   "first_letter": "A",
@@ -466,7 +466,7 @@
   "end": {
    "leaf": 51,
    "image": "https://iiif.archive.org/iiif/micro_IABROOKLYN_0022$51/full/!1400,1400/0/default.jpg",
-   "quote": "Woolsey Homer, plumber,"
+   "quote": "Woolsey Homer, plumber, 169 Bridge"
   },
   "sections": [
    {
@@ -606,11 +606,11 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 81,
   "fitted_leaves": 46,
-  "read_leaves": 32,
+  "read_leaves": 33,
   "segments": [
    {
     "first_leaf": 5,
@@ -618,7 +618,7 @@
     "first_page": 4,
     "last_page": 49,
     "leaves": 46,
-    "read": 32
+    "read": 33
    }
   ],
   "ia_comparison": {
@@ -632,8 +632,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -694,8 +694,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0022_listing.jsonl.gz",
   "sections": [
    {
@@ -704,28 +704,34 @@
     "end_leaf": 51
    }
   ],
-  "kept": 7253,
+  "kept": 7216,
   "dropped": 579,
-  "kept_share": 0.9261,
+  "kept_share": 0.9257,
   "kept_by_section": {
-   "listing": 7253
+   "listing": 7216
   }
  },
  "reocr": {
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0022_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 192,
+  "tiles_preferred": 0,
   "tiles_answered": 192,
   "bleed_retry": 0,
   "loop_truncated": 0,
   "table_mode": 31,
   "pages": 48,
-  "lines_runover": 230,
-  "lines_tesseract": 914,
-  "lines_model": 6773,
-  "lines_model-only": 588,
+  "lines_runover": 178,
+  "lines_tesseract": 898,
+  "lines_model": 6720,
+  "lines_model-only": 586,
   "leaves_replaced": 48,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 48
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

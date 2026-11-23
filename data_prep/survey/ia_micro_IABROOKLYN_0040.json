@@ -367,26 +367,26 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'j. lain and company' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1859",
-   "hocr_lines": 70708,
-   "wrap_joins": 8724,
-   "candidates": 61984,
+   "hocr_lines": 69522,
+   "wrap_joins": 8320,
+   "candidates": 61202,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 49849,
-    "mark_share": 0.0436,
+    "pairs": 49996,
+    "mark_share": 0.0442,
     "mode": 1.75,
-    "mode_pairs": 2032,
+    "mode_pairs": 2110,
     "trough": 1.25,
-    "trough_pairs": 611,
+    "trough_pairs": 569,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "held": [
      "mark share"
     ],
-    "start_cap": 16.09,
-    "run_over_joins": 6405
+    "start_cap": 12.04,
+    "run_over_joins": 6387
    },
-   "model_runovers": 8939,
+   "model_runovers": 8110,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -397,14 +397,14 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 52289,
-   "keep_rate": 0.8436,
+   "kept": 51940,
+   "keep_rate": 0.8487,
    "dropped": {
-    "short": 6735,
-    "bigtype": 1372,
-    "allcaps": 941,
-    "banner": 570,
-    "nonascii": 69,
+    "short": 6471,
+    "bigtype": 1338,
+    "allcaps": 939,
+    "banner": 436,
+    "nonascii": 70,
     "pagenum": 8
    },
    "ditto_marks": [],
@@ -417,29 +417,29 @@
     "unbanded": 0
    },
    "top_ad_leaves": [
-    42,
     442,
     429,
     430,
     422,
+    42,
     434,
     449,
     436,
     443,
     437
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 5085738,
+  "words_gz_bytes": 5054493,
   "hocr_deleted": true,
   "elapsed_s": 6
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 10,
   "end_leaf": 421,
   "first_letter": "A",
@@ -517,13 +517,13 @@
    ],
    "F": [
     143,
-    164,
-    17
+    165,
+    18
    ],
    "G": [
-    165,
+    166,
     186,
-    20
+    19
    ],
    "H": [
     187,
@@ -635,11 +635,11 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 455,
-  "fitted_leaves": 337,
-  "read_leaves": 198,
+  "fitted_leaves": 342,
+  "read_leaves": 178,
   "segments": [
    {
     "first_leaf": 10,
@@ -647,7 +647,7 @@
     "first_page": 1,
     "last_page": 47,
     "leaves": 47,
-    "read": 39
+    "read": 38
    },
    {
     "first_leaf": 63,
@@ -655,7 +655,7 @@
     "first_page": 49,
     "last_page": 54,
     "leaves": 6,
-    "read": 4
+    "read": 3
    },
    {
     "first_leaf": 70,
@@ -663,7 +663,7 @@
     "first_page": 56,
     "last_page": 81,
     "leaves": 26,
-    "read": 23
+    "read": 20
    },
    {
     "first_leaf": 97,
@@ -671,7 +671,7 @@
     "first_page": 83,
     "last_page": 98,
     "leaves": 16,
-    "read": 14
+    "read": 13
    },
    {
     "first_leaf": 117,
@@ -719,31 +719,15 @@
     "first_page": 307,
     "last_page": 334,
     "leaves": 28,
-    "read": 19
+    "read": 16
    },
    {
     "first_leaf": 312,
-    "last_leaf": 322,
+    "last_leaf": 364,
     "first_page": 336,
-    "last_page": 346,
-    "leaves": 11,
-    "read": 7
-   },
-   {
-    "first_leaf": 324,
-    "last_leaf": 328,
-    "first_page": 348,
-    "last_page": 352,
-    "leaves": 5,
-    "read": 3
-   },
-   {
-    "first_leaf": 334,
-    "last_leaf": 363,
-    "first_page": 356,
-    "last_page": 382,
-    "leaves": 27,
-    "read": 15
+    "last_page": 383,
+    "leaves": 48,
+    "read": 22
    },
    {
     "first_leaf": 366,
@@ -751,7 +735,7 @@
     "first_page": 385,
     "last_page": 401,
     "leaves": 17,
-    "read": 10
+    "read": 9
    },
    {
     "first_leaf": 385,
@@ -797,8 +781,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -957,8 +941,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0040_listing.jsonl.gz",
   "sections": [
    {
@@ -967,18 +951,18 @@
     "end_leaf": 421
    }
   ],
-  "kept": 50952,
+  "kept": 50603,
   "dropped": 1337,
-  "kept_share": 0.9744,
+  "kept_share": 0.9743,
   "kept_by_section": {
-   "listing": 50952
+   "listing": 50603
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 394,
+  "scoped_lines": 345,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    42,
@@ -991,7 +975,6 @@
    161,
    183,
    235,
-   237,
    248,
    265,
    266,
@@ -1005,18 +988,24 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0040_words.ia.jsonl.gz",
+  "tiles_figure": 5,
   "tiles": 1744,
-  "tiles_answered": 1744,
+  "tiles_preferred": 0,
+  "tiles_answered": 1739,
   "bleed_retry": 2,
   "loop_truncated": 0,
   "table_mode": 230,
   "pages": 387,
-  "lines_runover": 8939,
-  "lines_tesseract": 9075,
-  "lines_model": 54437,
-  "lines_model-only": 3833,
+  "lines_runover": 8110,
+  "lines_tesseract": 8744,
+  "lines_model": 53565,
+  "lines_model-only": 3850,
   "lines_bleed": 46,
   "leaves_replaced": 387,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 387
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

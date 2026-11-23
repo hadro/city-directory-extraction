@@ -370,23 +370,23 @@
    "publisher_tag": "smith",
    "publisher_tag_note": null,
    "year_tag": "1854",
-   "hocr_lines": 34059,
-   "wrap_joins": 1180,
-   "candidates": 32879,
+   "hocr_lines": 33960,
+   "wrap_joins": 1203,
+   "candidates": 32757,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 28948,
-    "mark_share": 0.0349,
+    "pairs": 28986,
+    "mark_share": 0.035,
     "mode": 1.75,
-    "mode_pairs": 286,
+    "mode_pairs": 288,
     "trough": 1.25,
-    "trough_pairs": 113,
+    "trough_pairs": 107,
     "reason": "runover mode not isolated from the next-entry band",
     "start_cap": null,
-    "run_over_joins": 537
+    "run_over_joins": 538
    },
-   "model_runovers": 803,
+   "model_runovers": 713,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -397,13 +397,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 28023,
-   "keep_rate": 0.8523,
+   "kept": 27963,
+   "keep_rate": 0.8536,
    "dropped": {
-    "short": 2026,
-    "banner": 1169,
-    "allcaps": 1101,
-    "bigtype": 522,
+    "short": 2003,
+    "banner": 1138,
+    "allcaps": 1096,
+    "bigtype": 519,
     "nonascii": 32,
     "pagenum": 6
    },
@@ -420,26 +420,26 @@
     101,
     605,
     595,
-    594,
     89,
+    594,
     592,
     64,
     38,
     367,
     30
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 3202514,
+  "words_gz_bytes": 3201524,
   "hocr_deleted": true,
   "elapsed_s": 12
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 66,
   "end_leaf": 590,
   "first_letter": "A",
@@ -644,11 +644,11 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 607,
   "fitted_leaves": 501,
-  "read_leaves": 359,
+  "read_leaves": 358,
   "segments": [
    {
     "first_leaf": 42,
@@ -704,7 +704,7 @@
     "first_page": 307,
     "last_page": 352,
     "leaves": 46,
-    "read": 32
+    "read": 31
    },
    {
     "first_leaf": 417,
@@ -726,8 +726,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -851,8 +851,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0033_listing.jsonl.gz",
   "sections": [
    {
@@ -861,18 +861,18 @@
     "end_leaf": 590
    }
   ],
-  "kept": 26601,
+  "kept": 26541,
   "dropped": 1422,
-  "kept_share": 0.9493,
+  "kept_share": 0.9491,
   "kept_by_section": {
-   "listing": 26601
+   "listing": 26541
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 160,
+  "scoped_lines": 169,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    89,
@@ -897,17 +897,23 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0033_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 1038,
+  "tiles_preferred": 0,
   "tiles_answered": 1036,
   "bleed_retry": 1,
   "loop_truncated": 0,
   "table_mode": 5,
   "pages": 513,
-  "lines_runover": 803,
-  "lines_model": 28147,
-  "lines_tesseract": 2513,
-  "lines_model-only": 405,
+  "lines_runover": 713,
+  "lines_model": 28055,
+  "lines_tesseract": 2497,
+  "lines_model-only": 414,
   "leaves_replaced": 513,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 513
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

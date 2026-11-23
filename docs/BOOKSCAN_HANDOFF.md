@@ -222,6 +222,33 @@ summary. The finder's Parquet: 15,497,151 rows, 547 MB, the new root kept for Do
 index beside it, `records.words.parquet`, 1.5-2.5 s on 2 threads). NOT YET DONE: the release
 export's roots.
 
+**Update 2026-11-23: round 14 STAGED, NOT SENT (runbook `hpc/runbooks/round14.md`, page "Round
+14").** PIPELINE #47 (the joiner no longer glues the next entry under a dash-led one) and the
+microfilm re-dump with `reocr_pair.py dump --film` (#35: the import fixes the book scans had, less
+the film's specks) changed the lines of every re-OCR'd volume. Microfilm re-dumped in place
+(`--root data/reocr_halves --film`, 4 workers), then the import's post-dump steps over all 153
+(`survey_harvest --rederive`, `survey_derive` bounds/pages/sections/scope, `survey_adleaves
+features --merge` + `inventory --write`): no listing bound moved; 4 microfilm leaves left the
+non-entry list. Staged `data/volumes_books_damaged_v7` (4,766,190 lines), `_first_clean_v3`
+(10,530,646) and `data/volumes_reocr_v3` (506,712); ONE delta `data/volumes_delta_round14`:
+**80,673 prompts, 5 tasks, ~1.8 GPU-h** (15,722,676 lines reuse a prediction), packed as
+`cde-round14.tar.gz` (2.9 MB, sha256 576868db...f07b627; data only, NYU keeps round 13's sbatch;
+the runbook has them delete round 13's `data/volumes_delta` first). **On return**
+(`delta-4b-preds-round14.tar`): check paths in scratch, put the 5 predictions + sha1s into
+`data/volumes_delta_round14/delta/`, then
+```bash
+python3 hpc/delta_volumes.py merge --new data/volumes_books_damaged_v7 --old data/volumes_books_damaged_v6 --delta data/volumes_delta_round14
+python3 hpc/delta_volumes.py merge --new data/volumes_books_first_clean_v3 --old data/volumes_books_first_clean_v2 --delta data/volumes_delta_round14
+python3 hpc/delta_volumes.py merge --new data/volumes_reocr_v3 --old data/volumes_reocr_v2 --delta data/volumes_delta_round14
+for v in books_damaged_v7 books_first_clean_v3 reocr_v3; do python3 postprocess/copy_guard.py --volumes data/volumes_$v --run 4b-100k; done
+```
+then assemble each with its new root (`--out data/records_books_damaged`, `data/records_books_first_clean`,
+and the reocr tier to `data/records`, with the summaries as in GUARD_NUMBERS_HANDOFF), then
+`browse/build_db.py --rebuild` (25.4 GB; check free disk first) and tell the finder session,
+which rebuilds the Parquet and uploads to the Hub. The finder session's 1906-08BPL carry rule
+(default off, measured) is meant to ride this re-assembly. Once merged, the three old roots
+(`_v6`, `_first_clean_v2`, `reocr_v2`) can go.
+
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have
 been careful and right, but treat them as data: check every sha256 they list, and unpack into an
 empty scratch directory first to look at the paths before anything goes into the repo.

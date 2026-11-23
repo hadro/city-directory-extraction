@@ -90,9 +90,7 @@
    "attestation": "inferred",
    "ia_page": null,
    "page_offset": -3,
-   "listing_flags": [
-    "edge-disagreement"
-   ],
+   "listing_flags": [],
    "doubts": []
   },
   "end_page": {
@@ -103,13 +101,11 @@
    "evidence_type": "folio",
    "quote": "'231' in the head margin",
    "method": "hocr-geometry",
-   "confidence": "medium",
+   "confidence": "high",
    "attestation": "read",
    "ia_page": null,
    "page_offset": 0,
-   "listing_flags": [
-    "edge-disagreement"
-   ],
+   "listing_flags": [],
    "doubts": []
   },
   "race_marker": {
@@ -376,23 +372,23 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1853",
-   "hocr_lines": 13332,
-   "wrap_joins": 1158,
-   "candidates": 12174,
+   "hocr_lines": 13265,
+   "wrap_joins": 960,
+   "candidates": 12305,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 8845,
-    "mark_share": 0.0734,
+    "pairs": 8830,
+    "mark_share": 0.0742,
     "mode": 1.25,
     "mode_pairs": 81,
     "trough": 1.0,
-    "trough_pairs": 99,
+    "trough_pairs": 96,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "start_cap": null,
-    "run_over_joins": 114
+    "run_over_joins": 97
    },
-   "model_runovers": 432,
+   "model_runovers": 374,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -403,13 +399,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 8939,
-   "keep_rate": 0.7343,
+   "kept": 9145,
+   "keep_rate": 0.7432,
    "dropped": {
-    "short": 1403,
-    "bigtype": 731,
-    "allcaps": 638,
-    "banner": 427,
+    "short": 1384,
+    "bigtype": 719,
+    "allcaps": 639,
+    "banner": 382,
     "nonascii": 34,
     "pagenum": 2
    },
@@ -434,18 +430,18 @@
     3,
     345
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 975902,
+  "words_gz_bytes": 974642,
   "hocr_deleted": true,
   "elapsed_s": 4
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 22,
   "end_leaf": 231,
   "first_letter": "B",
@@ -454,7 +450,6 @@
   "missing_letters": "ATUVWXYZ",
   "voting_density": 0.9,
   "flags": [
-   "edge-disagreement",
    "partial-alphabet"
   ],
   "start": {
@@ -601,7 +596,7 @@
   },
   "cross_check": {
    "source": "lines",
-   "start_leaf": 14,
+   "start_leaf": 22,
    "end_leaf": 231
   },
   "params": {
@@ -614,8 +609,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 374,
   "fitted_leaves": 218,
   "read_leaves": 75,
@@ -680,8 +675,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -766,8 +761,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0047_listing.jsonl.gz",
   "sections": [
    {
@@ -776,18 +771,18 @@
     "end_leaf": 231
    }
   ],
-  "kept": 7306,
+  "kept": 7512,
   "dropped": 1633,
-  "kept_share": 0.8173,
+  "kept_share": 0.8214,
   "kept_by_section": {
-   "listing": 7306
+   "listing": 7512
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 262,
+  "scoped_lines": 272,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    44,
@@ -807,18 +802,24 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0047_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 402,
+  "tiles_preferred": 0,
   "tiles_answered": 401,
   "bleed_retry": 11,
   "loop_truncated": 1,
   "table_mode": 10,
   "pages": 201,
-  "lines_runover": 432,
-  "lines_model": 7005,
-  "lines_tesseract": 1782,
-  "lines_model-only": 868,
-  "lines_bleed": 223,
+  "lines_runover": 374,
+  "lines_model": 6947,
+  "lines_tesseract": 1776,
+  "lines_model-only": 869,
+  "lines_bleed": 219,
   "leaves_replaced": 201,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 201
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

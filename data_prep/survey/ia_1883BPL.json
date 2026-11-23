@@ -358,8 +358,8 @@
    "publisher_tag_note": null,
    "year_tag": "1883",
    "hocr_lines": 255031,
-   "wrap_joins": 32714,
-   "candidates": 222317,
+   "wrap_joins": 32693,
+   "candidates": 222338,
    "wrap_calibration": {
     "indent_ratio": 1.5,
     "calibrated": true,
@@ -371,7 +371,7 @@
     "trough_pairs": 744,
     "reason": "sharp runover mode",
     "start_cap": 6.9,
-    "run_over_joins": 24518
+    "run_over_joins": 24519
    },
    "model_runovers": 27010,
    "cont_dropped_leaves": 0,
@@ -384,11 +384,11 @@
     "leaves": 1
    },
    "marker_fixes": 15,
-   "kept": 192387,
+   "kept": 192405,
    "keep_rate": 0.8654,
    "dropped": {
-    "short": 17362,
-    "allcaps": 8796,
+    "short": 17363,
+    "allcaps": 8798,
     "banner": 2920,
     "bigtype": 680,
     "nonascii": 161,
@@ -415,8 +415,8 @@
     6,
     1055
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-23"
   },
   "words_gz_bytes": 14846456,
   "hocr_deleted": true,
@@ -425,8 +425,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 31,
   "end_leaf": 1345,
   "first_letter": "A",
@@ -638,8 +638,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 1634,
   "fitted_leaves": 1468,
   "read_leaves": 522,
@@ -808,8 +808,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1018,8 +1018,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/1883BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1028,11 +1028,11 @@
     "end_leaf": 1345
    }
   ],
-  "kept": 154756,
+  "kept": 154774,
   "dropped": 37631,
   "kept_share": 0.8044,
   "kept_by_section": {
-   "listing": 154756
+   "listing": 154774
   }
  },
  "non_entry_pages": {

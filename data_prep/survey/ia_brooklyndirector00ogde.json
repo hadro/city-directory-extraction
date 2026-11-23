@@ -368,8 +368,8 @@
    "publisher_tag_note": null,
    "year_tag": "1839",
    "hocr_lines": 15734,
-   "wrap_joins": 1528,
-   "candidates": 14206,
+   "wrap_joins": 1507,
+   "candidates": 14227,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -381,7 +381,7 @@
     "trough_pairs": 125,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "start_cap": null,
-    "run_over_joins": 192
+    "run_over_joins": 193
    },
    "model_runovers": 581,
    "cont_dropped_leaves": 2,
@@ -394,14 +394,14 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 10509,
-   "keep_rate": 0.7398,
+   "kept": 10515,
+   "keep_rate": 0.7391,
    "dropped": {
-    "short": 1514,
-    "bigtype": 1045,
+    "short": 1515,
+    "bigtype": 1056,
     "allcaps": 560,
-    "banner": 532,
-    "nonascii": 45,
+    "banner": 534,
+    "nonascii": 46,
     "pagenum": 1
    },
    "ditto_marks": [],
@@ -420,13 +420,13 @@
     306,
     174,
     204,
-    104,
     256,
+    104,
     1,
     194
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 1106908,
   "hocr_deleted": true,
@@ -435,8 +435,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 9,
   "end_leaf": 293,
   "first_letter": "A",
@@ -708,8 +708,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 322,
   "fitted_leaves": 0,
   "read_leaves": 0,
@@ -727,8 +727,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -764,8 +764,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/brooklyndirector00ogde_listing.jsonl.gz",
   "sections": [
    {
@@ -774,18 +774,18 @@
     "end_leaf": 293
    }
   ],
-  "kept": 9448,
+  "kept": 9454,
   "dropped": 1061,
-  "kept_share": 0.899,
+  "kept_share": 0.8991,
   "kept_by_section": {
-   "listing": 9448
+   "listing": 9454
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 3946,
+  "scoped_lines": 3951,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    10,

@@ -353,8 +353,8 @@
    "publisher_tag_note": null,
    "year_tag": "1878",
    "hocr_lines": 185169,
-   "wrap_joins": 24727,
-   "candidates": 160442,
+   "wrap_joins": 24719,
+   "candidates": 160450,
    "wrap_calibration": {
     "indent_ratio": 1.25,
     "calibrated": true,
@@ -366,7 +366,7 @@
     "trough_pairs": 696,
     "reason": "sharp runover mode",
     "start_cap": 6.09,
-    "run_over_joins": 19004
+    "run_over_joins": 19005
    },
    "model_runovers": 21374,
    "cont_dropped_leaves": 1,
@@ -379,12 +379,12 @@
     "leaves": 0
    },
    "marker_fixes": 4,
-   "kept": 135629,
+   "kept": 135636,
    "keep_rate": 0.8453,
    "dropped": {
     "short": 15703,
     "allcaps": 6401,
-    "banner": 2404,
+    "banner": 2405,
     "bigtype": 206,
     "nonascii": 98,
     "pagenum": 1
@@ -410,8 +410,8 @@
     583,
     1089
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 10523637,
   "hocr_deleted": true,
@@ -420,8 +420,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 25,
   "end_leaf": 1066,
   "first_letter": "A",
@@ -622,8 +622,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 1124,
   "fitted_leaves": 1056,
   "read_leaves": 510,
@@ -728,8 +728,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -889,8 +889,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/1878BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -904,11 +904,11 @@
     "end_leaf": 1068
    }
   ],
-  "kept": 124046,
+  "kept": 124053,
   "dropped": 11583,
   "kept_share": 0.9146,
   "kept_by_section": {
-   "listing": 123996,
+   "listing": 124003,
    "late_names": 50
   }
  },

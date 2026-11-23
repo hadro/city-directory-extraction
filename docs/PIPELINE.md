@@ -2007,7 +2007,20 @@ put back (`— Karl M coffee`); but 6 of 24 gained a speck in front (`- South Br
 non-word token in front. Cause: `uncut` pastes back the layer's words left of a tile edge even
 where the model read the line whole and nothing outside is a word; on book scans those are cut
 words, on fresh tesseract over film they are specks. Needs a guard scoped to that layer (else
-it moves the book tiers' dumps too) and a second read before it rides a round. Round 13 restaged as one delta over the three tiers (BOOKSCAN_HANDOFF, update 2026-11-03
+it moves the book tiers' dumps too) and a second read before it rides a round.
+**Guarded and ADOPTED 2026-11-22/23 (330324e): `reocr_pair.py dump --film`**, off by default so
+book dumps are unchanged, recorded in the sidecar's `reocr` block. On film `uncut` pastes back
+nothing with no letter or digit, adds no dash itself (`dittos()` decides from the page's
+evidence), and does not prepend where the model began the line inside its tile. A first guard
+(the specks alone) cut them 1,576 -> 36, but images showed two more film failures: a dash from a
+speck glued to the word (`—Jackson Wilber`, `— Scarpaci Thos B`, both printed without) and a
+garbled stub over a word read whole (`ff Cunningham`); the second and third rules took glued
+false dashes 72 -> 11. Brooklyn 1912's 559 real dashes kept. Lines whose only change is a word in
+front, 1,191: almost all printed lines put back whole (`McLaughlin` + `Michael, grocer`, `E` +
+`Keller E. A. broker`, `n.` + `Park av. h. same`). Read, uniform, 8 by text and 5 on the image:
+5 better (`Johnson Henry (col.), stevedore, h. 100 Sands` as printed; `—Isaac publisher 96
+Warren` recovered from `Toth`), 3 mixed (a run-over joined, a scrap or a split elsewhere), none
+worse. Re-dumped in place and re-derived with #47 for round 14. Round 13 restaged as one delta over the three tiers (BOOKSCAN_HANDOFF, update 2026-11-03
 evening): 287,920 prompts, 15 tasks.
 
 **36. The rest of the re-OCR import in parallel (found 2026-11-03, #35 batch 3's re-import; after
@@ -4027,8 +4040,9 @@ we split the work so build_parquet and the upload ran once): `NYUEngelberg/nyc-d
 ("1 Harman" lists 1813 and 1813/14 Longworth; "565 Courtlandt av" is the Bronx's). The Upington
 carry rule will ride #47's NYU delta re-assembly.
 
-**47. ~~The joiner glues the next entry under a dash-led one~~ BUILT 2026-11-21, NOT YET STAGED
-(the open item under #32, "the joiner still glues a lost-dash line under a dash-led entry").**
+**47. ~~The joiner glues the next entry under a dash-led one~~ BUILT 2026-11-21, STAGED 2026-11-23
+as round 14 with the microfilm re-dump (80,673 prompts, 5 tasks; BOOKSCAN_HANDOFF) (the open item
+under #32, "the joiner still glues a lost-dash line under a dash-led entry").**
 A census of Trow 1907 p2's 4,238 joins of a model-read start (`cont` 0) found the glue is mostly
 NOT a lost dash any more: #32 (g) put the dash back at import (`— Fred F dentist 300 W 17th` +
 `— John engineer h 564 E 144th`, `— Jacob h 5 W 116th` + `— Jacob baker 12 Av D`), and the line

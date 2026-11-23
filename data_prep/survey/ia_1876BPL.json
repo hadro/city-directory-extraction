@@ -402,8 +402,8 @@
    "publisher_tag_note": null,
    "year_tag": "1876",
    "hocr_lines": 202210,
-   "wrap_joins": 18238,
-   "candidates": 183972,
+   "wrap_joins": 18226,
+   "candidates": 183984,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": true,
@@ -419,7 +419,7 @@
     ],
     "pinned": true,
     "start_cap": 8.1,
-    "run_over_joins": 15798
+    "run_over_joins": 15799
    },
    "model_runovers": 16814,
    "cont_dropped_leaves": 1,
@@ -432,11 +432,11 @@
     "leaves": 0
    },
    "marker_fixes": 2,
-   "kept": 156695,
+   "kept": 156703,
    "keep_rate": 0.8517,
    "dropped": {
     "short": 14136,
-    "allcaps": 10068,
+    "allcaps": 10072,
     "banner": 2608,
     "bigtype": 380,
     "nonascii": 85
@@ -462,8 +462,8 @@
     1180,
     1130
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
   "words_gz_bytes": 11956475,
   "hocr_deleted": true,
@@ -472,8 +472,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 31,
   "end_leaf": 1056,
   "first_letter": "A",
@@ -685,8 +685,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 1240,
   "fitted_leaves": 1000,
   "read_leaves": 255,
@@ -831,8 +831,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1086,8 +1086,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/1876BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1101,12 +1101,12 @@
     "end_leaf": 1056
    }
   ],
-  "kept": 120769,
+  "kept": 120777,
   "dropped": 35926,
   "kept_share": 0.7707,
   "kept_by_section": {
    "late_names": 118,
-   "listing": 120651
+   "listing": 120659
   }
  },
  "non_entry_pages": {

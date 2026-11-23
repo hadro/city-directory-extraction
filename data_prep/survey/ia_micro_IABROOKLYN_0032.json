@@ -360,23 +360,23 @@
    "publisher_tag": "hearne",
    "publisher_tag_note": "'hearnes' normalised to the trained token 'hearne'",
    "year_tag": "1854/55",
-   "hocr_lines": 27221,
-   "wrap_joins": 1547,
-   "candidates": 25674,
+   "hocr_lines": 27172,
+   "wrap_joins": 1529,
+   "candidates": 25643,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 23195,
+    "pairs": 23222,
     "mark_share": 0.0368,
     "mode": 1.75,
-    "mode_pairs": 568,
+    "mode_pairs": 563,
     "trough": 1.25,
-    "trough_pairs": 88,
+    "trough_pairs": 81,
     "reason": "runover mode not isolated from the next-entry band",
     "start_cap": 5.86,
-    "run_over_joins": 1107
+    "run_over_joins": 1099
    },
-   "model_runovers": 1297,
+   "model_runovers": 1261,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -387,12 +387,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 22777,
-   "keep_rate": 0.8872,
+   "kept": 22771,
+   "keep_rate": 0.888,
    "dropped": {
-    "short": 1681,
-    "allcaps": 810,
-    "bigtype": 226,
+    "short": 1661,
+    "allcaps": 809,
+    "bigtype": 222,
     "banner": 147,
     "nonascii": 29,
     "pagenum": 4
@@ -418,18 +418,18 @@
     5,
     12
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 2157848,
+  "words_gz_bytes": 2157332,
   "hocr_deleted": true,
   "elapsed_s": 9
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 19,
   "end_leaf": 578,
   "first_letter": "A",
@@ -657,11 +657,11 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 606,
   "fitted_leaves": 531,
-  "read_leaves": 294,
+  "read_leaves": 292,
   "segments": [
    {
     "first_leaf": 3,
@@ -717,7 +717,7 @@
     "first_page": 171,
     "last_page": 334,
     "leaves": 164,
-    "read": 90
+    "read": 89
    },
    {
     "first_leaf": 346,
@@ -765,7 +765,7 @@
     "first_page": 437,
     "last_page": 455,
     "leaves": 19,
-    "read": 11
+    "read": 10
    },
    {
     "first_leaf": 467,
@@ -851,8 +851,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -953,8 +953,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0032_listing.jsonl.gz",
   "sections": [
    {
@@ -963,29 +963,35 @@
     "end_leaf": 578
    }
   ],
-  "kept": 21620,
+  "kept": 21614,
   "dropped": 1157,
   "kept_share": 0.9492,
   "kept_by_section": {
-   "listing": 21620
+   "listing": 21614
   }
  },
  "reocr": {
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0032_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 1032,
+  "tiles_preferred": 0,
   "tiles_answered": 1032,
   "bleed_retry": 1,
   "loop_truncated": 0,
   "table_mode": 1,
   "pages": 516,
-  "lines_runover": 1297,
-  "lines_model": 22788,
-  "lines_tesseract": 1889,
+  "lines_runover": 1261,
+  "lines_model": 22748,
+  "lines_tesseract": 1880,
   "lines_model-only": 403,
   "lines_bleed": 20,
   "leaves_replaced": 516,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 516
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

@@ -351,8 +351,8 @@
    "publisher_tag_note": null,
    "year_tag": "1912",
    "hocr_lines": 248261,
-   "wrap_joins": 35846,
-   "candidates": 212415,
+   "wrap_joins": 35648,
+   "candidates": 212613,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -364,7 +364,7 @@
     "trough_pairs": 263,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "start_cap": 10.09,
-    "run_over_joins": 33106
+    "run_over_joins": 33127
    },
    "model_runovers": 35447,
    "cont_dropped_leaves": 0,
@@ -378,12 +378,12 @@
    },
    "marker_fixes": 3,
    "digit_fixes": 13,
-   "kept": 198627,
-   "keep_rate": 0.9351,
+   "kept": 198830,
+   "keep_rate": 0.9352,
    "dropped": {
-    "short": 6421,
+    "short": 6417,
     "allcaps": 5563,
-    "bigtype": 1113,
+    "bigtype": 1112,
     "banner": 664,
     "nonascii": 25,
     "pagenum": 2
@@ -392,12 +392,12 @@
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 116815,
+   "ditto_applied": 116902,
    "band": {
     "leaves_banded": 629,
     "head": 2864,
-    "body": 191429,
-    "foot": 3038,
+    "body": 191630,
+    "foot": 3040,
     "unbanded": 1296
    },
    "top_ad_leaves": [
@@ -412,8 +412,8 @@
     29,
     9
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-23"
   },
   "words_gz_bytes": 15863504,
   "hocr_deleted": true,
@@ -422,8 +422,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 47,
   "end_leaf": 1307,
   "first_letter": "A",
@@ -588,8 +588,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 651,
   "fitted_leaves": 475,
   "read_leaves": 104,
@@ -622,8 +622,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -688,8 +688,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1912p1trow_listing.jsonl.gz",
   "sections": [
    {
@@ -703,12 +703,12 @@
     "end_leaf": 1307
    }
   ],
-  "kept": 198189,
+  "kept": 198392,
   "dropped": 438,
   "kept_share": 0.9978,
   "kept_by_section": {
    "late_names": 302,
-   "listing": 197887
+   "listing": 198090
   }
  },
  "non_entry_pages": {

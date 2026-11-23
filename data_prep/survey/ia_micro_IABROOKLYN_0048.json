@@ -342,26 +342,26 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1854",
-   "hocr_lines": 10985,
-   "wrap_joins": 450,
-   "candidates": 10535,
+   "hocr_lines": 10975,
+   "wrap_joins": 452,
+   "candidates": 10523,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 8956,
-    "mark_share": 0.054,
-    "mode": 1.75,
-    "mode_pairs": 47,
-    "trough": 1.5,
-    "trough_pairs": 31,
+    "pairs": 8971,
+    "mark_share": 0.0546,
+    "mode": 2.5,
+    "mode_pairs": 44,
+    "trough": 2.25,
+    "trough_pairs": 27,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "held": [
      "mark share"
     ],
     "start_cap": null,
-    "run_over_joins": 65
+    "run_over_joins": 60
    },
-   "model_runovers": 158,
+   "model_runovers": 150,
    "cont_dropped_leaves": 1,
    "column_splits": {
     "lines": 12,
@@ -372,13 +372,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 8572,
-   "keep_rate": 0.8137,
+   "kept": 8586,
+   "keep_rate": 0.8159,
    "dropped": {
-    "short": 973,
-    "allcaps": 607,
-    "banner": 198,
-    "bigtype": 170,
+    "short": 964,
+    "allcaps": 606,
+    "banner": 186,
+    "bigtype": 166,
     "nonascii": 14,
     "pagenum": 1
    },
@@ -398,23 +398,23 @@
     320,
     51,
     13,
-    153,
-    305,
     24,
+    305,
+    293,
     40
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 830108,
+  "words_gz_bytes": 830192,
   "hocr_deleted": true,
   "elapsed_s": 6
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 52,
   "end_leaf": 306,
   "first_letter": "C",
@@ -665,8 +665,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 315,
   "fitted_leaves": 109,
   "read_leaves": 64,
@@ -787,8 +787,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -856,8 +856,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0048_listing.jsonl.gz",
   "sections": [
    {
@@ -866,18 +866,18 @@
     "end_leaf": 306
    }
   ],
-  "kept": 7525,
+  "kept": 7539,
   "dropped": 1047,
-  "kept_share": 0.8779,
+  "kept_share": 0.8781,
   "kept_by_section": {
-   "listing": 7525
+   "listing": 7539
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 35,
+  "scoped_lines": 34,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    117,
@@ -888,18 +888,24 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0048_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 404,
+  "tiles_preferred": 0,
   "tiles_answered": 404,
   "bleed_retry": 1,
   "loop_truncated": 0,
   "table_mode": 2,
   "pages": 202,
-  "lines_runover": 158,
-  "lines_model-only": 296,
-  "lines_model": 8057,
-  "lines_tesseract": 830,
+  "lines_runover": 150,
+  "lines_model-only": 298,
+  "lines_model": 8048,
+  "lines_tesseract": 827,
   "lines_bleed": 18,
   "leaves_replaced": 202,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 202
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

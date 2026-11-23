@@ -410,23 +410,23 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1852",
-   "hocr_lines": 9274,
+   "hocr_lines": 9258,
    "wrap_joins": 510,
-   "candidates": 8764,
+   "candidates": 8748,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 7526,
-    "mark_share": 0.0379,
+    "pairs": 7533,
+    "mark_share": 0.038,
     "mode": 2.75,
-    "mode_pairs": 42,
+    "mode_pairs": 41,
     "trough": 2.0,
-    "trough_pairs": 23,
+    "trough_pairs": 21,
     "reason": "too few runovers to read a mode",
     "start_cap": null,
-    "run_over_joins": 103
+    "run_over_joins": 100
    },
-   "model_runovers": 279,
+   "model_runovers": 268,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -437,11 +437,11 @@
     "leaves": 0
    },
    "marker_fixes": 1,
-   "kept": 7212,
-   "keep_rate": 0.8229,
+   "kept": 7204,
+   "keep_rate": 0.8235,
    "dropped": {
-    "short": 684,
-    "allcaps": 625,
+    "short": 680,
+    "allcaps": 621,
     "bigtype": 135,
     "banner": 94,
     "nonascii": 14
@@ -462,23 +462,23 @@
     8,
     294,
     142,
-    74,
     277,
     267,
-    276
+    276,
+    74
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 738093,
+  "words_gz_bytes": 737894,
   "hocr_deleted": true,
   "elapsed_s": 6
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 16,
   "end_leaf": 247,
   "first_letter": "A",
@@ -727,8 +727,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 254,
   "fitted_leaves": 191,
   "read_leaves": 130,
@@ -945,8 +945,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1056,8 +1056,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0046_listing.jsonl.gz",
   "sections": [
    {
@@ -1066,18 +1066,18 @@
     "end_leaf": 247
    }
   ],
-  "kept": 6097,
+  "kept": 6089,
   "dropped": 1115,
-  "kept_share": 0.8454,
+  "kept_share": 0.8452,
   "kept_by_section": {
-   "listing": 6097
+   "listing": 6089
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-10-16",
+  "derived": "2026-11-23",
   "entry_min": 0.15,
-  "scoped_lines": 59,
+  "scoped_lines": 57,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    90,
@@ -1090,17 +1090,23 @@
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0046_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 364,
+  "tiles_preferred": 0,
   "tiles_answered": 364,
   "bleed_retry": 0,
   "loop_truncated": 0,
   "table_mode": 2,
   "pages": 182,
-  "lines_runover": 279,
-  "lines_model": 6775,
+  "lines_runover": 268,
+  "lines_model": 6765,
   "lines_model-only": 254,
-  "lines_tesseract": 523,
+  "lines_tesseract": 517,
   "leaves_replaced": 182,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 182
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

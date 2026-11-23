@@ -352,26 +352,26 @@
    "publisher_tag": "trow",
    "publisher_tag_note": "'spooner' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1846",
-   "hocr_lines": 14913,
+   "hocr_lines": 14912,
    "wrap_joins": 449,
-   "candidates": 14464,
+   "candidates": 14463,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
-    "pairs": 12666,
-    "mark_share": 0.0467,
+    "pairs": 12660,
+    "mark_share": 0.0465,
     "mode": 1.25,
-    "mode_pairs": 51,
+    "mode_pairs": 50,
     "trough": 1.0,
-    "trough_pairs": 89,
+    "trough_pairs": 87,
     "reason": "ditto marks: a dropped mark indents like a runover",
     "held": [
      "mark share"
     ],
     "start_cap": null,
-    "run_over_joins": 57
+    "run_over_joins": 58
    },
-   "model_runovers": 97,
+   "model_runovers": 92,
    "cont_dropped_leaves": 0,
    "column_splits": {
     "lines": 0,
@@ -382,15 +382,15 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 12126,
-   "keep_rate": 0.8384,
+   "kept": 12129,
+   "keep_rate": 0.8386,
    "dropped": {
-    "short": 1079,
+    "short": 1078,
     "allcaps": 617,
     "banner": 409,
-    "bigtype": 205,
+    "bigtype": 203,
     "nonascii": 25,
-    "pagenum": 3
+    "pagenum": 2
    },
    "ditto_marks": [],
    "ditto_applied": 0,
@@ -413,18 +413,18 @@
     18,
     295
    ],
-   "filters_at": "dec98af-dirty",
-   "derived": "2026-11-03"
+   "filters_at": "330324e-dirty",
+   "derived": "2026-11-22"
   },
-  "words_gz_bytes": 1052712,
+  "words_gz_bytes": 1053144,
   "hocr_deleted": true,
   "elapsed_s": 18
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "start_leaf": 21,
   "end_leaf": 279,
   "first_letter": "A",
@@ -620,8 +620,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "content_leaves": 337,
   "fitted_leaves": 263,
   "read_leaves": 144,
@@ -646,8 +646,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -723,8 +723,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-03",
-  "code_at": "dec98af-dirty",
+  "derived": "2026-11-23",
+  "code_at": "330324e-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0023_listing.jsonl.gz",
   "sections": [
    {
@@ -733,28 +733,34 @@
     "end_leaf": 279
    }
   ],
-  "kept": 10738,
+  "kept": 10741,
   "dropped": 1388,
-  "kept_share": 0.8855,
+  "kept_share": 0.8856,
   "kept_by_section": {
-   "listing": 10738
+   "listing": 10741
   }
  },
  "reocr": {
   "engine": "tesseract-5.5 merge + lightonocr-3-1b-greedy-torch",
   "root": "data/reocr_halves",
   "ia_dump": "data/survey_ocr/micro_IABROOKLYN_0023_words.ia.jsonl.gz",
+  "tiles_figure": 0,
   "tiles": 512,
+  "tiles_preferred": 0,
   "tiles_answered": 512,
   "bleed_retry": 0,
   "loop_truncated": 0,
   "table_mode": 0,
   "pages": 256,
-  "lines_runover": 97,
-  "lines_model": 11145,
-  "lines_model-only": 143,
-  "lines_tesseract": 959,
+  "lines_runover": 92,
+  "lines_model": 11136,
+  "lines_model-only": 148,
+  "lines_tesseract": 962,
   "leaves_replaced": 256,
-  "dumped": "2026-10-16"
+  "layers": {
+   "tesseract-5.5 merge": 256
+  },
+  "film": true,
+  "dumped": "2026-11-22"
  }
 }

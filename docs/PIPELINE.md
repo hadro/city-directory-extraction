@@ -4068,6 +4068,33 @@ capitals display entries (`HANOVER FIRE INS CO.`), where a run-over in capitals 
 Lands at a re-derive (the harvest), so every re-OCR'd volume's lines change and need the 4B: one
 delta round (~23k joins, so ~50k prompts, ~1.5 GPU-h).
 
+**48. Upington 1906-1908 lost their ditto marks: a carry rule for such a volume. BUILT 2026-11-23,
+off until the next re-assembly turns it on (`lost_marks=True`).** The three BPL volumes lost the
+mark on runs of lines (51-58% of lines open on a mark, against 66-70% in 1902-1905 and 1909-1910),
+and 5.4-7.4% of their lines open "name initial" (`Harold F salesman`) against 1.2-2.1% around them.
+Those given names voted in the leaves' letters, the widened gate let them set the carry, and whole
+blocks went wrong: 1908BPL's McCabe block became "Gouverneur Greenleaf", the Brooks block "John
+Sam'l", `& Davis express` had no surname (#44's spot check found "Harry C" and "& Davis").
+
+*The rule* (`resolve_dittos.resolve_cross_line(lost_marks=)`): it turns itself on only in a volume
+that dittos (LONE_MIN_DITTO_SHARE) with LOST_MARKS_SHARE (5%) "name initial" lines or more: on
+the three tiers, 1906BPL, 1907BPL and 1908BPL alone (1912's Brooklyn Directory Co volumes are at
+3.0-4.3%, Lain's print no dittos). There, "name initial" lines do not vote in the letters; a line
+the gate then refuses that opens on a capitalised word with an initial or an occupation next and
+an address (`Gilman B notions 45 Greene`) takes the carry of its leaf or the one before, flagged
+`mark_lost`; and a firm's `& Davis express` takes its leaf's carry. A first draft without the
+capital and the address gave block surnames to advertisements ("Best of the World", "Call on us
+once"): 4,000 more changes, all of that kind.
+
+*Measured* on the current records' sequence (results of `resolve_cross_line` with and without it):
+1908BPL 7,629 carry results changed, 1907BPL 5,614, 1906BPL 5,858, every other volume tried 0
+(1904BPL, Upington 1909, Brooklyn 1912 p3). Header agreement: 1908 1,029 -> 1,088 of 1,401, 1907
+1,037 -> 1,070 of 1,385, 1906 1,206 -> 1,236 of 1,585. A random 40 changes read by their text and
+block: ~30 now carry their block's surname ("Brooks" for `Josephine wid H'y J`, "O'Brien & Chambers
+stone", four Smiths for "Belle", "Brooklyn", "Ezra"), where most had "John", a word of an ad, or
+none; ~9 inherit a surname an advertisement had already set ("Management", "Nos.", "Directory"),
+the carry's older weakness, not this rule's. Not read on the page.
+
 ## Larger, and the ones that unblock claims
 
 **10. A whole-volume gold slice.** Hand-label ~200 lines sampled across one volume's *listing*

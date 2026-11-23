@@ -523,6 +523,14 @@ NOT_AFTER_A_NAME = frozenset(
 # 82 volumes, the share of ditto-led lines is <= 2.5% in every early and microfiche volume and
 # >= 63% in every Trow's, Upington and 1906BPL, so any cut between holds.
 LONE_MIN_DITTO_SHARE = 0.25
+# A VOLUME THAT LOST ITS MARKS (#48). Upington 1906-1908 lost the ditto mark on runs of lines:
+# 51-58% of their lines open on a mark against 66-70% around them, and 5.4-7.4% open "name
+# initial" (`Harold F salesman`, `Gilman B notions`) against 1.2-2.1% in 1902-1905 and 1909-1910.
+# There the given names vote in the leaves' letters, the gate lets them set the carry, and the
+# McCabe block became "Gouverneur Greenleaf", the Brooks block "John Sam'l". `lost_marks` turns on
+# in a volume that dittos (LONE_MIN_DITTO_SHARE) with at least LOST_MARKS_SHARE such lines.
+LOST_MARKS_SHARE = 0.05
+NAME_INITIAL = re.compile(r"[A-Z][a-z]+\.? [A-Z]\.? ")
 
 
 def lone_name(raw: str) -> str | None:
@@ -742,7 +750,7 @@ def can_set_carry(sur: str, leaf, ranges, given=frozenset()) -> bool:
 
 def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), given=frozenset(),
                        lone=False, prefixed=False, streets=False, order=False,
-                       harvest=frozenset(), runovers=False, leads=False):
+                       harvest=frozenset(), runovers=False, leads=False, lost_marks=False):
     """Sequential surname carry over `rows` = [(leaf, raw_line), ...] in reading order.
 
     `glued` is the per-volume set of marks printed without a space (Trow's `-`), empty by default
@@ -793,6 +801,12 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
     which never sets the carry), and gives it to the dittos on the lead's pages that are firms
     (firm_ditto), until a line under its letter sets the carry (next_block) (#43).
 
+    `lost_marks` (default off) turns itself on in a volume that dittos and lost its marks on
+    LOST_MARKS_SHARE of lines or more ("name initial" lines: Upington 1906-1908 only): those lines
+    stop voting in the leaves' letters, and a line the gate refuses that is a given name with an
+    initial or an occupation next and an address (`Gilman B notions 45 Greene`) takes the carry
+    of its leaf or the one before, as does a firm's `& Davis express` on the carry's leaf (#48).
+
     Flags, any of which may be set together:
       cross_leaf      the antecedent came from a previous leaf -- a page boundary was crossed
       letter_conflict the carried surname disagrees with this leaf's own modal letter, on a leaf
@@ -808,7 +822,13 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
     the number to drive down with better column handling, not to hide.
     """
     modal = modal_letters(rows)
-    ranges = leaf_letter_ranges(rows) if (strict or markers) else {}
+    if lost_marks and rows:
+        lost_marks = (sum(is_ditto_lead(raw, glued) for _l, raw in rows) / len(rows) >= LONE_MIN_DITTO_SHARE
+                      and sum(bool(NAME_INITIAL.match(raw or "")) for _l, raw in rows) / len(rows)
+                      >= LOST_MARKS_SHARE)
+    # where the marks are lost, a "name initial" line is a given name: it does not vote
+    ranges = (leaf_letter_ranges([(lf, "" if lost_marks and NAME_INITIAL.match(raw or "") else raw)
+                                  for lf, raw in rows]) if (strict or markers) else {})
     heads = heads or {}
     prev, prev_leaf, prev_header = None, None, None
     firm, firm_row = None, None                  # `leads`: the two-word name beside the carry
@@ -924,6 +944,14 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
             nxt = toks[1] if len(toks) > 1 else ""
             # an initial or the occupation next (`John F brewer`, `Frank teacher`); not an ad's
             # signature (`Thomas Dimon`, `John Cornish, Manager`)
+            if (lost_marks and prev is not None and prev_leaf is not None and abs(leaf - prev_leaf) <= 1
+                    and sur[:1].isupper() and re.search(r"\d", raw)
+                    and (re.fullmatch(r"[A-Z]\.?", nxt) or nxt[:1].islower())):
+                # `Gilman B notions 45 Greene` in the McCabe block of a volume that lost its marks:
+                # the neighbours lost theirs too, so no order to check; a capital and an address,
+                # so not an advertisement's `Call on us once` or `Best of the World` (#48)
+                yield carried(leaf, raw, "", ["mark_lost"])
+                continue
             if in_block and _given(sur, harvest) and (re.fullmatch(r"[A-Z]\.?", nxt) or nxt[:1].islower()):
                 # `John F brewer` on a B leaf: no surname here, and it fits the block's order
                 pg, ng, k = neighbour(i, -1), neighbour(i, 1), given_key(sur)
@@ -955,6 +983,10 @@ def resolve_cross_line(rows, glued=(), heads=None, strict=False, markers=(), giv
                 # `Wm S printer` (first_letter abstains on a two-letter `Wm`) or `•* Wm S`: a
                 # ditto whose mark the OCR lost or read as something else (#34)
                 yield carried(leaf, raw, fw.group("lead").strip(), ["mark_lost"])
+                continue
+            if lost_marks and prev is not None and prev_leaf == leaf and raw.lstrip().startswith("& "):
+                # `& Davis express` under Brooks: the firm's partner line, its mark lost (#48)
+                yield carried(leaf, raw, "", ["mark_lost"])
                 continue
             yield {"leaf": leaf, "raw_line": raw, "lead": raw.split()[0] if raw.split() else "",
                    "resolved": "", "status": "not_ditto", "flags": []}
@@ -1500,6 +1532,23 @@ def self_test() -> int:
         ("Madison", "New York"), ("Tel", "New York"), ("Nassau,", "New York"), ("Newark", "New York"),
         ("Long", "Long Island"), ("Nickel,", "New York"), ("National", "New York"))],
           [False, False, True, True, True, True, True])
+    # #48: a volume that lost its marks (Upington 1908 leaf 126, the Brooks block)
+    # 15 lines that open on a letter make a leaf vote (alpha_run_filter.MIN_ALPHA_LINES)
+    lost = ([(126, f"B{s} Jas h {n} Main") for n, s in enumerate(
+                ("aker", "all", "arr", "ates", "eck", "ell", "est", "irch", "lack", "ond", "oyd", "rady",
+                 "rice", "rown", "urke", "yrne"))]
+            + [(126, f'" Wm clk h {n} Main') for n in range(14)]
+            + [(126, "Brooks Israel police h 930 Madison"), (126, '" Jas barber 390 Cumberland'),
+               (126, "John F clk h 366 7th av"), (126, "John G supt h 596 Herkimer"),
+               (126, "Josephine wid H h 113 McDonough"), (126, "& Davis express 29 Rogers av"),
+               (126, "Call on us once, you will call again.")])
+    got = list(resolve_cross_line(lost, **dict(on43, lost_marks=True)))
+    check("#48: lost marks take the block's surname; an ad does not",
+          [(r["resolved"], "mark_lost" in r["flags"]) for r in got[-5:]],
+          [("Brooks", True), ("Brooks", True), ("Brooks", True), ("Brooks", True), ("", False)])
+    check("#48 stays off where the marks are kept", [r["resolved"] for r in resolve_cross_line(
+        lost[:30] + [(126, "Brooks Israel police h 930 Madison"), (126, "& Davis express 29 Rogers av")],
+        **dict(on43, lost_marks=True))][-1], "")
     check("firm_lead", [firm_lead(s) for s in ("NEW YORK & ALBANY", "New York Times Co", "NEW YORKER HEROLD",
                                                "Long Island R R", "Newark Wm")],
           ["New York", "New York", None, None, None])

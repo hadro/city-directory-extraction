@@ -645,7 +645,8 @@ def exports(res: dict, places: list) -> tuple:
     """The matches shown (the place filter applied) and the resident trace, as CSV paths."""
     shown = [h for h in res["hits"] if h["place"] in places]
     matches = [dict(h, place_marker=h["marker"], directory=h.get("label"), matched=h["how"],
-                    line_image=line_image(h), page_image=page_image(h.get("crop")))
+                    line_image=line_image(h), page_image=page_image(h.get("crop")),
+                    crosswalk_grade=eras.GRADES.get(h.get("crosswalk_grade"), ""))   # the page's label
                for h in shown]
     names = {" ".join(fa.name_of(h)) for h in shown if h["grade"] != "near"}
     # every traced line, the set-aside ones too: `left_out` says why, so a reader can filter

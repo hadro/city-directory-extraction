@@ -332,7 +332,9 @@ wording (eras.INTRO, NOTE, GRADES, rests_on) was rewritten for general readers 2
   read and keys "bedford av (e.d.)", another street than its namesake, as events.py keys it; the
   crosswalk has no such street yet (none has a chain), so it gives no groups. Fails: a place
   typed after the street, a half number.
-- **Downloads.** The matches CSV gains `searched_as`, `era`, `crosswalk_grade` when there are groups.
+- **Downloads.** The matches CSV gains `searched_as`, `era`, `crosswalk_grade` when there are groups
+  (`crosswalk_grade` as the page labels it, "likely match" or "rough estimate"; empty for the new
+  number's lines and a typed range).
 - **Checks.** `eras.py` (asserts), `addresses/fit.py --self-test`, and `check_eras.py` against a
   server of your own (465/462/294 Court st, 181 Bridge st, 677 Myrtle av, 43 Atlantic av, 155
   Franklin (no groups: a st), the range link, and the renamed streets: 11 and 985 Fulton st, 13

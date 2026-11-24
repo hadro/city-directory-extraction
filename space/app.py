@@ -52,16 +52,35 @@ if os.environ.get("RECORDS_COPY_TO"):
 # renumbered streets' old numbers (eras.py), from addresses/export_crosswalk.py; {} without the file
 CROSSWALK = eras.load(Path(PARQUET).with_name("crosswalk.csv"))
 NEAR_SHOWN = 300
+# each grade (fa.GRADES) as the page names it, and what it means
+NAMES = {"exact": "At this address", "street": "Street name misread",
+         "number": "House number misread", "wrapped": "Split over two lines",
+         "near": "Maybe: one digit off"}
 ABOUT = {
-    "exact": "The number and the street as asked.",
-    "street": "The number as asked; the street misspelled or split by the OCR.",
-    "number": "The number in look-alike characters (I46, hl46).",
-    "wrapped": "The number at the end of a line, the street at the start of the next.",
-    "near": "One digit off. Mostly real neighbours: the ones flagged SAME NAME or SURNAME have "
-            "that person, or surname, at the exact address in another year, and are the "
-            "likeliest misreadings.",
+    "exact": "The number and street as you typed them.",
+    "street": "The right number, with the street name misread in the scanned text "
+              "(Frankiin for Franklin) or split in two.",
+    "number": "The right street, with the number misread as look-alike characters (I46 or hl46 "
+              "for 146).",
+    "wrapped": "The number at the end of one printed line, the street at the start of the next.",
+    "near": "One digit off (154 or 165 for 155). Most are real neighbours. Those marked “same "
+            "person here other years” or “same surname here other years” are the likeliest "
+            "misreadings.",
 }
+# a flag (fa.flag_of) as the page shows it; the CSV keeps the flag itself
+FLAGS = {"SAME NAME": "same person here other years", "SURNAME": "same surname here other years"}
+SHOWN_PLACE = {"Elsewhere": "Outside NYC"}      # search.PLACES as the page names them
 CSS = """
+#result h2, #today h2 { font-size: 1.3rem; margin: 20px 0 4px; }
+#result h3, #today h3 { font-size: 1.1rem; margin: 16px 0 4px; }
+#result h4 { font-size: 1rem; margin: 12px 0 4px; }
+/* Gradio's own focus styles are invisible on the primary button and checked boxes (WCAG 2.4.7) */
+:focus-visible { outline: 3px solid #1d4ed8 !important; outline-offset: 2px; }
+.dark :focus-visible { outline-color: #93c5fd !important; }
+/* THEME's accent is one colour for both modes; the selected tab's text needs a lighter one in dark */
+.dark button[role="tab"].selected { color: #fb923c !important; }
+.note { border-left: 4px solid #c2410c; background: var(--background-fill-secondary);
+        padding: 8px 12px; margin: 8px 0 12px; }
 .hits { width: 100%; border-collapse: collapse; font-size: 14px; }
 .hits td { border-top: 1px solid var(--border-color-primary); padding: 6px 8px; vertical-align: top; }
 .hits td.y { white-space: nowrap; width: 1%; }
@@ -72,7 +91,8 @@ CSS = """
 .hits .meta { color: var(--body-text-color-subdued); font-size: 12px; }
 .flag { font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 8px;
         border: 1px solid var(--border-color-primary); white-space: nowrap; }
-.flag.look { border-color: #d97706; color: #d97706; }
+.flag.look { border-color: #b45309; color: #b45309; }
+.dark .flag.look { border-color: #fbbf24; color: #fbbf24; }
 /* an old group's grade (eras.GRADES); darker in light mode for 4.5:1 at 11px */
 .flag.likely { border-color: #15803d; color: #15803d; }
 .flag.rough { border-color: #b45309; color: #b45309; }
@@ -106,12 +126,11 @@ GEO_JS = """
 })
 """
 LOT_M = 8              # about a city lot's frontage (25 ft): a fix wider than this may be next door
-BUILT = {"PLUTO": "The year is PLUTO's (NYC Planning), the lot's, and for an old building often "
-                  "approximate.",
-         "footprints": "The year is the city's building footprints', for an old building often "
-                       "approximate."}
-BEFORE = ("A line from before it was about an earlier building here or, where the street was "
-          "renumbered, on another lot.")
+BUILT = {"PLUTO": "Year built from NYC property records; often an estimate for old buildings.",
+         "footprints": "Year built from the city's building footprints; often an estimate for "
+                       "old buildings."}
+BEFORE = ("Listings from before then were about an earlier building here, or somewhere else if "
+          "the street was renumbered.")
 
 
 def year_built(b: dict) -> tuple:
@@ -129,9 +148,8 @@ def how_far(b: dict) -> str:
     return f'{b["metres"]} m from its address'
 # Where the address is today, below each map: the reason the map comes with no claim about the
 # line's own building
-TODAY = ("Where this address is today, from NYC GeoSearch. Streets were renumbered, renamed and "
-         "cut through over the years these directories cover, so for an older line it may not be "
-         "the same building, or even the same block.")
+TODAY = ("Streets have been renumbered and renamed since these directories were printed, so an "
+         "old listing may be for a different building or block.")
 
 # Line images ask IA's image server for nothing until they are on screen. An image carries its
 # URL in data-src; this sets src once the image is within 200px of the viewport, at most
@@ -195,8 +213,11 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
                   border: 1px solid var(--border-color-primary) !important; border-radius: 6px !important;
                   background: var(--background-fill-secondary) !important; box-shadow: none !important;
                   color: var(--body-text-color) !important; cursor: pointer; }
+/* a <dialog> opened with showModal(): focus, a focus trap and Escape come with it */
 .pageview { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .55);
-            display: flex; justify-content: center; padding: 24px; }
+            display: flex; justify-content: center; padding: 24px; margin: 0; border: 0;
+            width: 100%; height: 100%; max-width: none; max-height: none; box-sizing: border-box; }
+.pageview::backdrop { background: transparent; }
 .pv-panel { background: var(--background-fill-primary, #fff); color: var(--body-text-color, #222);
             border-radius: 8px; display: flex; flex-direction: column; width: 1100px;
             max-width: 100%; overflow: hidden; }
@@ -240,25 +261,27 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
 
   const PCTS = [40, 45, 35, 50, 30], TRY_MS = 10000;
   let ov = null, timer = null;
-  const close = () => { clearTimeout(timer); if (ov) { ov.remove(); ov = null; } };
+  const close = () => { if (ov) ov.close(); };
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
     if (cls) e.className = cls;
     if (text) e.textContent = text;
     return e;
   };
-  const page = row => {
+  const page = (row, opener) => {
     close();
     const P = JSON.parse(row.dataset.page);
-    ov = el('div', 'pageview');
+    const title = P.label || P.rid;
+    ov = el('dialog', 'pageview');
+    ov.setAttribute('aria-label', 'The page, from ' + title);
     const panel = el('div', 'pv-panel'), head = el('div', 'pv-head');
     const shut = el('button', 'pv-close', 'Close ✕'); shut.type = 'button'; shut.onclick = close;
-    const status = el('div', 'pv-status');
-    head.append(shut, el('div', '', P.rid), el('div', 'pv-line', P.raw), status);
+    const status = el('div', 'pv-status'); status.setAttribute('role', 'status');
+    head.append(shut, el('div', '', title), el('div', 'pv-line', P.raw), status);
     const scroll = el('div', 'pv-scroll'), pg = el('div', 'pv-page');
     const img = el('img'), mark = el('div', 'pv-mark');
-    img.alt = 'the page'; pg.append(img, mark); scroll.append(pg);
-    const direct = el('div', 'pv-direct', "IA's image server fails some requests; straight to the image: ");
+    img.alt = 'The page from ' + title + ', this line outlined'; pg.append(img, mark); scroll.append(pg);
+    const direct = el('div', 'pv-direct', 'Page not loading? Open the image directly: ');
     const turned = P.rot === '90' || P.rot === '270';
     [['1400 px', turned ? ',1400' : '1400,'], ['1200 px', turned ? ',1200' : '1200,'],
      ['full size', 'max']].forEach(([t, s], i) => {
@@ -269,7 +292,15 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
     });
     panel.append(head, scroll, direct); ov.append(panel);
     ov.addEventListener('click', e => { if (e.target === ov) close(); });
+    // closed by its button, Escape or a click outside the panel: gone, and focus back where it was
+    const back = opener || document.activeElement, d = ov;    // 'close' fires later: this dialog
+    d.addEventListener('close', () => {
+      d.remove();
+      if (ov === d) { clearTimeout(timer); ov = null; }
+      if (back && back.isConnected) back.focus();
+    });
     document.body.append(ov);
+    ov.showModal();
     let k = 0;
     const place = pct => {
       if (P.rot !== '0' || !P.box) return;      // a turned page: no box (its frame differs)
@@ -282,7 +313,7 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
     const next = () => {
       clearTimeout(timer);
       if (k >= PCTS.length) {
-        status.textContent = 'IA did not return the page at any size; try the links below.';
+        status.textContent = "The page didn't load at any size. Try the links below.";
         return;
       }
       const pct = PCTS[k++];
@@ -295,7 +326,6 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
     next();
   };
 
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
   document.addEventListener('click', e => {
     const b = e.target.closest && e.target.closest('.crop-show, .crop-page, .crop-all');
     if (!b) return;
@@ -306,7 +336,7 @@ button.crop-all { font-size: 13px !important; font-weight: 400 !important; paddi
       return;
     }
     // the finder's rows carry data-page too, without the show/hide slot
-    if (b.matches('.crop-page')) return page(b.closest('[data-page]'));
+    if (b.matches('.crop-page')) return page(b.closest('[data-page]'), b);
     const row = b.closest('tr.line-crop');
     if (row.querySelector('.crop-slot img')) hide(row);
     else show(row);
@@ -353,7 +383,27 @@ GOAT_JS = """
 })();
 </script>
 """ % GOAT if re.fullmatch(r"[a-z0-9-]+", GOAT) else ""
-HEAD = LAZY_JS + CROP_JS + ERA_JS + GOAT_JS
+# The status line's block (the answer's first sentence) as a live region, so a screen reader
+# reads each search's answer: gr.HTML takes no ARIA attributes, and the block must be one before
+# its text changes.
+STATUS_JS = """
+<script>
+new MutationObserver(() => {
+  const s = document.getElementById('status');
+  if (s && !s.hasAttribute('role')) s.setAttribute('role', 'status');
+}).observe(document.documentElement, {childList: true, subtree: true});
+</script>
+"""
+HEAD = LAZY_JS + CROP_JS + ERA_JS + STATUS_JS + GOAT_JS
+# Gradio's default with AA contrast in light mode (WCAG 1.4.3): its grey helper text is about
+# 2:1 and white on its orange 2.8:1. Dark mode passes as it is, but for the button.
+THEME = gr.themes.Default().set(
+    body_text_color_subdued="*neutral_600", input_placeholder_color="*neutral_500",
+    color_accent="*primary_700",
+    button_primary_background_fill="*primary_700", button_primary_background_fill_hover="*primary_800",
+    button_primary_background_fill_dark="*primary_700",
+    button_primary_background_fill_hover_dark="*primary_800")
+LAUNCH = dict(css=CSS, head=HEAD, theme=THEME, footer_links=["gradio", "settings"])
 
 records = Records(PARQUET)
 browser = browse.Browser(records, PARQUET)
@@ -389,9 +439,9 @@ def links(crop: str) -> str:
         return ""
     base, x, y, w, h = m.group(1), *map(int, m.groups()[1:])
     context = f"{base}/{x},{max(0, y - 3 * h)},{w},{7 * h}/full/0/default.jpg"
-    return (f'<a href="{context}" target="_blank">context</a> · <span class="crop-links"><button '
-            f'type="button" class="crop-page" title="the whole page, this line outlined">page'
-            f'</button></span>')
+    return (f'<a href="{context}" target="_blank">nearby lines</a> · <span class="crop-links"><button '
+            f'type="button" class="crop-page" title="the whole page, this line outlined">see on '
+            f'page</button></span>')
 
 
 # A line no OCR layer placed (line_source model-only) has a stand-in box, so its crop shows some
@@ -412,13 +462,30 @@ def page_view(h: dict) -> str:
     except ValueError:
         box = None
     return json.dumps({"base": "/".join(parts[:-4]), "rot": parts[-2], "box": box,
-                       "rid": h["record_id"], "raw": h["raw_line"] or ""})
+                       "rid": h["record_id"], "label": directory(h) if h.get("label") else "",
+                       "raw": h["raw_line"] or ""})
+
+
+def directory(h: dict) -> str:
+    """The directory's label. Trow's general directories from 1903 on are the only ones whose
+    label names no borough; they cover Manhattan and the Bronx."""
+    label = h.get("label") or h.get("volume") or ""
+    return label if "(" in label or h.get("city") != "New York" else f"{label} (Manhattan and Bronx)"
+
+
+def plural(n: int, word: str) -> str:
+    return f"{n:,} {word}{'' if n == 1 else 's'}"
+
+
+def table(rows: list, show_grade: bool = False) -> str:
+    """Listings as rows; a layout table, so a screen reader doesn't read it as data."""
+    return f'<table class="hits" role="presentation">{"".join(row_html(h, show_grade) for h in rows)}</table>'
 
 
 def row_html(h: dict, show_grade: bool = False) -> str:
     e = html.escape
     flag = h.get("flag") or ""
-    badge = (f' <span class="flag{" look" if flag in ("SAME NAME", "SURNAME") else ""}">{e(flag)}</span>'
+    badge = (f' <span class="flag{" look" if flag in FLAGS else ""}">{e(FLAGS.get(flag, flag))}</span>'
              if flag and not flag.startswith("OTHER STREET") else "")
     if flag.startswith("OTHER STREET"):
         badge = f' <span class="flag">{e(flag[len("OTHER STREET "):].strip("()"))}</span>'
@@ -426,58 +493,61 @@ def row_html(h: dict, show_grade: bool = False) -> str:
         why = (f"marked {h['marker']}" if h["marker"] else
                "no marker, and only the Bronx has this street today (NYC's street centerline)"
                if h.get("place_by") == "street" else "no marker: the directory's own place")
-        label = h["place"] + (f" · {h['marker']}" if h["marker"] else "")
+        label = SHOWN_PLACE.get(h["place"], h["place"]) + (f" · {h['marker']}" if h["marker"] else "")
         badge = f' <span class="flag" title="{e(why)}">{e(label)}</span>' + badge
-    grade = f'<span class="flag">{e(h["grade"])}</span> ' if show_grade and h.get("grade") else ""
+    grade = (f'<span class="flag">{e(NAMES[h["grade"]].lower())}</span> '
+             if show_grade and h.get("grade") in NAMES else "")
     img = ""
     if h.get("crop") and not h.get("standin_box"):  # LAZY_JS sets src once on screen, fallback on error
         img = (f'<img data-src="{e(resize(h["crop"], ",64", "64,"))}" '
-               f'data-fallback="{e(resize(h["crop"], "max", "max"))}" alt="line image">')
+               f'data-fallback="{e(resize(h["crop"], "max", "max"))}" '
+               f'alt="Scan of this line, {h["year"] or ""}">')
     name = h.get("name_resolved") or "(no name read)"
     occ = f' <span class="meta">{e(h["occupation_role"])}</span>' if h.get("occupation_role") else ""
     view = page_view(h)
     row = f'<tr data-page="{e(view)}">' if view else "<tr>"
+    # the record id is in the CSV; a line with a stand-in box has no line image (STANDIN_NOTE)
+    where = ("no line image · " + PAGE_ONLY.replace(">page<", ">see on page<")
+             if h.get("standin_box") and view else links(h.get("crop")))
     return (f'{row}<td class="y">{h["year"] or ""}</td><td><div class="name">{e(name)}{occ}</div>{img}'
             f'<div class="raw">{e(h["raw_line"] or "")}</div>'
-            f'<div class="meta">{grade}{e(h.get("label") or h["volume"])} · {e(h["record_id"])} · '
-            f'{STANDIN_NOTE + PAGE_ONLY if h.get("standin_box") and view else links(h.get("crop"))}'
-            f'{badge}</div></td></tr>')
+            f'<div class="meta">{grade}{e(directory(h))} · {where}{badge}</div></td></tr>')
 
 
-def lines_html(shown_hits: list) -> list:
-    """The lines of one search, by grade, then the other streets' (the whole page of an ordinary
-    search, a group of a renumbered street's)."""
+def lines_html(shown_hits: list, level: int = 2, empty: str = "") -> list:
+    """The lines of one search, by grade (split by borough where there are several), then the
+    other streets' (the whole page of an ordinary search, a group of a renumbered street's, whose
+    headings are a `level` lower). `empty`: what to say when nothing gives the address."""
     e = html.escape
+    h1, h2 = f"h{level}", f"h{level + 1}"
     other = [h for h in shown_hits if h["flag"].startswith("OTHER STREET")]
     hits = [h for h in shown_hits if not h["flag"].startswith("OTHER STREET")]
-    out = []
-    if not hits:
-        out.append("<p>Nothing at this address. Try a larger spelling distance, or drop the street "
-                   "type" + (", or see the same number on another street below" if other else "")
-                   + ".</p>")
+    out = [f"<p>{e(empty)}</p>"] if empty and not hits else []
     for g in fa.GRADES:
         rows = [h for h in hits if h["grade"] == g]
         if not rows:
             continue
+        out.append(f'<{h1}>{NAMES[g]} ({len(rows):,})</{h1}><p class="terms">{e(ABOUT[g])}</p>')
         if g == "near":
-            rows.sort(key=lambda h: h["flag"] not in ("SAME NAME", "SURNAME"))
-            shown = rows[:NEAR_SHOWN]
-            more = f" (first {NEAR_SHOWN}, flagged first)" if len(rows) > NEAR_SHOWN else ""
-            out.append(f'<details><summary><b>near: {len(rows):,}</b>{more}. {e(ABOUT[g])}</summary>'
-                       f'<table class="hits">{"".join(row_html(h) for h in shown)}</table></details>')
-        else:
-            out.append(f'<h3>{g}: {len(rows):,}</h3><p class="terms">{e(ABOUT[g])}</p>'
-                       f'<table class="hits">{"".join(row_html(h) for h in rows)}</table>')
+            rows.sort(key=lambda h: h["flag"] not in FLAGS)
+            more = f" (the first {NEAR_SHOWN}, marked ones first)" if len(rows) > NEAR_SHOWN else ""
+            out.append(f'<details><summary>Show them{more}</summary>{table(rows[:NEAR_SHOWN])}</details>')
+            continue
+        boroughs = [p for p in PLACES if any(h["place"] == p for h in rows)]
+        if len(boroughs) < 2:
+            out.append(table(rows))
+            continue
+        for p in boroughs:      # "155 Franklin": Franklin st in Manhattan, Franklin av in Brooklyn
+            mine = [h for h in rows if h["place"] == p]
+            out.append(f'<{h2}>{SHOWN_PLACE.get(p, p)} ({len(mine):,})</{h2}>{table(mine)}')
     if other:
         other.sort(key=lambda h: (fa.GRADES.index(h["grade"]), h["year"] or 0))
-        shown = other[:NEAR_SHOWN]
-        out.append(f'<details{" open" if not hits else ""}><summary><b>Another street: '
-                   f'{len(other):,}</b>. The same number and name with another direction or type '
-                   f'(E 110th for W 110th, Park av for Park pl), or a street the directories '
-                   f'print in its own right a letter or two off (Frost for Front): most likely a '
-                   f'different street, though a common misreading lands here too (Malden for '
-                   f'Maiden).</summary><table class="hits">'
-                   f'{"".join(row_html(h, True) for h in shown)}</table></details>')
+        out.append(f'<{h1}>Similar streets, probably not this address ({len(other):,})</{h1}>'
+                   '<p class="terms">The same number on a street with a similar name: E 110th '
+                   'for W 110th, Park av for Park pl, Frost for Front. Usually a different place, '
+                   'but sometimes a misreading (Malden for Maiden).</p>'
+                   f'<details{" open" if not hits else ""}><summary>Show them</summary>'
+                   f'{table(other[:NEAR_SHOWN], True)}</details>')
     return out
 
 
@@ -493,37 +563,63 @@ def group_html(g: dict, places: list) -> str:
         out.append(f'<p class="terms">{e(g["rests"])}</p>')
     if g.get("link"):
         lo, hi = g["span"]
-        out.append(f'<p class="terms">The old number can only be narrowed down to somewhere '
-                   f'from {lo} to {hi}, too many to search automatically. '
-                   f'<a href="#" class="era-run" data-address="{e(g["link"])}">Search all of '
-                   f'{lo}-{hi}</a> ({(hi - lo) // 2 + 1} numbers on this side of the street; it '
-                   f'takes a few seconds).</p>')
+        out.append(f'<p class="terms">The old number was somewhere from {lo} to {hi}. '
+                   f'<a href="#" class="era-run" data-address="{e(g["link"])}">Search all '
+                   f'{(hi - lo) // 2 + 1} numbers on this side of the street</a> (takes a few '
+                   f'seconds).</p>')
     else:
-        out += lines_html([h for h in g["hits"] if h["place"] in places])
+        out += lines_html([h for h in g["hits"] if h["place"] in places], 3,
+                          "No listings under this number.")
     return "".join(out)
+
+
+def summary(res: dict, places: list, mapped: bool) -> str:
+    """The answer first, for the status line a screen reader reads out: how many listings give
+    the address, over which years, and what else is below. `mapped`: a map follows the lines."""
+    shown = [h for h in res["hits"] if h["place"] in places]
+    other = sum(h["flag"].startswith("OTHER STREET") for h in shown)     # any grade, near too
+    shown = [h for h in shown if not h["flag"].startswith("OTHER STREET")]
+    main = [h for h in shown if h["grade"] != "near"]
+    near = len(shown) - len(main)
+    hidden = collections.Counter(h["place"] for h in res["hits"] if h["place"] not in places)
+    years = sorted(h["year"] for h in main if h.get("year"))
+    span = (f", {years[0]}–{years[-1]}" if years[0] != years[-1] else f", {years[0]}") if years else ""
+    out = (f"<b>{plural(len(main), 'listing')} for {html.escape(res['address'])}</b>{span}."
+           if main else f"<b>No listings for {html.escape(res['address'])}.</b>")
+    below = [x for x in (near and f"{plural(near, 'possible misreading')} (one digit off)",
+                         other and f"{other:,} on similar streets") if x]
+    if below:
+        out += f" {'Below them' if main else 'Below'}: {' and '.join(below)}."
+    if not shown:
+        out += (' Check the number, or try the street without “st” or “av”. Looser street '
+                'matching, under Search options, finds more misspellings.')
+    if hidden:
+        out += (" Not shown: " + ", ".join(f"{n:,} in {SHOWN_PLACE.get(p, p)}" for p, n in hidden.items())
+                + " (see Boroughs under Search options).")
+    if mapped and shown:
+        out += ' <a href="#today">Where it is today ↓</a>'
+    return f"<p>{out}</p>"
+
+
+def how_searched(res: dict) -> str:
+    """The spellings and number forms the search tried, folded away below the lines."""
+    e = html.escape
+    return ('<details><summary>How we searched</summary><p class="terms">'
+            f'Searched in {res["seconds"]:.1f} s, over the {res["candidates"]:,} lines that hold '
+            'one of these street spellings (with how many lines hold each): '
+            + e(", ".join(f"{t} ({n:,})" for t, n in res["streets"][:30]))
+            + (" …" if len(res["streets"]) > 30 else "")
+            + ("<br>Left out, common enough to be another street: "
+               + e(", ".join(f"{t} ({n:,})" for t, n in res["dropped"])) if res["dropped"] else "")
+            + "<br>House number forms tried: "
+            + e(", ".join(f"{t} ({n:,})" for t, n in res["numbers"]) or "none") + "</p></details>")
 
 
 def render(res: dict, places: list, narrow: bool = True) -> str:
     e = html.escape
-    hidden = collections.Counter(h["place"] for h in res["hits"] if h["place"] not in places)
     shown_hits = [h for h in res["hits"] if h["place"] in places]
-    other = [h for h in shown_hits if h["flag"].startswith("OTHER STREET")]
     hits = [h for h in shown_hits if not h["flag"].startswith("OTHER STREET")]
-    counts = {g: sum(h["grade"] == g for h in hits) for g in fa.GRADES}
-    out = [f'<p><b>{len(hits):,} lines</b> in {res["seconds"]:.1f} s, from '
-           f'{res["candidates"]:,} holding a spelling below. '
-           + " · ".join(f"{g} {n:,}" for g, n in counts.items() if n)
-           + (f" · another street {len(other):,}" if other else "")
-           + (" · not shown, in " + ", ".join(f"{p} {n:,}" for p, n in hidden.items()) if hidden else "")
-           + "</p>",
-           '<p class="terms">Street spellings searched: '
-           + e(", ".join(f"{t} ({n:,})" for t, n in res["streets"][:30]))
-           + (" …" if len(res["streets"]) > 30 else "")
-           + ("<br>Not searched, common enough to be another street: "
-              + e(", ".join(f"{t} ({n:,})" for t, n in res["dropped"])) if res["dropped"] else "")
-           + "<br>Number forms: " + e(", ".join(f"{t} ({n:,})" for t, n in res["numbers"])) + "</p>"]
-    if res.get("note"):
-        out.append(f'<p class="terms">{e(res["note"])}</p>')
+    out = [f'<p class="note">{e(res["note"])}</p>'] if res.get("note") else []
     if "groups" in res:
         out += [group_html(g, places) for g in res["groups"]]
     else:
@@ -531,24 +627,25 @@ def render(res: dict, places: list, narrow: bool = True) -> str:
     names = {" ".join(fa.name_of(h)) for h in hits}      # residents found in the places shown
     people = {n: rows for n, rows in res["people"].items() if n in names}
     if people:
-        out.append("<h3>The residents, in every volume</h3><p class='terms'>A year whose line "
-                   "reads another address, or is missing, may be a misreading."
-                   + (f" Narrowed: a line whose home is in another place than the person's lines "
-                      f"at the address, or more than {TRACE_YEARS} years from them, is probably a "
-                      f"namesake and is set aside below each person." if narrow else "")
+        out.append("<h2>The same people in other years</h2><p class='terms'>Each person found at "
+                   "this address, in every directory that lists them. A different address or a "
+                   "gap may be a scanning error."
+                   + (f" Listings in another borough, or more than {TRACE_YEARS} years from this "
+                      f"address, are probably someone else with the same name; they are folded "
+                      f"away under each person." if narrow else "")
                    + "</p>")
         for name, rows in people.items():
             kept = [p for p in rows if not (narrow and p["left_out"])]
             out_rows = [p for p in rows if narrow and p["left_out"]]
-            out.append(f'<details open><summary><b>{e(name.title())}</b>: {len(kept)} lines'
-                       + (f" ({len(out_rows)} set aside)" if out_rows else "") + '</summary>'
-                       f'<table class="hits">{"".join(row_html(p, True) for p in kept)}</table>')
+            out.append(f'<h3>{e(name.title())}: {plural(len(kept), "listing")}'
+                       + (f" ({len(out_rows)} probably someone else)" if out_rows else "") + '</h3>'
+                       + table(kept, True))
             if out_rows:
-                out.append(f'<details class="aside"><summary>{len(out_rows)} set aside, probably '
-                           f'namesakes</summary><table class="hits">'
-                           f'{"".join(row_html(dict(p, flag="SET ASIDE: " + p["left_out"]), True) for p in out_rows)}'
-                           f'</table></details>')
-            out.append("</details>")
+                out.append(f'<details class="aside"><summary>{plural(len(out_rows), "listing")} '
+                           f'probably for someone else with the same name</summary>'
+                           + table([dict(p, flag=f"probably someone else ({p['left_out']})")
+                                    for p in out_rows], True) + '</details>')
+    out.append(how_searched(res))
     return "".join(out)
 
 
@@ -564,7 +661,7 @@ def where_html(res: dict | None, places: list) -> str:
     out = []
     for w in where.locate(res, res.get("places") or places or []):
         named = w["label"].split(",")[0].title() if "lat" in w else w["query"]   # GeoSearch's own
-        head = f'<p><b>{e(named)}, {e(w["place"])}, today</b></p>'
+        head = f'<h3>{e(named)}, {e(w["place"])}</h3>'
         if "error" in w:
             out.append(f'<div>{head}<p class="terms">NYC GeoSearch did not answer. '
                        f'<a href="{osm_search(w["query"] + ", " + w["place"])}" target="_blank">'
@@ -581,8 +678,7 @@ def where_html(res: dict | None, places: list) -> str:
                   f'{" (" + e(sv["date"]) + ")" if sv["date"] else ""} ↗</a>' if sv else "")
             out.append(f'<div>{head}<iframe src="{e(embed)}" loading="lazy" '
                        f'title="{e(w["label"])} on OpenStreetMap"></iframe>'
-                       f'<p class="terms">{e(TODAY)} '
-                       f'<a href="{e(big)}" target="_blank">Larger map ↗</a>{sv}</p></div>')
+                       f'<p class="terms"><a href="{e(big)}" target="_blank">Larger map ↗</a>{sv}</p></div>')
         elif w["streets"]:
             out.append(f'<div>{head}<p class="terms">{e(w["place"])} has more than one street by '
                        f'that name today, and the lines found don\'t say which: '
@@ -605,7 +701,8 @@ def where_html(res: dict | None, places: list) -> str:
                        f'street may have been renamed or renumbered, or be gone. '
                        f'<a href="{osm_search(w["query"] + ", " + w["place"])}" target="_blank">'
                        f'Search OpenStreetMap ↗</a></p></div>')
-    return f'<div class="where">{"".join(out)}</div>' if out else ""
+    return (f'<h2>Where it is today</h2><p class="terms">{e(TODAY)}</p>'
+            f'<div class="where">{"".join(out)}</div>') if out else ""
 
 
 MATCH_COLUMNS = ["grade", "flag", "place", "place_marker", "year", "directory", "volume",
@@ -659,12 +756,15 @@ def exports(res: dict, places: list) -> tuple:
             write_csv(res["address"], "residents", TRACE_COLUMNS, trace) if trace else None)
 
 
+BAD_ADDRESS = "<p><b>Start with a house number, then the street: for example, 155 Franklin st.</b></p>"
+
+
 def search(address: str, dist: int, people: bool, places: list, narrow: bool = True):
-    """The results page, then the two downloads (each hidden when there is nothing in it), then
-    the result for the map to be drawn from."""
+    """The status line, the results page, then the two downloads (each hidden when there is
+    nothing in it), then the result for the map to be drawn from."""
     hide = gr.DownloadButton(visible=False)
     if not (address or "").strip():
-        return "", hide, hide, None
+        return "", "", hide, hide, None
     # a place typed after the street ("229 B'way N.Y.") narrows the places, not the street
     address, named = split_place(address.strip())
     said = ""
@@ -677,16 +777,16 @@ def search(address: str, dist: int, people: bool, places: list, narrow: bool = T
         plan = eras.forms(CROSSWALK, address.strip()) if CROSSWALK and "Brooklyn" in (places or []) \
             else None
         res = records.find_eras(address.strip(), int(dist), people, plan)
-    except SystemExit as err:                     # find_address.parse's message for a bad address
-        return f"<p>{html.escape(str(err))}</p>", hide, hide, None
+    except SystemExit:                     # find_address.parse: no house number, or no street
+        return BAD_ADDRESS, "", hide, hide, None
     matches, trace = exports(res, places or [])
-    return (said + render(res, places or [], narrow),
+    mapped = not (plan and plan.get("range"))      # a typed range has no address to put on a map
+    return (summary(res, places or [], mapped), said + render(res, places or [], narrow),
             gr.DownloadButton(value=matches, visible=bool(matches)),
             gr.DownloadButton(value=trace, visible=bool(trace)),
-            # a typed range has no address to put on a map
-            None if plan and plan.get("range") else {"address": res["address"], "places": places, "hits": [
+            {"address": res["address"], "places": places, "hits": [
                 {k: h.get(k) for k in ("place", "grade", "flag", "how", "year", *fa.FIELDS)}
-                for h in res["hits"]]})
+                for h in res["hits"]]} if mapped else None)
 
 
 def location_error(p: dict) -> str:
@@ -799,17 +899,16 @@ def here_html(near: dict | None, key: str | None, found: dict | None) -> str:
     far = how_far(b)
     out = [f'<p><b>{e(b["first"])}, {e(b["borough"])}</b>: '
            + ("you're at it" if far == "at it" else f"about {far}")
-           + (f" (your phone's fix: ±{round(acc)} m)" if acc else "") + "</p>"]
-    if acc and acc > LOT_M * 2:
-        out.append(f'<p class="terms">A fix of ±{round(acc)} m spans several buildings (a lot is '
-                   f'about {LOT_M} m wide). If this isn\'t the one in front of you, pick it from '
-                   f'the list.</p>')
+           + (f" (your location is accurate to about {round(acc)} m)" if acc else "") + "</p>"]
+    if acc and acc > LOT_M * 2:          # a lot is about LOT_M wide
+        out.append('<p class="terms">Your location may be off by a few buildings. If this isn\'t '
+                   'the one in front of you, pick it from the list.</p>')
     if near.get("lots_pending") and not year:
         facts = "Looking up when it was built…"
     elif not lot and not year:
-        facts = "PLUTO has no year for this lot (a condominium is filed there under another lot)."
+        facts = "No year built on record for this lot."
     elif lot and not lot["floors"] and not year:
-        facts = "PLUTO lists no building on this lot."
+        facts = "City records list no building on this lot."
     else:
         lot = lot or {"floors": 0, "landmark": "", "district": ""}
         bits = [(f"Built {year}" + (", likely an estimate" if year in here.ESTIMATED else ""))
@@ -820,12 +919,11 @@ def here_html(near: dict | None, key: str | None, found: dict | None) -> str:
     out.append(f"<p>{facts}</p>")
     if year in here.ESTIMATED:                   # says little: no count, no "earlier building"
         lots, beside = here.ESTIMATED[year]
-        out.append(f'<p class="terms">The city\'s tax-lot data gives {year} to {lots:,} lots in '
-                   f'Manhattan and Brooklyn, against about {beside:,} for each year around it: a '
-                   f'year filled in where the real one isn\'t recorded'
-                   + (', standing for "1899 or earlier"' if year == 1899 else "")
-                   + '. The building may be decades older, so it doesn\'t tell which lines were '
-                     'about it.</p>')
+        out.append(f'<p class="terms">City records give {year} to {lots:,} lots in Manhattan and '
+                   f'Brooklyn, against about {beside:,} for each year around it, so it often '
+                   f'stands in for an unknown date'
+                   + (' and means “1899 or earlier”' if year == 1899 else "")
+                   + '. This building may be decades older.</p>')
         return f'<div class="here">{"".join(out)}</div>'
     if year and found and found["address"] in b["addresses"]:
         hits = [h for h in found["hits"] if h["place"] == b["borough"] and h["grade"] != "near"
@@ -833,9 +931,9 @@ def here_html(near: dict | None, key: str | None, found: dict | None) -> str:
         before = sum(1 for h in hits if h.get("year") and h["year"] < year)
         if hits:
             out.append("<p>" + (
-                f"All {len(hits):,} lines found are from before {year}." if before == len(hits)
-                else f"{before:,} of the {len(hits):,} lines found are from before {year}."
-                if before else f"All {len(hits):,} lines found are from {year} or later.")
+                f"All {len(hits):,} listings found are from before {year}." if before == len(hits)
+                else f"{before:,} of the {len(hits):,} listings found are from before {year}."
+                if before else f"All {len(hits):,} listings found are from {year} or later.")
                 + "</p>")
     out.append(f'<p class="terms">{e(BUILT[source])} {e(BEFORE)}</p>' if year else "")
     return f'<div class="here">{"".join(out)}</div>'
@@ -950,16 +1048,27 @@ def browse_csv(*args):
 with gr.Blocks(title="City directories") as demo:
     with gr.Tab("Address finder"):
         gr.Markdown(
-            "## City directory address finder\n"
-            f"Every line in {records.volumes} New York and Brooklyn city directories "
-            f"({records.rows:,} lines) that may give an address, including the ones the OCR misread: "
-            "a misspelled street, a number in look-alike characters, or an address split across "
-            "two lines. Each line shows its image from the Internet Archive scan, to check against.")
+            "# Who lived here? New York City directories, 1786–1923\n"
+            "Type a New York or Brooklyn address to see who lived or worked there between 1786 "
+            f"and 1923. Results come from {records.volumes} city directories: yearly books listing "
+            "residents with their jobs and addresses. Each listing shows the scanned line so you "
+            "can check it.")
+        with gr.Accordion("How to read a listing", open=False):
+            gr.Markdown(
+                "**Board James D. flour st. 210 Washington h. 155 Franklin** means James D. Board, "
+                "flour store at 210 Washington Street, home at 155 Franklin Street.\n\n"
+                "- Names are printed surname first.\n"
+                "- A \" or — at the start of a line means the same surname as the line above; the "
+                "finder fills the name in.\n"
+                "- Common abbreviations: h. home · b. boards (lodges) · r. rear · wid. widow · "
+                "clk. clerk · lab. laborer.\n"
+                "- \"st\" is usually left off: 155 Franklin means Franklin Street.\n"
+                "- The text under each scan was read by a computer and can be wrong. The scan is "
+                "the source.")
         # On a phone in Manhattan or Brooklyn: the building in front of you (here.py)
-        locate = gr.Button("📍 Search where I'm standing", elem_id="locate")
-        gr.HTML('<p class="terms">Asks your browser for your location, finds the nearest '
-                'buildings with NYC GeoSearch (the city\'s address lookup), and searches the '
-                'nearest one. This page keeps nothing.</p>')
+        locate = gr.Button("Search where I'm standing", elem_id="locate")
+        gr.HTML('<p class="terms">Uses your location to find the building in front of you and '
+                'search its address. Your location isn\'t saved.</p>')
         here_box = gr.HTML()
         b_pick = gr.Radio(label="Buildings near you, nearest first", visible=False,
                           info="Your phone's fix can be off by a building or two.")
@@ -967,31 +1076,35 @@ with gr.Blocks(title="City directories") as demo:
                           info="A corner or a large building has several; a line may give any.")
         loc = gr.Textbox(visible="hidden")      # GEO_JS's answer
         near = gr.State()
-        with gr.Row():
-            address = gr.Textbox(label="Address", placeholder="155 Franklin", scale=3,
-                                 elem_id="address")
-            dist = gr.Slider(1, 3, value=2, step=1, label="Street spelling distance", scale=1)
-            with gr.Column(scale=1, min_width=160):
-                people = gr.Checkbox(label="Trace the residents", value=False)
-                narrow = gr.Checkbox(label=f"Set aside likely namesakes (another place, or "
-                                           f"over {TRACE_YEARS} years away)", value=True)
-        places = gr.CheckboxGroup(
-            PLACES, value=PLACES, label="Where the address is",
-            info="A place printed after the address decides (Bklyn, Mhtn, N. Y., N J); without one, "
-                 "it is the directory's own city. Trow's lists Brooklyn homes marked Bklyn; Brooklyn's "
-                 "directories mark New York addresses N. Y. or Mhtn. Before 1898 \"Manhattan\" is the "
-                 "City of New York. A New York directory's line on a street only the Bronx has today "
-                 "is the Bronx's, from 1874. A place typed after the street (N.Y., Bklyn) picks it.")
+        # one under the other: side by side, Gradio squeezes the checkbox to a word a line on a phone
+        address = gr.Textbox(label="Address", placeholder="155 Franklin", elem_id="address",
+                             info="A house number and a street, like 155 Franklin st or 62 Euclid av")
+        people = gr.Checkbox(label="Also show other years for the people found", value=False)
+        # each applies at the next search; changing one doesn't search again
+        with gr.Accordion("Search options", open=False):
+            dist = gr.Radio([("Strict", 1), ("Normal", 2), ("Loose", 3)], value=2,
+                            label="Street name matching",
+                            info="Looser finds more scanning errors, and more wrong streets.")
+            places = gr.CheckboxGroup(
+                [(SHOWN_PLACE.get(p, p), p) for p in PLACES], value=PLACES, label="Boroughs",
+                info="Old directories mark Brooklyn addresses “Bklyn” and New York ones “N.Y.” "
+                     "Before 1898, New York meant Manhattan (and from 1874 the western Bronx).")
+            narrow = gr.Checkbox(label="Hide people who are probably someone else with the same "
+                                       "name", value=True,
+                                 info=f"With other years shown: listings in another borough, or "
+                                      f"more than {TRACE_YEARS} years from this address, are "
+                                      f"folded away under each person.")
         go = gr.Button("Search", variant="primary", elem_id="go")
         # 155 Franklin: 20 lines 1845-1912, and Petzholt's laundry at 165 in 1906, 155 after.
         # 62 Euclid av: "Euelid" (1912), and Keiser August at "02 Euclid av" (1906), 62 elsewhere.
         gr.Examples([["155 Franklin"], ["62 Euclid av"], ["269 Broadway"]], inputs=[address])
+        status = gr.HTML(elem_id="status")      # STATUS_JS makes it a live region
         with gr.Row():
             get_matches = gr.DownloadButton("Download the matches (CSV)", visible=False, size="sm")
             get_trace = gr.DownloadButton("Download the resident trace (CSV)", visible=False, size="sm")
         found = gr.State()
-        today = gr.HTML()       # after the lines, from GeoSearch, so it never holds them up
         result = gr.HTML(elem_id="result")
+        today = gr.HTML(elem_id="today")       # from GeoSearch after the lines, so it never holds them up
         # Clear first: gr.HTML patches the old DOM node by node, so a new search would reuse the
         # old <img> elements, which keep showing the old line until IA serves the new one
         hidden = (gr.DownloadButton(visible=False), gr.DownloadButton(visible=False))
@@ -999,21 +1112,19 @@ with gr.Blocks(title="City directories") as demo:
         def searched(event):
             """The search's steps after `event`: the building's note (when located), clear, the
             lines, the map, the note again with the lines counted."""
+            # Gradio's timer ("processing | 0.4s") goes on the lines, not in the live status line
             return event.then(here_html, [near, b_pick, found], here_box).then(
-                lambda: ('<p class="terms">Searching…</p>', *hidden, ""), None,
-                [result, get_matches, get_trace, today]).then(
+                lambda: ("<p>Searching…</p>", "", *hidden, ""), None,
+                [status, result, get_matches, get_trace, today], show_progress_on=result).then(
                 search, [address, dist, people, places, narrow],
-                [result, get_matches, get_trace, found]).then(
+                [status, result, get_matches, get_trace, found], show_progress_on=result).then(
                 where_html, [found, places], today).then(
                 here_html, [near, b_pick, found], here_box)
-        # A typed address forgets the location, and the borough it set the places to. `places.input`,
-        # not `.change`: a located search sets the places, and must not search again for it.
+        # A typed address forgets the location, and the borough it set the places to
         forget = lambda n: (None, gr.Radio(visible=False), gr.Radio(visible=False),  # noqa: E731
                             PLACES if n and not n.get("error") else gr.skip())
         for trigger in (go.click, address.submit):
             searched(trigger(forget, near, [near, b_pick, a_pick, places]))
-        for trigger in (places.input, narrow.change):
-            searched(trigger(lambda: None, None, None))
         located = locate.click(None, None, loc, js=GEO_JS).then(
             where_am_i, loc, [near, b_pick, a_pick, address, places])
         searched(located)
@@ -1085,5 +1196,5 @@ with gr.Blocks(title="City directories") as demo:
 
 if __name__ == "__main__":
     # A Space sets GRADIO_SERVER_NAME=0.0.0.0; an explicit 127.0.0.1 would override it
-    demo.launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"), server_port=int(os.environ.get("PORT", 7860)), css=CSS,
-                head=HEAD)
+    demo.launch(server_name=os.environ.get("GRADIO_SERVER_NAME", "127.0.0.1"),
+                server_port=int(os.environ.get("PORT", 7860)), **LAUNCH)

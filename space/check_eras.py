@@ -72,8 +72,8 @@ def run(base: str, dump: Path | None):
             page.goto(base)
             page.fill("#address textarea", address)
             page.click("#go")
-            page.wait_for_function(
-                "() => /\\d+ lines in [\\d.]+ s/.test(document.body.innerText)", timeout=180000)
+            page.wait_for_function(       # the status line's answer: "125 listings for …", "No listings …"
+                "() => /listings? for/.test(document.querySelector('#status').innerText)", timeout=180000)
             # the heading without its grade label
             heads = [h.evaluate("e => e.firstChild.textContent.trim()") for h in page.query_selector_all("h2")
                      if h.inner_text().startswith("Listed as ")]

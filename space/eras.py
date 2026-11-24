@@ -205,8 +205,7 @@ def forms(cw: dict, address: str, place: str = "Brooklyn") -> dict | None:
     new = {"title": f"Listed as {number} {rest}, {y1} and later", "street": rest,
            "numbers": [int(number)], "years": (y1, None), "only": False, "era": f"{y1} and later",
            "same": same, "grade": "",
-           "rests": f"{place} listings from {y1} on. Earlier ones used the old numbers, below. "
-                    f"Listings outside {place} are shown from every year."}
+           "rests": f"{place} listings from {y1} on. Earlier ones used the old numbers, below."}
     olds = "old number it most likely had" if len(old) == 1 else "old numbers it may have had"
     return {"forms": [new, *old], "note": INTRO.format(**said, olds=olds)}
 

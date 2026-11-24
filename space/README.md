@@ -78,7 +78,8 @@ The files:
 - **`here.py`:** the buildings where you're standing (below). Run it directly with a point:
   `uv run --with duckdb==2.0.0 python space/here.py 40.78002 -73.97748`.
 
-**Where an address is.** The "Where the address is" boxes (Manhattan, Brooklyn, Bronx, Elsewhere) filter
+**Where an address is.** The "Boroughs" boxes under "Search options" (Manhattan, Brooklyn, Bronx,
+Outside NYC, which is `Elsewhere` in the code and the CSV) filter
 on each line's own place, not its directory's. A marker printed right after the matched street
 decides it: Trow's prints Brooklyn homes as "h 217 Berkeley pl Bklyn", and Brooklyn's
 directories print New York addresses as "107 Fulton, N. Y." or "Mhtn" (`MARKERS` in `search.py`,
@@ -103,13 +104,15 @@ the 1910s, 13.2% of 1922's (PIPELINE #46). A place typed after the street ("229 
 **Downloads.** After a search, "Download the matches" gives every line found as a CSV, near
 misses included (the page shows at most 300 of those), with the place filter applied: grade,
 flag, place and its marker, directory, record id, resolved name and occupation, the line, its
-resolved addresses, and the line and page image URLs. With "Trace the residents" ticked,
+resolved addresses, and the line and page image URLs. With "Also show other years for the people
+found" ticked (the resident trace),
 "Download the resident trace" gives each traced person's line in every volume, and whether it
 gives the address (`gives_address`: its grade, or `no`).
 
 **Namesakes in the trace.** The trace matches on the resolved name alone, so a common one gathers
 namesakes: "Williams William" at 155 Franklin brings 141 lines, every William Williams from 1798
-on. "Set aside likely namesakes" (on by default) moves a traced line that does not give the
+on. "Hide people who are probably someone else with the same name" (under "Search options", on
+by default) moves a traced line that does not give the
 address under its person, closed, when its HOME is in another place than all of the person's
 lines at the address (the part after its last `h`, read for a marker as above, a marker before
 a street word being a street: "N Y av" and "Jamaica av" are Brooklyn's), or it is more than
@@ -123,9 +126,27 @@ the occupation or the home could separate.
 200 px), so nothing in a closed section is requested until it's opened. At most 4 requests are in
 flight (`IMG_AT_ONCE` in `app.py`). An image asks for `,64` (64 px high, the smallest useful
 download) and falls back to `max` once, the size rule of `browse/plugins/records_cells.py`. A
-request IA leaves hanging frees its slot after 15 s. The context link and the page overlay (the
+request IA leaves hanging frees its slot after 15 s. The "nearby lines" link and the page overlay (the
 Browse tab's, with the line's box drawn on the page) fetch only when clicked. Measured in headless Chrome on 2026-11-01: no image in a closed section was requested,
 and none from a previous search. IA took 10–25 s an image that day, so rows fill in slowly.
+
+**Plain words and accessibility** (2026-11-22, WCAG 2.2 AA, checked in headless Chrome). The page
+answers first: a status line ("107 listings for 155 Franklin, 1835–1912. Below them: …"), then
+the listings by plain-named grade (`NAMES`, `ABOUT` in `app.py`; "At this address" is `exact`),
+split by borough where there are several, then the map. The spellings tried sit under "How we
+searched"; record ids are in the CSV only. What keeps it AA:
+- `THEME`: Gradio's grey helper text (about 2:1) and white on its orange (2.8:1) fail AA in light
+  mode, so the subdued text is neutral-600 and the primary orange 700. 0 contrast failures after,
+  light and dark, against 857 text elements before on "155 Franklin".
+- A focus outline on everything (`:focus-visible` in `CSS`): Gradio's is invisible on the primary
+  button and on checked boxes.
+- `#status` is a live region (`STATUS_JS`): a screen reader hears "Searching…" and then the
+  answer, or the address error. The search's progress timer is kept out of it
+  (`show_progress_on=result`), else it reads "processing | 0.4s" ten times a second. Gradio's own
+  announcer still says "common.complete", an untranslated label of its own.
+- The page overlay is a `<dialog>` opened with `showModal()`: focus goes to its Close button,
+  stays inside, and returns to the "see on page" button on close (Escape, Close, or a click
+  outside). The Browse tab shares it.
 
 **Analytics.** With `GOATCOUNTER_CODE` set (a Space variable: the `code` of
 `https://code.goatcounter.com`), the page loads GoatCounter, which keeps no cookies and nothing
@@ -186,7 +207,7 @@ ZERO_RESULTS, none linked), never against Google itself. On 2026-11-05 it worked
 on the test Space (key as a Space secret): "155 Franklin" gave a Street View link for each pin,
 Manhattan's Franklin St (heading 188°) and Brooklyn's Franklin Av (97°), with no key in the page.
 
-**Where you're standing** (`here.py`, 2026-11-14). "📍 Search where I'm standing", at the top of
+**Where you're standing** (`here.py`, 2026-11-14). "Search where I'm standing", at the top of
 the finder, asks the browser for its location and searches the building in front of it.
 - **The buildings.** GeoSearch's reverse lookup (`/v2/reverse`, the same service, no key) answers
   the 40 address points nearest a point, each with its building (BIN) and lot (BBL) from the

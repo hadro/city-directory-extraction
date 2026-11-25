@@ -121,7 +121,7 @@
    ]
   }
  },
- "survey_status": "frontmatter-done",
+ "survey_status": "duplicate-of:brooklynnewyor1912p3broo",
  "derivatives": {
   "hocr_bytes": 31139383,
   "hocr_sha1": "5251e492f01521fca836bdf7d920864d8b7bb3bf",
@@ -954,5 +954,14 @@
   },
   "film": true,
   "dumped": "2026-11-22"
+ },
+ "run_set": {
+  "edition_run": "brooklynnewyor1912p3broo",
+  "decided_by": "hadro",
+  "date": "2026-11-25",
+  "basis": "two scans of Brooklyn 1912 part 3: 55.7%/66.8% of normalised lines shared, 89% of them at one printed-page offset; this scan has 57,497 usable lines against 48,279 (results/survey_twins_records.json; the IA OCR of the second scan was too damaged for the pairs pass)",
+  "decision": "data_prep/survey_runset.json",
+  "role": "duplicate",
+  "previous_status": "frontmatter-done"
  }
 }

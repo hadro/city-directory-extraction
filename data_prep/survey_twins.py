@@ -773,6 +773,7 @@ def pairs(args) -> int:
 
 
 RUNSET = HERE / "survey_runset.json"
+RECORDS_TWINS = REPO / "results" / "survey_twins_records.json"
 
 
 def runset_blocks(decision: dict) -> dict:
@@ -780,7 +781,7 @@ def runset_blocks(decision: dict) -> dict:
     out = {}
     for e in decision["editions"]:
         base = {"edition_run": e["run"], "decided_by": decision["decided_by"],
-                "date": decision["date"], "basis": e["basis"],
+                "date": e.get("date", decision["date"]), "basis": e["basis"],
                 "decision": str(RUNSET.relative_to(REPO))}
         out[e["run"]] = {**base, "role": "run"}
         if e.get("skip_non_entry_pages"):
@@ -824,10 +825,17 @@ def stamp(args) -> int:
     decision = json.loads(RUNSET.read_text(encoding="utf-8"))
     report = json.loads(Path(args.out_pairs).read_text(encoding="utf-8"))
     group = {m["id"]: i for i, e in enumerate(report["editions"]) for m in e["members"]}
+    # twins the IA OCR was too damaged to pair, measured on the re-read records instead
+    # (data_prep/survey_twins_records.py)
+    same = {frozenset((p["a"], p["b"])) for p in json.loads(RECORDS_TWINS.read_text(
+        encoding="utf-8"))["pairs"] if p["relation"] == "same-edition"} \
+        if RECORDS_TWINS.exists() else set()
     for e in decision["editions"]:
         ids = [e["run"], *e["duplicates"]]
-        if len({group.get(i, -1 - n) for n, i in enumerate(ids)}) != 1:
-            raise SystemExit(f"{e['run']}: {ids} are not one edition in {args.out_pairs}")
+        if (len({group.get(i, -1 - n) for n, i in enumerate(ids)}) != 1
+                and not all(frozenset((e["run"], d)) in same for d in e["duplicates"])):
+            raise SystemExit(f"{e['run']}: {ids} are not one edition in {args.out_pairs} "
+                             f"or {RECORDS_TWINS.relative_to(REPO)}")
     blocks = runset_blocks(decision)
     changed = collections.Counter()
     for p in sorted(SIDECARS.glob("ia_*.json")):

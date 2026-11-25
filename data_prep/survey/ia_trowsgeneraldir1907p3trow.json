@@ -63,7 +63,7 @@
    "derived": "2026-11-04 (PIPELINE #37)"
   }
  },
- "survey_status": "frontmatter-done",
+ "survey_status": "duplicate-of:trowsgeneraldire19073trow",
  "derivatives": {
   "hocr_bytes": 72978330,
   "hocr_sha1": "33a9f033ad47ea7e455c8e520fb376b754f38c70",
@@ -735,5 +735,14 @@
    "ia-words (ABBYY FineReader 8.0)": 2
   },
   "dumped": "2026-11-03"
+ },
+ "run_set": {
+  "edition_run": "trowsgeneraldire19073trow",
+  "decided_by": "hadro",
+  "date": "2026-11-25",
+  "basis": "two scans of Trow 1907 part 3: 74.7%/64.4% of normalised lines shared, 99.9% of them at one printed-page offset; this scan has 116,525 usable lines against 99,842 (results/survey_twins_records.json; the IA OCR of the second scan was too damaged for the pairs pass)",
+  "decision": "data_prep/survey_runset.json",
+  "role": "duplicate",
+  "previous_status": "frontmatter-done"
  }
 }

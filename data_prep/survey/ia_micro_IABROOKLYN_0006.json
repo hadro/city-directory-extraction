@@ -346,8 +346,9 @@
    "publisher_tag_note": "'spooner' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1829",
    "hocr_lines": 2795,
-   "wrap_joins": 110,
-   "candidates": 2685,
+   "wrap_joins": 109,
+   "candidates": 2686,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -375,8 +376,8 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 2286,
-   "keep_rate": 0.8514,
+   "kept": 2287,
+   "keep_rate": 0.8515,
    "dropped": {
     "short": 224,
     "allcaps": 91,
@@ -405,8 +406,8 @@
     87,
     16
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 189398,
   "hocr_deleted": true,
@@ -415,8 +416,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 6,
   "end_leaf": 66,
   "first_letter": "A",
@@ -573,8 +574,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 86,
   "fitted_leaves": 72,
   "read_leaves": 38,
@@ -601,8 +602,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -662,8 +663,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0006_listing.jsonl.gz",
   "sections": [
    {
@@ -672,11 +673,11 @@
     "end_leaf": 66
    }
   ],
-  "kept": 1963,
+  "kept": 1964,
   "dropped": 323,
-  "kept_share": 0.8587,
+  "kept_share": 0.8588,
   "kept_by_section": {
-   "listing": 1963
+   "listing": 1964
   }
  },
  "reocr": {

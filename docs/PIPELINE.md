@@ -4095,6 +4095,36 @@ stone", four Smiths for "Belle", "Brooklyn", "Ezra"), where most had "John", a w
 none; ~9 inherit a surname an advertisement had already set ("Management", "Nos.", "Directory"),
 the carry's older weakness, not this rule's. Not read on the page.
 
+**49. The microfilm re-dump glued consecutive full-surname entries. FIXED 2026-11-29 (34c6a1b);
+round 14 RESTAGED before it was sent.** Found by the 2026-11-29 page audit (artifact
+Wt4PmoxyVxJo43s1GA8g7X): round 14's first staging against round 13's, leaf by leaf, had 841
+microfilm lines that were two round 13 lines joined, and 22 of 25 sampled were two people
+(`Fitzgerald Thomas, seaman, h. 53 Front` + `Fitzgerald William, laborer, h. 234 Water`, Lain 1858
+leaf 142). The book tiers gained none (and split 10,131, #47). Cause: `reocr_pair.py dump --film`
+gives some lines a box far from their print (Fitzgerald William's at x 2085 in a column at 1575,
+below the next entry, with tesseract's garbled copy of the line kept beside it); `join_wraps`
+reads that as an indented run-over, and #47's `opens_entry` guards only blocks under a mark, while
+Lain prints every surname.
+
+*The rule* (`opens_entry(..., neighbour=True)` -> `neighbour_entry`; on through
+`sweep(neighbour_guard=)` where the sidecar's `reocr.film` is true): under a full-surname entry, a
+model-read start (`cont` 0) that opens with a word sharing its first two letters with the entry's
+surname, then a given name or an initial, starts an entry. A leading `E` (Eastern District) or `*`
+is skipped; a place pair or a street word still joins. Off for the book scans, whose stagings are
+unchanged.
+
+*Measured*: re-deriving 0039 without the change reproduced the staged lines byte for byte. With
+it, over the 39 film volumes: 1,054 glued lines split (16 of 16 sampled are two people), no new
+joins, listing bounds and non-entry pages unchanged, scoped lines +1,596. 74 split-off entries lost
+their own tail, because theirs is the misplaced box (`Gillen James,` + `stevedore, h. 20
+Columbia`). Against round 13: entry-like joins 841 -> 274, and 8 of 12 of those read are real
+run-overs the text test calls entries (`Bway Mhtn`, `Pierrepont House`), so ~90 true glues remain
+(an entry opening on a stray `1` or `c r,`, or a join on `cont` 1); 92 of the 274 are in the 1912
+duplicate scan the finder drops. Tails joined 2,671 -> 2,695.
+
+*Still open*: the misplaced boxes themselves, in the `--film` dump; the orphaned tails follow
+from them.
+
 ## Larger, and the ones that unblock claims
 
 **10. A whole-volume gold slice.** Hand-label ~200 lines sampled across one volume's *listing*

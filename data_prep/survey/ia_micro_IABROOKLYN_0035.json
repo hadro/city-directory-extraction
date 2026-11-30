@@ -415,8 +415,9 @@
    "publisher_tag_note": "'hope & henderson' normalised to the trained token 'hopehenderson'",
    "year_tag": "1856/57",
    "hocr_lines": 75791,
-   "wrap_joins": 16298,
-   "candidates": 59493,
+   "wrap_joins": 16274,
+   "candidates": 59517,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -441,12 +442,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 51371,
-   "keep_rate": 0.8635,
+   "kept": 51397,
+   "keep_rate": 0.8636,
    "dropped": {
-    "short": 6094,
+    "short": 6093,
     "bigtype": 750,
-    "banner": 614,
+    "banner": 613,
     "allcaps": 489,
     "nonascii": 169,
     "pagenum": 6
@@ -472,8 +473,8 @@
     637,
     613
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 5164844,
   "hocr_deleted": true,
@@ -482,8 +483,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 38,
   "end_leaf": 528,
   "first_letter": "A",
@@ -684,8 +685,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 667,
   "fitted_leaves": 554,
   "read_leaves": 263,
@@ -806,8 +807,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -971,8 +972,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0035_listing.jsonl.gz",
   "sections": [
    {
@@ -986,11 +987,11 @@
     "end_leaf": 535
    }
   ],
-  "kept": 47423,
+  "kept": 47449,
   "dropped": 3948,
-  "kept_share": 0.9231,
+  "kept_share": 0.9232,
   "kept_by_section": {
-   "listing": 46842,
+   "listing": 46868,
    "late_names": 581
   }
  },

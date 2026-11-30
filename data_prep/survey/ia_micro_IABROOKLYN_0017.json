@@ -363,8 +363,9 @@
    "publisher_tag_note": "'leslie/chichester' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1840/41",
    "hocr_lines": 9650,
-   "wrap_joins": 401,
-   "candidates": 9249,
+   "wrap_joins": 377,
+   "candidates": 9273,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -389,12 +390,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 7152,
+   "kept": 7171,
    "keep_rate": 0.7733,
    "dropped": {
     "short": 1249,
-    "banner": 330,
-    "bigtype": 247,
+    "banner": 334,
+    "bigtype": 248,
     "allcaps": 242,
     "nonascii": 27,
     "pagenum": 2
@@ -420,8 +421,8 @@
     192,
     239
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 680333,
   "hocr_deleted": true,
@@ -430,8 +431,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 8,
   "end_leaf": 143,
   "first_letter": "A",
@@ -598,8 +599,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 295,
   "fitted_leaves": 126,
   "read_leaves": 90,
@@ -656,8 +657,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -731,8 +732,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0017_listing.jsonl.gz",
   "sections": [
    {
@@ -741,11 +742,11 @@
     "end_leaf": 143
    }
   ],
-  "kept": 6011,
+  "kept": 6030,
   "dropped": 1141,
-  "kept_share": 0.8405,
+  "kept_share": 0.8409,
   "kept_by_section": {
-   "listing": 6011
+   "listing": 6030
   }
  },
  "reocr": {

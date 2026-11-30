@@ -231,9 +231,22 @@ the film's specks) changed the lines of every re-OCR'd volume. Microfilm re-dump
 features --merge` + `inventory --write`): no listing bound moved; 4 microfilm leaves left the
 non-entry list. Staged `data/volumes_books_damaged_v7` (4,766,190 lines), `_first_clean_v3`
 (10,530,646) and `data/volumes_reocr_v3` (506,712); ONE delta `data/volumes_delta_round14`:
-**80,673 prompts, 5 tasks, ~1.8 GPU-h** (15,722,676 lines reuse a prediction), packed as
-`cde-round14.tar.gz` (2.9 MB, sha256 576868db...f07b627; data only, NYU keeps round 13's sbatch;
-the runbook has them delete round 13's `data/volumes_delta` first). **On return**
+80,673 prompts, 5 tasks.
+
+**RESTAGED 2026-11-29, still before sending (PIPELINE #49, 34c6a1b).** The 2026-11-29 page audit
+found the film re-dump had glued 841 pairs of microfilm entries. The joiner now refuses those on
+the 39 film volumes (`reocr.film` in the sidecar), which were re-derived (`survey_harvest
+--rederive --ids <the 39>`, `survey_derive` bounds/pages/sections/scope, `survey_adleaves features
+--ids <the 39> --merge` + `inventory --write`: no listing bound, page claim or non-entry page
+moved) and restaged as `data/volumes_reocr_v3` (508,307 lines; the book stagings untouched). Then
+the delta again, same arguments: **81,399 prompts, 5 tasks, ~1.8 GPU-h** (15,723,545 of
+15,805,143 lines reuse a prediction; the book volumes' 65,705 prompts identical), packed as
+`cde-round14.tar.gz` (2.9 MB, sha256 51c7574c...a657f0cfe1; data only, NYU keeps round 13's
+sbatch; the runbook has them delete round 13's `data/volumes_delta` first). The first staging is
+kept as `data/volumes_reocr_v3.pre-neighbour`, `data/volumes_delta_round14.pre-neighbour` and
+`cde-round14.pre-neighbour.tar.gz`, with the 39 volumes' old `_lines`/`_dropped`/`_listing` and
+the ad-leaf features in `data/r14fix_backup_20261129/`: delete them once round 14 is merged.
+**On return**
 (`delta-4b-preds-round14.tar`): check paths in scratch, put the 5 predictions + sha1s into
 `data/volumes_delta_round14/delta/`, then
 ```bash

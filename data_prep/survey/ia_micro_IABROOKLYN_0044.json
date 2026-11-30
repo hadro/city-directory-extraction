@@ -368,8 +368,9 @@
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1850/51",
    "hocr_lines": 11446,
-   "wrap_joins": 515,
-   "candidates": 10931,
+   "wrap_joins": 512,
+   "candidates": 10934,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -394,8 +395,8 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 7998,
-   "keep_rate": 0.7317,
+   "kept": 8001,
+   "keep_rate": 0.7318,
    "dropped": {
     "short": 1594,
     "allcaps": 671,
@@ -425,8 +426,8 @@
     4,
     158
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 905632,
   "hocr_deleted": true,
@@ -435,8 +436,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 16,
   "end_leaf": 210,
   "first_letter": "A",
@@ -701,8 +702,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 272,
   "fitted_leaves": 225,
   "read_leaves": 150,
@@ -791,8 +792,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "district",
@@ -893,8 +894,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0044_listing.jsonl.gz",
   "sections": [
    {
@@ -903,11 +904,11 @@
     "end_leaf": 210
    }
   ],
-  "kept": 6089,
+  "kept": 6092,
   "dropped": 1909,
-  "kept_share": 0.7613,
+  "kept_share": 0.7614,
   "kept_by_section": {
-   "listing": 6089
+   "listing": 6092
   }
  },
  "non_entry_pages": {

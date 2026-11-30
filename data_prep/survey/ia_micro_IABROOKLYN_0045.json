@@ -372,8 +372,9 @@
    "publisher_tag_note": "'reynolds' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1851/52",
    "hocr_lines": 8725,
-   "wrap_joins": 444,
-   "candidates": 8281,
+   "wrap_joins": 429,
+   "candidates": 8296,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -398,12 +399,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 6637,
-   "keep_rate": 0.8015,
+   "kept": 6654,
+   "keep_rate": 0.8021,
    "dropped": {
     "short": 729,
     "allcaps": 525,
-    "banner": 193,
+    "banner": 191,
     "bigtype": 169,
     "nonascii": 22,
     "pagenum": 6
@@ -429,8 +430,8 @@
     136,
     135
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 713949,
   "hocr_deleted": true,
@@ -439,8 +440,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 36,
   "end_leaf": 211,
   "first_letter": "B",
@@ -684,8 +685,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 255,
   "fitted_leaves": 64,
   "read_leaves": 18,
@@ -718,8 +719,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "district",
@@ -783,8 +784,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0045_listing.jsonl.gz",
   "sections": [
    {
@@ -793,11 +794,11 @@
     "end_leaf": 211
    }
   ],
-  "kept": 5015,
+  "kept": 5032,
   "dropped": 1622,
-  "kept_share": 0.7556,
+  "kept_share": 0.7562,
   "kept_by_section": {
-   "listing": 5015
+   "listing": 5032
   }
  },
  "non_entry_pages": {

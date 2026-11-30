@@ -355,8 +355,9 @@
    "publisher_tag_note": "'spooner' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1823",
    "hocr_lines": 2029,
-   "wrap_joins": 63,
-   "candidates": 1966,
+   "wrap_joins": 60,
+   "candidates": 1969,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -381,8 +382,8 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 1718,
-   "keep_rate": 0.8739,
+   "kept": 1721,
+   "keep_rate": 0.874,
    "dropped": {
     "short": 130,
     "allcaps": 67,
@@ -411,8 +412,8 @@
     50,
     27
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 143819,
   "hocr_deleted": true,
@@ -421,8 +422,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 5,
   "end_leaf": 36,
   "first_letter": "A",
@@ -569,8 +570,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 55,
   "fitted_leaves": 47,
   "read_leaves": 29,
@@ -603,8 +604,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -689,8 +690,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0002_listing.jsonl.gz",
   "sections": [
    {
@@ -699,11 +700,11 @@
     "end_leaf": 36
    }
   ],
-  "kept": 1240,
+  "kept": 1243,
   "dropped": 478,
-  "kept_share": 0.7218,
+  "kept_share": 0.7223,
   "kept_by_section": {
-   "listing": 1240
+   "listing": 1243
   }
  },
  "reocr": {

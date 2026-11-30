@@ -353,8 +353,9 @@
    "publisher_tag_note": "'spooner' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1846",
    "hocr_lines": 14912,
-   "wrap_joins": 449,
-   "candidates": 14463,
+   "wrap_joins": 444,
+   "candidates": 14468,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -382,8 +383,8 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 12129,
-   "keep_rate": 0.8386,
+   "kept": 12134,
+   "keep_rate": 0.8387,
    "dropped": {
     "short": 1078,
     "allcaps": 617,
@@ -413,8 +414,8 @@
     18,
     295
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 1053144,
   "hocr_deleted": true,
@@ -423,8 +424,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 21,
   "end_leaf": 279,
   "first_letter": "A",
@@ -620,8 +621,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 337,
   "fitted_leaves": 263,
   "read_leaves": 144,
@@ -646,8 +647,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -723,8 +724,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0023_listing.jsonl.gz",
   "sections": [
    {
@@ -733,11 +734,11 @@
     "end_leaf": 279
    }
   ],
-  "kept": 10741,
+  "kept": 10746,
   "dropped": 1388,
   "kept_share": 0.8856,
   "kept_by_section": {
-   "listing": 10741
+   "listing": 10746
   }
  },
  "reocr": {

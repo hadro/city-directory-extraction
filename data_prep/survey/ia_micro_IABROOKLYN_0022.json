@@ -378,8 +378,9 @@
    "publisher_tag_note": "'crowell' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1845",
    "hocr_lines": 9235,
-   "wrap_joins": 429,
-   "candidates": 8806,
+   "wrap_joins": 409,
+   "candidates": 8826,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -407,13 +408,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 7795,
-   "keep_rate": 0.8852,
+   "kept": 7816,
+   "keep_rate": 0.8856,
    "dropped": {
     "short": 714,
     "allcaps": 141,
     "bigtype": 92,
-    "banner": 55,
+    "banner": 54,
     "nonascii": 7,
     "pagenum": 2
    },
@@ -438,8 +439,8 @@
     64,
     66
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 625984,
   "hocr_deleted": true,
@@ -448,8 +449,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 4,
   "end_leaf": 51,
   "first_letter": "A",
@@ -606,8 +607,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 81,
   "fitted_leaves": 46,
   "read_leaves": 33,
@@ -632,8 +633,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -694,8 +695,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0022_listing.jsonl.gz",
   "sections": [
    {
@@ -704,11 +705,11 @@
     "end_leaf": 51
    }
   ],
-  "kept": 7216,
+  "kept": 7237,
   "dropped": 579,
-  "kept_share": 0.9257,
+  "kept_share": 0.9259,
   "kept_by_section": {
-   "listing": 7216
+   "listing": 7237
   }
  },
  "reocr": {

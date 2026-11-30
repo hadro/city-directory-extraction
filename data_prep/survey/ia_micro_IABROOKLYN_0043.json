@@ -361,8 +361,9 @@
    "publisher_tag_note": "'payson' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1849/50",
    "hocr_lines": 8441,
-   "wrap_joins": 389,
-   "candidates": 8052,
+   "wrap_joins": 387,
+   "candidates": 8054,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -390,7 +391,7 @@
     "leaves": 0
    },
    "marker_fixes": 1,
-   "kept": 6531,
+   "kept": 6533,
    "keep_rate": 0.8111,
    "dropped": {
     "short": 750,
@@ -421,8 +422,8 @@
     187,
     237
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 668857,
   "hocr_deleted": true,
@@ -431,8 +432,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 4,
   "end_leaf": 164,
   "first_letter": "A",
@@ -618,8 +619,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 240,
   "fitted_leaves": 191,
   "read_leaves": 126,
@@ -676,8 +677,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -754,8 +755,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0043_listing.jsonl.gz",
   "sections": [
    {
@@ -764,11 +765,11 @@
     "end_leaf": 164
    }
   ],
-  "kept": 4894,
+  "kept": 4896,
   "dropped": 1637,
-  "kept_share": 0.7493,
+  "kept_share": 0.7494,
   "kept_by_section": {
-   "listing": 4894
+   "listing": 4896
   }
  },
  "non_entry_pages": {

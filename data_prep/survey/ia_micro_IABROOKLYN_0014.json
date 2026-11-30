@@ -375,8 +375,9 @@
    "publisher_tag_note": "'nichols' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1837/38",
    "hocr_lines": 5507,
-   "wrap_joins": 167,
-   "candidates": 5340,
+   "wrap_joins": 154,
+   "candidates": 5353,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -401,8 +402,8 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 4437,
-   "keep_rate": 0.8309,
+   "kept": 4450,
+   "keep_rate": 0.8313,
    "dropped": {
     "short": 578,
     "allcaps": 136,
@@ -425,14 +426,14 @@
     9,
     8,
     11,
-    36,
     24,
     10,
     96,
+    36,
     63
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 370211,
   "hocr_deleted": true,
@@ -441,8 +442,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 8,
   "end_leaf": 86,
   "first_letter": "A",
@@ -627,8 +628,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 93,
   "fitted_leaves": 34,
   "read_leaves": 19,
@@ -653,8 +654,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -714,8 +715,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0014_listing.jsonl.gz",
   "sections": [
    {
@@ -724,11 +725,11 @@
     "end_leaf": 86
    }
   ],
-  "kept": 3933,
+  "kept": 3946,
   "dropped": 504,
-  "kept_share": 0.8864,
+  "kept_share": 0.8867,
   "kept_by_section": {
-   "listing": 3933
+   "listing": 3946
   }
  },
  "reocr": {

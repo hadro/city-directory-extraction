@@ -511,8 +511,9 @@
    "publisher_tag_note": "'nichols' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1836/37",
    "hocr_lines": 5393,
-   "wrap_joins": 178,
-   "candidates": 5215,
+   "wrap_joins": 167,
+   "candidates": 5226,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -537,13 +538,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 4315,
-   "keep_rate": 0.8274,
+   "kept": 4328,
+   "keep_rate": 0.8282,
    "dropped": {
-    "short": 587,
+    "short": 585,
     "allcaps": 145,
-    "bigtype": 94,
-    "banner": 62,
+    "bigtype": 95,
+    "banner": 61,
     "nonascii": 11,
     "pagenum": 1
    },
@@ -563,21 +564,21 @@
     106,
     25,
     51,
+    39,
     52,
     8,
-    39,
     100
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 350312
  },
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 18,
   "end_leaf": 97,
   "first_letter": "B",
@@ -739,8 +740,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 105,
   "fitted_leaves": 47,
   "read_leaves": 19,
@@ -773,8 +774,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -822,8 +823,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0013_listing.jsonl.gz",
   "sections": [
    {
@@ -832,11 +833,11 @@
     "end_leaf": 97
    }
   ],
-  "kept": 3871,
+  "kept": 3884,
   "dropped": 444,
-  "kept_share": 0.8971,
+  "kept_share": 0.8974,
   "kept_by_section": {
-   "listing": 3871
+   "listing": 3884
   }
  },
  "reocr": {

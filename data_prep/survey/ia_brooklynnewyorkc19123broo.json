@@ -369,8 +369,9 @@
    "publisher_tag_note": "'brooklyn directory co' is not in the trained vocabulary -- falling back to 'trow'",
    "year_tag": "1912",
    "hocr_lines": 91101,
-   "wrap_joins": 6189,
-   "candidates": 84912,
+   "wrap_joins": 6120,
+   "candidates": 84981,
+   "neighbour_guard": true,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -396,13 +397,13 @@
    },
    "marker_fixes": 72,
    "digit_fixes": 292,
-   "kept": 61664,
-   "keep_rate": 0.7262,
+   "kept": 61734,
+   "keep_rate": 0.7264,
    "dropped": {
-    "short": 9418,
+    "short": 9420,
     "allcaps": 8184,
     "bigtype": 3535,
-    "banner": 2006,
+    "banner": 2003,
     "nonascii": 93,
     "pagenum": 12
    },
@@ -412,10 +413,10 @@
    "ditto_applied": 28100,
    "band": {
     "leaves_banded": 298,
-    "head": 1496,
-    "body": 46858,
-    "foot": 4372,
-    "unbanded": 8938
+    "head": 1498,
+    "body": 46914,
+    "foot": 4376,
+    "unbanded": 8946
    },
    "top_ad_leaves": [
     491,
@@ -429,8 +430,8 @@
     981,
     31
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "34c6a1b-dirty",
+   "derived": "2026-11-29"
   },
   "words_gz_bytes": 5623500,
   "hocr_deleted": true,
@@ -439,8 +440,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "start_leaf": 113,
   "end_leaf": 749,
   "first_letter": "S",
@@ -589,8 +590,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "content_leaves": 586,
   "fitted_leaves": 317,
   "read_leaves": 189,
@@ -775,8 +776,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -874,8 +875,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-11-29",
+  "code_at": "34c6a1b-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc19123broo_listing.jsonl.gz",
   "sections": [
    {
@@ -884,11 +885,11 @@
     "end_leaf": 749
    }
   ],
-  "kept": 56210,
+  "kept": 56280,
   "dropped": 5454,
-  "kept_share": 0.9116,
+  "kept_share": 0.9117,
   "kept_by_section": {
-   "listing": 56210
+   "listing": 56280
   }
  },
  "non_entry_pages": {

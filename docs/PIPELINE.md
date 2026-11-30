@@ -883,6 +883,13 @@ and staged in `data/volumes_panel3/`.
 
 # Next steps
 
+> **Release plan changed 2026-11-24 (hadro + NYU partners).** Only the Address and Resident Finder
+> (HF Space NYUEngelberg/nyc-directory-address-and-resident-finder, renamed 2026-11-25) is released,
+> on **7 December 2026**, with a new blog post that announces the Finder alone. The code, the model
+> and the data (records, OCR text, catalog, eval sets) are **held back until January 2027**: do not
+> push, publish or flip any of them public before then. The Finder searches 148 of the 153 parsed
+> volumes (1897BPL is all eval gold; four second scans were dropped 2026-11-25).
+
 > **Live as of 2026-10-22: two NYU jobs are out** (the canary's 4B pass, and the abbyy8-damaged
 > tier's LightOn re-OCR). [BOOKSCAN_HANDOFF.md](BOOKSCAN_HANDOFF.md) is the guide for receiving,
 > importing and judging them and for what comes after; #27 below is the full record behind it.

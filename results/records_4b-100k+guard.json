@@ -1,29 +1,29 @@
 {
- "derived": "2026-11-21",
+ "derived": "2026-11-30",
  "run": "4b-100k+guard",
- "root": "data/volumes_reocr_v2",
+ "root": "data/volumes_reocr_v3",
  "volumes": {
   "brooklynnewyorkc19123broo": {
-   "rows": 57454,
-   "usable": 48279,
-   "named": 55812,
-   "entry_shaped": 50796,
+   "rows": 56272,
+   "usable": 50167,
+   "named": 55271,
+   "entry_shaped": 51890,
    "roles": {
-    "start": 51759,
-    "other": 3469,
-    "runover": 2226
+    "start": 52907,
+    "runover": 1765,
+    "other": 1600
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 50623,
+   "printed_page_known": 49532,
    "line_source": {
-    "model": 52338,
-    "tesseract": 3724,
-    "model-only": 1143,
-    "bleed": 249
+    "model": 51437,
+    "tesseract": 3406,
+    "model-only": 1195,
+    "bleed": 234
    },
-   "duplicates": 321,
-   "name_fragment": 1035,
+   "duplicates": 189,
+   "name_fragment": 719,
    "race": {
     "form": null,
     "star_meaning": null,
@@ -31,10 +31,10 @@
     "usable_model_set": 2
    },
    "ditto": {
-    "carried": 38579,
+    "carried": 39393,
     "orphan": 0,
-    "disputed": 2256,
-    "mark_lost": 2064,
+    "disputed": 2335,
+    "mark_lost": 1471,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -43,14 +43,15 @@
      "-",
      "\u201c",
      "\u2014\u2019",
-     "\u2018",
      "-\u2014",
      "\u2014-",
+     "\u2018",
+     "\u2014\u2014",
      "'",
      "\u2019"
     ],
-    "headers_placed": 746,
-    "from_header": 12016,
+    "headers_placed": 748,
+    "from_header": 13019,
     "lead_marks": {},
     "marked_lines": 0,
     "district_eastern": 0,
@@ -62,25 +63,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0001": {
-   "rows": 1039,
-   "usable": 972,
-   "named": 1039,
-   "entry_shaped": 992,
+   "rows": 1041,
+   "usable": 975,
+   "named": 1041,
+   "entry_shaped": 995,
    "roles": {
-    "other": 13,
-    "start": 1016,
+    "other": 12,
+    "start": 1019,
     "runover": 10
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 970,
+   "printed_page_known": 972,
    "line_source": {
-    "model": 1026,
+    "model": 1028,
     "tesseract": 8,
     "model-only": 5
    },
    "duplicates": 3,
-   "name_fragment": 3,
+   "name_fragment": 2,
    "race": {
     "form": null,
     "star_meaning": null,
@@ -106,21 +107,21 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0002": {
-   "rows": 1244,
-   "usable": 1051,
-   "named": 1240,
-   "entry_shaped": 1097,
+   "rows": 1243,
+   "usable": 1052,
+   "named": 1241,
+   "entry_shaped": 1105,
    "roles": {
-    "start": 1192,
-    "runover": 27,
-    "other": 25
+    "runover": 33,
+    "other": 29,
+    "start": 1181
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 1060,
    "line_source": {
+    "model": 1198,
     "tesseract": 30,
-    "model": 1199,
     "model-only": 15
    },
    "duplicates": 11,
@@ -152,20 +153,20 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0003": {
-   "rows": 1324,
+   "rows": 1325,
    "usable": 1078,
-   "named": 1324,
-   "entry_shaped": 1092,
+   "named": 1325,
+   "entry_shaped": 1093,
    "roles": {
     "runover": 9,
     "start": 1304,
-    "other": 11
+    "other": 12
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 823,
    "line_source": {
-    "model": 1301,
+    "model": 1302,
     "tesseract": 13,
     "model-only": 10
    },
@@ -197,20 +198,20 @@
   },
   "micro_IABROOKLYN_0004": {
    "rows": 1571,
-   "usable": 1388,
-   "named": 1561,
-   "entry_shaped": 1424,
+   "usable": 1391,
+   "named": 1563,
+   "entry_shaped": 1427,
    "roles": {
-    "other": 18,
-    "start": 1537,
+    "other": 15,
+    "start": 1540,
     "runover": 16
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 1237,
    "line_source": {
-    "tesseract": 30,
-    "model": 1523,
+    "tesseract": 29,
+    "model": 1524,
     "model-only": 18
    },
    "duplicates": 15,
@@ -240,20 +241,20 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0005": {
-   "rows": 1916,
-   "usable": 1786,
-   "named": 1915,
-   "entry_shaped": 1819,
+   "rows": 1920,
+   "usable": 1791,
+   "named": 1919,
+   "entry_shaped": 1823,
    "roles": {
-    "start": 1884,
-    "other": 17,
-    "runover": 15
+    "start": 1889,
+    "runover": 15,
+    "other": 16
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 1916,
+   "printed_page_known": 1920,
    "line_source": {
-    "model": 1884,
+    "model": 1888,
     "tesseract": 18,
     "model-only": 14
    },
@@ -284,25 +285,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0006": {
-   "rows": 1963,
-   "usable": 1837,
-   "named": 1958,
-   "entry_shaped": 1860,
+   "rows": 1964,
+   "usable": 1840,
+   "named": 1959,
+   "entry_shaped": 1863,
    "roles": {
-    "start": 1919,
-    "other": 29,
-    "runover": 15
+    "start": 1921,
+    "other": 27,
+    "runover": 16
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 1963,
+   "printed_page_known": 1964,
    "line_source": {
-    "model": 1935,
-    "tesseract": 20,
-    "model-only": 8
+    "model": 1934,
+    "tesseract": 21,
+    "model-only": 9
    },
-   "duplicates": 4,
-   "name_fragment": 13,
+   "duplicates": 5,
+   "name_fragment": 12,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -331,17 +332,17 @@
   },
   "micro_IABROOKLYN_0007": {
    "rows": 2425,
-   "usable": 2226,
+   "usable": 2224,
    "named": 2419,
    "entry_shaped": 2324,
    "roles": {
-    "other": 22,
-    "start": 2315,
-    "runover": 88
+    "start": 2313,
+    "other": 21,
+    "runover": 91
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 2399,
+   "printed_page_known": 2400,
    "line_source": {
     "model": 2408,
     "tesseract": 8,
@@ -379,25 +380,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0008": {
-   "rows": 2564,
-   "usable": 2357,
-   "named": 2561,
-   "entry_shaped": 2462,
+   "rows": 2580,
+   "usable": 2368,
+   "named": 2577,
+   "entry_shaped": 2477,
    "roles": {
-    "start": 2471,
-    "other": 43,
-    "runover": 50
+    "start": 2481,
+    "other": 47,
+    "runover": 52
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 2076,
+   "printed_page_known": 2081,
    "line_source": {
-    "model": 2492,
-    "tesseract": 22,
-    "model-only": 50
+    "model": 2505,
+    "tesseract": 23,
+    "model-only": 52
    },
    "duplicates": 6,
-   "name_fragment": 34,
+   "name_fragment": 35,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -405,17 +406,17 @@
     "usable_model_set": 125
    },
    "ditto": {
-    "carried": 1,
+    "carried": 0,
     "orphan": 0,
     "disputed": 0,
-    "mark_lost": 1,
+    "mark_lost": 0,
     "glued_marks": [],
     "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {
-     "*": 130
+     "*": 131
     },
-    "marked_lines": 130,
+    "marked_lines": 131,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -425,24 +426,24 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0009": {
-   "rows": 2699,
-   "usable": 2525,
-   "named": 2697,
-   "entry_shaped": 2603,
+   "rows": 2704,
+   "usable": 2524,
+   "named": 2701,
+   "entry_shaped": 2606,
    "roles": {
-    "runover": 54,
-    "start": 2628,
-    "other": 17
+    "runover": 55,
+    "start": 2630,
+    "other": 19
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 2667,
+   "printed_page_known": 2672,
    "line_source": {
-    "model": 2647,
-    "tesseract": 31,
-    "model-only": 21
+    "model": 2648,
+    "tesseract": 34,
+    "model-only": 22
    },
-   "duplicates": 17,
+   "duplicates": 19,
    "name_fragment": 2,
    "race": {
     "form": "*",
@@ -472,22 +473,22 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0010": {
-   "rows": 3200,
-   "usable": 2921,
-   "named": 3199,
-   "entry_shaped": 3030,
+   "rows": 3204,
+   "usable": 2924,
+   "named": 3203,
+   "entry_shaped": 3033,
    "roles": {
     "runover": 94,
-    "start": 3093,
-    "other": 13
+    "start": 3098,
+    "other": 12
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 3172,
+   "printed_page_known": 3176,
    "line_source": {
-    "model": 3176,
+    "model": 3179,
     "tesseract": 13,
-    "model-only": 11
+    "model-only": 12
    },
    "duplicates": 11,
    "name_fragment": 2,
@@ -498,7 +499,7 @@
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 5,
+    "carried": 7,
     "orphan": 0,
     "disputed": 0,
     "mark_lost": 0,
@@ -520,25 +521,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0011": {
-   "rows": 3135,
-   "usable": 2934,
-   "named": 3133,
-   "entry_shaped": 3024,
+   "rows": 3136,
+   "usable": 2937,
+   "named": 3134,
+   "entry_shaped": 3026,
    "roles": {
     "runover": 47,
-    "start": 3043,
-    "other": 45
+    "start": 3047,
+    "other": 42
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 2873,
+   "printed_page_known": 2875,
    "line_source": {
-    "model": 3005,
-    "tesseract": 37,
+    "model": 3007,
+    "tesseract": 36,
     "model-only": 93
    },
-   "duplicates": 11,
-   "name_fragment": 6,
+   "duplicates": 10,
+   "name_fragment": 7,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -546,7 +547,7 @@
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 13,
+    "carried": 17,
     "orphan": 0,
     "disputed": 1,
     "mark_lost": 0,
@@ -568,25 +569,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0012": {
-   "rows": 3552,
-   "usable": 3243,
-   "named": 3549,
-   "entry_shaped": 3380,
+   "rows": 3559,
+   "usable": 3254,
+   "named": 3556,
+   "entry_shaped": 3386,
    "roles": {
-    "runover": 93,
-    "start": 3436,
-    "other": 23
+    "runover": 92,
+    "start": 3447,
+    "other": 20
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 2172,
+   "printed_page_known": 2177,
    "line_source": {
-    "model": 3451,
+    "model": 3458,
     "tesseract": 50,
     "model-only": 51
    },
    "duplicates": 39,
-   "name_fragment": 6,
+   "name_fragment": 7,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -594,11 +595,14 @@
     "usable_model_set": 1
    },
    "ditto": {
-    "carried": 6,
+    "carried": 10,
     "orphan": 0,
     "disputed": 1,
     "mark_lost": 0,
-    "glued_marks": [],
+    "glued_marks": [
+     "\"",
+     "\u201c"
+    ],
     "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {
@@ -614,33 +618,33 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0013": {
-   "rows": 3862,
-   "usable": 3205,
-   "named": 3848,
-   "entry_shaped": 3664,
+   "rows": 3884,
+   "usable": 3229,
+   "named": 3876,
+   "entry_shaped": 3692,
    "roles": {
-    "start": 3632,
-    "runover": 89,
-    "other": 141
+    "start": 3659,
+    "other": 140,
+    "runover": 85
    },
    "non_entry_page_rows": 0,
-   "eval_holdout_rows": 304,
-   "printed_page_known": 1759,
+   "eval_holdout_rows": 305,
+   "printed_page_known": 1777,
    "line_source": {
-    "model": 3596,
-    "model-only": 124,
-    "tesseract": 142
+    "model": 3611,
+    "model-only": 133,
+    "tesseract": 140
    },
-   "duplicates": 49,
-   "name_fragment": 41,
+   "duplicates": 51,
+   "name_fragment": 43,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 74,
-    "usable_model_set": 1
+    "usable_marked": 71,
+    "usable_model_set": 2
    },
    "ditto": {
-    "carried": 18,
+    "carried": 23,
     "orphan": 0,
     "disputed": 6,
     "mark_lost": 0,
@@ -651,9 +655,9 @@
     "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {
-     "*": 85
+     "*": 83
     },
-    "marked_lines": 85,
+    "marked_lines": 83,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -663,33 +667,33 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0014": {
-   "rows": 3942,
-   "usable": 3460,
-   "named": 3909,
-   "entry_shaped": 3654,
+   "rows": 3946,
+   "usable": 3488,
+   "named": 3920,
+   "entry_shaped": 3686,
    "roles": {
-    "other": 203,
-    "start": 3656,
-    "runover": 83
+    "other": 194,
+    "start": 3668,
+    "runover": 84
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 880,
+   "printed_page_known": 881,
    "line_source": {
-    "tesseract": 195,
-    "model": 3666,
-    "model-only": 81
+    "tesseract": 203,
+    "model": 3658,
+    "model-only": 85
    },
    "duplicates": 54,
-   "name_fragment": 80,
+   "name_fragment": 78,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 78,
+    "usable_marked": 79,
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 23,
+    "carried": 27,
     "orphan": 0,
     "disputed": 7,
     "mark_lost": 0,
@@ -714,33 +718,33 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0015": {
-   "rows": 4437,
-   "usable": 4157,
-   "named": 4429,
-   "entry_shaped": 4251,
+   "rows": 4436,
+   "usable": 4168,
+   "named": 4431,
+   "entry_shaped": 4261,
    "roles": {
-    "start": 4354,
-    "other": 41,
-    "runover": 42
+    "start": 4356,
+    "runover": 41,
+    "other": 39
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 0,
    "line_source": {
-    "model": 4159,
+    "model": 4158,
     "tesseract": 115,
     "model-only": 163
    },
-   "duplicates": 45,
-   "name_fragment": 36,
+   "duplicates": 44,
+   "name_fragment": 32,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 101,
+    "usable_marked": 102,
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 5,
+    "carried": 4,
     "orphan": 0,
     "disputed": 2,
     "mark_lost": 0,
@@ -761,33 +765,33 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0017": {
-   "rows": 6049,
-   "usable": 5331,
-   "named": 6023,
-   "entry_shaped": 5605,
+   "rows": 6030,
+   "usable": 5351,
+   "named": 6009,
+   "entry_shaped": 5624,
    "roles": {
-    "other": 218,
-    "runover": 187,
-    "start": 5644
+    "other": 195,
+    "runover": 181,
+    "start": 5654
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 5856,
+   "printed_page_known": 5836,
    "line_source": {
-    "model": 5728,
-    "tesseract": 199,
-    "model-only": 122
+    "model": 5716,
+    "tesseract": 187,
+    "model-only": 127
    },
-   "duplicates": 41,
-   "name_fragment": 73,
+   "duplicates": 37,
+   "name_fragment": 70,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 156,
+    "usable_marked": 157,
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 21,
+    "carried": 22,
     "orphan": 0,
     "disputed": 3,
     "mark_lost": 0,
@@ -810,24 +814,24 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0018": {
-   "rows": 6986,
-   "usable": 6440,
-   "named": 6974,
-   "entry_shaped": 6646,
+   "rows": 6990,
+   "usable": 6450,
+   "named": 6978,
+   "entry_shaped": 6654,
    "roles": {
-    "other": 94,
-    "runover": 123,
-    "start": 6769
+    "other": 93,
+    "runover": 118,
+    "start": 6779
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 6881,
+   "printed_page_known": 6886,
    "line_source": {
-    "model": 6862,
-    "tesseract": 74,
-    "model-only": 50
+    "model": 6863,
+    "tesseract": 75,
+    "model-only": 52
    },
-   "duplicates": 39,
+   "duplicates": 40,
    "name_fragment": 9,
    "race": {
     "form": "*",
@@ -836,11 +840,13 @@
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 12,
+    "carried": 18,
     "orphan": 0,
     "disputed": 2,
     "mark_lost": 0,
-    "glued_marks": [],
+    "glued_marks": [
+     "\u2018"
+    ],
     "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {
@@ -857,25 +863,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0020": {
-   "rows": 8267,
-   "usable": 7733,
-   "named": 8264,
-   "entry_shaped": 7951,
+   "rows": 8284,
+   "usable": 7743,
+   "named": 8281,
+   "entry_shaped": 7968,
    "roles": {
-    "other": 132,
-    "start": 8009,
+    "other": 137,
+    "start": 8021,
     "runover": 126
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 8267,
+   "printed_page_known": 8284,
    "line_source": {
-    "tesseract": 140,
-    "model": 8011,
-    "model-only": 95,
+    "tesseract": 142,
+    "model": 8022,
+    "model-only": 99,
     "bleed": 21
    },
-   "duplicates": 37,
+   "duplicates": 40,
    "name_fragment": 44,
    "race": {
     "form": "*",
@@ -884,7 +890,7 @@
     "usable_model_set": 108
    },
    "ditto": {
-    "carried": 23,
+    "carried": 22,
     "orphan": 0,
     "disputed": 1,
     "mark_lost": 0,
@@ -907,26 +913,26 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0021": {
-   "rows": 8951,
-   "usable": 8099,
-   "named": 8939,
-   "entry_shaped": 8429,
+   "rows": 8971,
+   "usable": 8145,
+   "named": 8959,
+   "entry_shaped": 8479,
    "roles": {
-    "start": 8443,
-    "runover": 154,
-    "other": 350,
+    "start": 8482,
+    "runover": 160,
+    "other": 325,
     "thin": 4
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 8464,
+   "printed_page_known": 8485,
    "line_source": {
-    "model": 8269,
-    "tesseract": 352,
-    "model-only": 330
+    "model": 8273,
+    "tesseract": 355,
+    "model-only": 343
    },
-   "duplicates": 74,
-   "name_fragment": 138,
+   "duplicates": 70,
+   "name_fragment": 139,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -934,7 +940,7 @@
     "usable_model_set": 93
    },
    "ditto": {
-    "carried": 31,
+    "carried": 33,
     "orphan": 0,
     "disputed": 1,
     "mark_lost": 2,
@@ -957,25 +963,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0022": {
-   "rows": 7253,
-   "usable": 6556,
-   "named": 7235,
-   "entry_shaped": 6817,
+   "rows": 7237,
+   "usable": 6595,
+   "named": 7227,
+   "entry_shaped": 6873,
    "roles": {
-    "other": 123,
-    "runover": 168,
-    "start": 6962
+    "other": 98,
+    "runover": 171,
+    "start": 6968
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 6986,
+   "printed_page_known": 6979,
    "line_source": {
-    "model": 6407,
-    "tesseract": 322,
-    "model-only": 524
+    "model": 6405,
+    "tesseract": 311,
+    "model-only": 521
    },
-   "duplicates": 156,
-   "name_fragment": 60,
+   "duplicates": 151,
+   "name_fragment": 56,
    "race": {
     "form": "(col.)",
     "star_meaning": null,
@@ -983,14 +989,14 @@
     "usable_model_set": 11
    },
    "ditto": {
-    "carried": 14,
+    "carried": 15,
     "orphan": 0,
     "disputed": 1,
     "mark_lost": 1,
     "glued_marks": [
      "\u2018"
     ],
-    "headers_placed": 8,
+    "headers_placed": 7,
     "from_header": 1,
     "lead_marks": {},
     "marked_lines": 0,
@@ -1003,25 +1009,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0023": {
-   "rows": 10738,
-   "usable": 10233,
-   "named": 10726,
-   "entry_shaped": 10434,
+   "rows": 10746,
+   "usable": 10226,
+   "named": 10736,
+   "entry_shaped": 10445,
    "roles": {
-    "other": 135,
-    "runover": 103,
-    "start": 10500
+    "other": 143,
+    "runover": 109,
+    "start": 10494
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 10738,
+   "printed_page_known": 10746,
    "line_source": {
-    "tesseract": 156,
-    "model": 10514,
-    "model-only": 68
+    "tesseract": 162,
+    "model": 10512,
+    "model-only": 72
    },
-   "duplicates": 55,
-   "name_fragment": 52,
+   "duplicates": 61,
+   "name_fragment": 53,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1049,30 +1055,30 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0024": {
-   "rows": 10492,
-   "usable": 9966,
-   "named": 10486,
-   "entry_shaped": 10163,
+   "rows": 10496,
+   "usable": 9964,
+   "named": 10491,
+   "entry_shaped": 10176,
    "roles": {
-    "runover": 96,
-    "start": 10258,
-    "other": 138
+    "runover": 101,
+    "start": 10262,
+    "other": 133
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 10492,
+   "printed_page_known": 10496,
    "line_source": {
-    "tesseract": 147,
-    "model": 10241,
-    "model-only": 97
+    "tesseract": 154,
+    "model": 10232,
+    "model-only": 103
    },
-   "duplicates": 62,
-   "name_fragment": 56,
+   "duplicates": 69,
+   "name_fragment": 50,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 117,
-    "usable_model_set": 117
+    "usable_marked": 115,
+    "usable_model_set": 115
    },
    "ditto": {
     "carried": 16,
@@ -1085,9 +1091,9 @@
     "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {
-     "*": 128
+     "*": 126
     },
-    "marked_lines": 128,
+    "marked_lines": 126,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -1097,33 +1103,33 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0025": {
-   "rows": 13343,
-   "usable": 12351,
-   "named": 13309,
-   "entry_shaped": 12768,
+   "rows": 13354,
+   "usable": 12381,
+   "named": 13323,
+   "entry_shaped": 12794,
    "roles": {
-    "other": 257,
-    "runover": 207,
-    "start": 12879
+    "other": 244,
+    "runover": 203,
+    "start": 12907
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 10786,
+   "printed_page_known": 10794,
    "line_source": {
-    "tesseract": 260,
-    "model": 12821,
-    "model-only": 239
+    "tesseract": 258,
+    "model": 12826,
+    "model-only": 247
    },
-   "duplicates": 112,
-   "name_fragment": 58,
+   "duplicates": 114,
+   "name_fragment": 55,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 216,
+    "usable_marked": 217,
     "usable_model_set": 1
    },
    "ditto": {
-    "carried": 41,
+    "carried": 40,
     "orphan": 0,
     "disputed": 7,
     "mark_lost": 1,
@@ -1135,9 +1141,9 @@
     "headers_placed": 10,
     "from_header": 0,
     "lead_marks": {
-     "*": 243
+     "*": 244
     },
-    "marked_lines": 243,
+    "marked_lines": 244,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -1147,25 +1153,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0027": {
-   "rows": 13852,
-   "usable": 12888,
-   "named": 13832,
-   "entry_shaped": 13306,
+   "rows": 13845,
+   "usable": 12903,
+   "named": 13827,
+   "entry_shaped": 13322,
    "roles": {
-    "start": 13423,
-    "runover": 188,
-    "other": 241
+    "start": 13430,
+    "runover": 190,
+    "other": 225
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 10058,
+   "printed_page_known": 10016,
    "line_source": {
-    "model": 13277,
-    "tesseract": 287,
-    "model-only": 274
+    "model": 13271,
+    "tesseract": 281,
+    "model-only": 279
    },
-   "duplicates": 149,
-   "name_fragment": 77,
+   "duplicates": 143,
+   "name_fragment": 74,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1183,10 +1189,10 @@
     "headers_placed": 2,
     "from_header": 0,
     "lead_marks": {
-     "*": 182,
+     "*": 183,
      "\u2022": 1
     },
-    "marked_lines": 183,
+    "marked_lines": 184,
     "district_eastern": 0,
     "address_slots": 1,
     "address_no_antecedent": 0
@@ -1196,24 +1202,24 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0029": {
-   "rows": 16643,
-   "usable": 15877,
-   "named": 16600,
-   "entry_shaped": 16240,
+   "rows": 16645,
+   "usable": 15878,
+   "named": 16604,
+   "entry_shaped": 16251,
    "roles": {
-    "start": 16264,
-    "other": 148,
-    "runover": 231
+    "start": 16262,
+    "other": 151,
+    "runover": 232
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 13426,
+   "printed_page_known": 13432,
    "line_source": {
-    "model": 16337,
-    "tesseract": 168,
-    "model-only": 138
+    "model": 16333,
+    "tesseract": 171,
+    "model-only": 141
    },
-   "duplicates": 97,
+   "duplicates": 95,
    "name_fragment": 33,
    "race": {
     "form": "*",
@@ -1222,12 +1228,13 @@
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 14,
+    "carried": 19,
     "orphan": 0,
     "disputed": 2,
     "mark_lost": 0,
     "glued_marks": [
-     "\u2018"
+     "\u2018",
+     "\u201c"
     ],
     "headers_placed": 1,
     "from_header": 0,
@@ -1244,38 +1251,39 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0031": {
-   "rows": 23108,
-   "usable": 21518,
-   "named": 23042,
-   "entry_shaped": 22155,
+   "rows": 23149,
+   "usable": 21574,
+   "named": 23088,
+   "entry_shaped": 22226,
    "roles": {
-    "start": 22391,
-    "runover": 269,
-    "other": 448
+    "start": 22437,
+    "runover": 279,
+    "other": 433
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 20882,
+   "printed_page_known": 20924,
    "line_source": {
-    "model": 21796,
-    "model-only": 630,
-    "tesseract": 533,
-    "bleed": 90
+    "model": 21811,
+    "model-only": 645,
+    "tesseract": 546,
+    "bleed": 88
    },
-   "duplicates": 206,
-   "name_fragment": 142,
+   "duplicates": 214,
+   "name_fragment": 139,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 307,
+    "usable_marked": 311,
     "usable_model_set": 1
    },
    "ditto": {
-    "carried": 52,
+    "carried": 60,
     "orphan": 0,
-    "disputed": 11,
+    "disputed": 12,
     "mark_lost": 0,
     "glued_marks": [
+     "\u201c",
      "\u201d",
      "\""
     ],
@@ -1295,26 +1303,26 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0032": {
-   "rows": 21620,
-   "usable": 20094,
-   "named": 21522,
-   "entry_shaped": 20714,
+   "rows": 21641,
+   "usable": 20136,
+   "named": 21541,
+   "entry_shaped": 20755,
    "roles": {
-    "start": 20927,
-    "other": 298,
-    "runover": 395
+    "start": 20971,
+    "other": 277,
+    "runover": 393
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 18948,
+   "printed_page_known": 18959,
    "line_source": {
-    "model": 20924,
-    "tesseract": 355,
-    "model-only": 324,
+    "model": 20943,
+    "tesseract": 353,
+    "model-only": 328,
     "bleed": 17
    },
-   "duplicates": 199,
-   "name_fragment": 94,
+   "duplicates": 198,
+   "name_fragment": 89,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1322,10 +1330,10 @@
     "usable_model_set": 2
    },
    "ditto": {
-    "carried": 33,
+    "carried": 31,
     "orphan": 0,
     "disputed": 2,
-    "mark_lost": 1,
+    "mark_lost": 0,
     "glued_marks": [],
     "headers_placed": 1,
     "from_header": 0,
@@ -1343,25 +1351,25 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0033": {
-   "rows": 26441,
-   "usable": 23330,
-   "named": 26386,
-   "entry_shaped": 24164,
+   "rows": 26408,
+   "usable": 23371,
+   "named": 26371,
+   "entry_shaped": 24206,
    "roles": {
-    "start": 25771,
-    "other": 304,
-    "runover": 366
+    "start": 25774,
+    "other": 274,
+    "runover": 360
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 25356,
+   "printed_page_known": 25329,
    "line_source": {
-    "model": 25755,
-    "tesseract": 399,
-    "model-only": 287
+    "model": 25714,
+    "tesseract": 400,
+    "model-only": 294
    },
    "duplicates": 215,
-   "name_fragment": 390,
+   "name_fragment": 368,
    "race": {
     "form": null,
     "star_meaning": null,
@@ -1369,12 +1377,12 @@
     "usable_model_set": 2
    },
    "ditto": {
-    "carried": 25,
+    "carried": 23,
     "orphan": 0,
     "disputed": 2,
-    "mark_lost": 1,
+    "mark_lost": 0,
     "glued_marks": [],
-    "headers_placed": 1,
+    "headers_placed": 0,
     "from_header": 0,
     "lead_marks": {},
     "marked_lines": 0,
@@ -1387,49 +1395,49 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0035": {
-   "rows": 47527,
-   "usable": 42230,
-   "named": 46372,
-   "entry_shaped": 44233,
+   "rows": 47321,
+   "usable": 42422,
+   "named": 46234,
+   "entry_shaped": 44354,
    "roles": {
-    "other": 743,
-    "runover": 1949,
-    "start": 44835
+    "other": 536,
+    "runover": 1890,
+    "start": 44895
    },
    "non_entry_page_rows": 0,
-   "eval_holdout_rows": 511,
-   "printed_page_known": 46433,
+   "eval_holdout_rows": 508,
+   "printed_page_known": 45455,
    "line_source": {
-    "model": 45243,
-    "model-only": 1030,
-    "tesseract": 1254
+    "model": 45072,
+    "model-only": 1046,
+    "tesseract": 1203
    },
-   "duplicates": 617,
-   "name_fragment": 616,
+   "duplicates": 592,
+   "name_fragment": 575,
    "race": {
     "form": "(col'd)",
     "star_meaning": "eastern_district",
-    "usable_marked": 666,
-    "usable_model_set": 669
+    "usable_marked": 669,
+    "usable_model_set": 672
    },
    "ditto": {
-    "carried": 81,
+    "carried": 77,
     "orphan": 0,
-    "disputed": 2,
-    "mark_lost": 3,
+    "disputed": 4,
+    "mark_lost": 2,
     "glued_marks": [
-     "-",
-     "\u2018"
+     "\u2018",
+     "-"
     ],
-    "headers_placed": 30,
+    "headers_placed": 25,
     "from_header": 0,
     "lead_marks": {
-     "*": 12204,
-     "\u201c": 22,
-     "'": 28
+     "*": 12201,
+     "\u201c": 21,
+     "'": 25
     },
-    "marked_lines": 12791,
-    "district_eastern": 12828,
+    "marked_lines": 12783,
+    "district_eastern": 12824,
     "address_slots": 0,
     "address_no_antecedent": 0
    },
@@ -1438,122 +1446,118 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0039": {
-   "rows": 50610,
-   "usable": 43218,
-   "named": 49913,
-   "entry_shaped": 46355,
+   "rows": 50932,
+   "usable": 44425,
+   "named": 50327,
+   "entry_shaped": 47300,
    "roles": {
-    "other": 2328,
-    "runover": 2056,
-    "start": 46226
+    "other": 1895,
+    "runover": 1942,
+    "start": 47095
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 47980,
+   "printed_page_known": 46685,
    "line_source": {
-    "tesseract": 2728,
-    "model": 44686,
-    "model-only": 3196
+    "tesseract": 2649,
+    "model": 44992,
+    "model-only": 3291
    },
-   "duplicates": 1023,
-   "name_fragment": 1290,
+   "duplicates": 935,
+   "name_fragment": 1158,
    "race": {
     "form": "(col.)",
     "star_meaning": "eastern_district",
-    "usable_marked": 524,
-    "usable_model_set": 1492
+    "usable_marked": 533,
+    "usable_model_set": 1543
    },
    "ditto": {
-    "carried": 161,
+    "carried": 148,
     "orphan": 0,
-    "disputed": 2,
-    "mark_lost": 6,
+    "disputed": 1,
+    "mark_lost": 4,
     "glued_marks": [
      "\u2014",
      "\u2018",
      "'",
      "-",
      "\u2019",
-     "\u201d",
      "\u00ab"
     ],
-    "headers_placed": 45,
+    "headers_placed": 43,
     "from_header": 0,
     "lead_marks": {
-     "E": 6904,
+     "E": 7010,
      "\u00c6": 50,
-     "\u00a9": 47,
-     "*": 1010,
-     "\u20ac": 37,
-     "\u201c": 22,
-     "\"": 52
+     "\u00a9": 38,
+     "*": 1031,
+     "\u20ac": 32,
+     "\u201c": 21,
+     "\"": 53
     },
-    "marked_lines": 9016,
-    "district_eastern": 9029,
+    "marked_lines": 9146,
+    "district_eastern": 9159,
     "address_slots": 0,
     "address_no_antecedent": 0
    },
    "stated_name_count": 50000,
    "stated_approximate": true,
-   "usable_per_stated_name": 0.864
+   "usable_per_stated_name": 0.888
   },
   "micro_IABROOKLYN_0040": {
-   "rows": 50558,
-   "usable": 42788,
-   "named": 49669,
-   "entry_shaped": 45793,
+   "rows": 50660,
+   "usable": 44006,
+   "named": 49879,
+   "entry_shaped": 46709,
    "roles": {
-    "start": 46213,
-    "runover": 2182,
-    "other": 2163
+    "runover": 2055,
+    "start": 46947,
+    "other": 1658
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 33656,
+   "printed_page_known": 34033,
    "line_source": {
-    "model": 44595,
-    "tesseract": 3056,
-    "model-only": 2880,
-    "bleed": 27
+    "model": 44742,
+    "tesseract": 2951,
+    "model-only": 2938,
+    "bleed": 29
    },
-   "duplicates": 1100,
-   "name_fragment": 1284,
+   "duplicates": 998,
+   "name_fragment": 1121,
    "race": {
     "form": "(col.)",
     "star_meaning": "eastern_district",
-    "usable_marked": 558,
-    "usable_model_set": 913
+    "usable_marked": 577,
+    "usable_model_set": 954
    },
    "ditto": {
-    "carried": 179,
+    "carried": 173,
     "orphan": 1,
     "disputed": 0,
-    "mark_lost": 12,
+    "mark_lost": 8,
     "glued_marks": [
-     "\u2014",
      "-",
      "\u00ab",
      "\u2018",
      "'",
-     "\u2019"
+     "\u2019",
+     "\u201c*"
     ],
-    "headers_placed": 33,
+    "headers_placed": 28,
     "from_header": 1,
     "lead_marks": {
-     "E": 7017,
+     "E": 7096,
      "\u00c6": 52,
-     "\u00a9": 44,
-     "\u201c": 62,
-     "*": 368,
-     "|": 40,
-     "||": 1,
-     "\"": 94,
-     "\u00ae": 20,
-     "1": 104,
-     "\u20ac": 22
+     "\u00a9": 37,
+     "\u201c": 64,
+     "*": 385,
+     "|": 30,
+     "\"": 98,
+     "1": 103
     },
-    "marked_lines": 8589,
-    "district_eastern": 8432,
+    "marked_lines": 8640,
+    "district_eastern": 8494,
     "address_slots": 1,
     "address_no_antecedent": 1
    },
@@ -1562,53 +1566,52 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0042": {
-   "rows": 54756,
-   "usable": 50192,
-   "named": 54111,
-   "entry_shaped": 52046,
+   "rows": 54703,
+   "usable": 50497,
+   "named": 54102,
+   "entry_shaped": 52332,
    "roles": {
-    "start": 52224,
-    "runover": 1573,
-    "other": 959
+    "start": 52297,
+    "other": 866,
+    "runover": 1540
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 52594,
+   "printed_page_known": 51736,
    "line_source": {
-    "model": 49954,
-    "tesseract": 1228,
-    "model-only": 3544
+    "model": 49944,
+    "tesseract": 1184,
+    "model-only": 3574
    },
-   "duplicates": 746,
-   "name_fragment": 501,
+   "duplicates": 711,
+   "name_fragment": 425,
    "race": {
     "form": "(col.)",
     "star_meaning": "eastern_district",
-    "usable_marked": 612,
-    "usable_model_set": 804
+    "usable_marked": 620,
+    "usable_model_set": 816
    },
    "ditto": {
-    "carried": 54,
+    "carried": 47,
     "orphan": 0,
     "disputed": 0,
-    "mark_lost": 16,
+    "mark_lost": 12,
     "glued_marks": [
      "\u2014",
      "-"
     ],
-    "headers_placed": 20,
+    "headers_placed": 16,
     "from_header": 0,
     "lead_marks": {
-     "E": 10173,
+     "E": 10158,
      "\u00c6": 54,
-     "*": 201,
-     "\"": 21,
-     "\u00a9": 23,
-     "|": 24,
+     "*": 200,
+     "\u00a9": 22,
+     "|": 23,
      "\u2022": 2
     },
-    "marked_lines": 11484,
-    "district_eastern": 11458,
+    "marked_lines": 11446,
+    "district_eastern": 11421,
     "address_slots": 0,
     "address_no_antecedent": 0
    },
@@ -1617,24 +1620,24 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0043": {
-   "rows": 4721,
+   "rows": 4723,
    "usable": 4554,
-   "named": 4702,
-   "entry_shaped": 4636,
+   "named": 4705,
+   "entry_shaped": 4639,
    "roles": {
     "runover": 49,
-    "start": 4624,
-    "other": 48
+    "start": 4625,
+    "other": 49
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 4495,
+   "printed_page_known": 4497,
    "line_source": {
-    "model": 4652,
-    "tesseract": 43,
-    "model-only": 26
+    "model": 4654,
+    "tesseract": 44,
+    "model-only": 25
    },
-   "duplicates": 7,
+   "duplicates": 8,
    "name_fragment": 13,
    "race": {
     "form": "*",
@@ -1666,26 +1669,26 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0044": {
-   "rows": 5492,
-   "usable": 5213,
-   "named": 5459,
-   "entry_shaped": 5321,
+   "rows": 5496,
+   "usable": 5220,
+   "named": 5465,
+   "entry_shaped": 5336,
    "roles": {
-    "start": 5314,
-    "runover": 44,
-    "other": 120,
+    "start": 5325,
+    "runover": 43,
+    "other": 114,
     "thin": 14
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 5319,
+   "printed_page_known": 5323,
    "line_source": {
     "tesseract": 113,
-    "model": 5286,
-    "model-only": 93
+    "model": 5282,
+    "model-only": 101
    },
-   "duplicates": 31,
-   "name_fragment": 36,
+   "duplicates": 36,
+   "name_fragment": 34,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1693,7 +1696,7 @@
     "usable_model_set": 1
    },
    "ditto": {
-    "carried": 5,
+    "carried": 4,
     "orphan": 0,
     "disputed": 0,
     "mark_lost": 0,
@@ -1716,36 +1719,36 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0045": {
-   "rows": 4530,
-   "usable": 4303,
-   "named": 4513,
-   "entry_shaped": 4409,
+   "rows": 4586,
+   "usable": 4364,
+   "named": 4572,
+   "entry_shaped": 4468,
    "roles": {
-    "start": 4370,
-    "other": 125,
-    "runover": 35
+    "start": 4432,
+    "other": 124,
+    "runover": 30
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 880,
+   "printed_page_known": 883,
    "line_source": {
-    "model": 3879,
-    "model-only": 436,
-    "tesseract": 123,
+    "model": 3917,
+    "model-only": 450,
+    "tesseract": 127,
     "bleed": 92
    },
-   "duplicates": 8,
+   "duplicates": 10,
    "name_fragment": 39,
    "race": {
     "form": "*",
     "star_meaning": null,
-    "usable_marked": 59,
+    "usable_marked": 62,
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 17,
+    "carried": 16,
     "orphan": 0,
-    "disputed": 3,
+    "disputed": 4,
     "mark_lost": 0,
     "glued_marks": [
      "\u201c"
@@ -1753,10 +1756,10 @@
     "headers_placed": 14,
     "from_header": 0,
     "lead_marks": {
-     "*": 61,
+     "*": 63,
      "\u2022": 1
     },
-    "marked_lines": 64,
+    "marked_lines": 66,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -1766,26 +1769,26 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0046": {
-   "rows": 6038,
-   "usable": 5338,
-   "named": 5775,
-   "entry_shaped": 5491,
+   "rows": 6042,
+   "usable": 5334,
+   "named": 5779,
+   "entry_shaped": 5495,
    "roles": {
-    "start": 5637,
-    "other": 188,
+    "start": 5634,
+    "other": 194,
     "runover": 210,
-    "thin": 3
+    "thin": 4
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 4882,
+   "printed_page_known": 4891,
    "line_source": {
     "model": 5848,
-    "model-only": 90,
-    "tesseract": 100
+    "model-only": 91,
+    "tesseract": 103
    },
-   "duplicates": 37,
-   "name_fragment": 40,
+   "duplicates": 38,
+   "name_fragment": 42,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1793,9 +1796,9 @@
     "usable_model_set": 60
    },
    "ditto": {
-    "carried": 15,
+    "carried": 19,
     "orphan": 0,
-    "disputed": 7,
+    "disputed": 8,
     "mark_lost": 3,
     "glued_marks": [
      "\u2014",
@@ -1814,53 +1817,53 @@
    },
    "stated_name_count": 7345,
    "stated_approximate": false,
-   "usable_per_stated_name": 0.727
+   "usable_per_stated_name": 0.726
   },
   "micro_IABROOKLYN_0047": {
-   "rows": 7044,
-   "usable": 5462,
-   "named": 6871,
-   "entry_shaped": 6115,
+   "rows": 7325,
+   "usable": 5761,
+   "named": 7151,
+   "entry_shaped": 6391,
    "roles": {
-    "start": 5968,
-    "other": 783,
-    "runover": 293
+    "start": 6289,
+    "other": 724,
+    "runover": 312
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 6738,
+   "printed_page_known": 7013,
    "line_source": {
-    "model": 5733,
-    "tesseract": 503,
-    "model-only": 622,
-    "bleed": 186
+    "model": 5966,
+    "tesseract": 524,
+    "model-only": 642,
+    "bleed": 193
    },
    "duplicates": 27,
-   "name_fragment": 229,
+   "name_fragment": 237,
    "race": {
     "form": "*",
     "star_meaning": null,
     "usable_marked": 58,
-    "usable_model_set": 57
+    "usable_model_set": 56
    },
    "ditto": {
     "carried": 48,
     "orphan": 0,
-    "disputed": 16,
+    "disputed": 17,
     "mark_lost": 0,
     "glued_marks": [
      "\u2014",
-     "\u2018",
      "\"",
      "-",
+     "\u2018",
      "\u201c"
     ],
-    "headers_placed": 41,
+    "headers_placed": 42,
     "from_header": 0,
     "lead_marks": {
-     "*": 60
+     "*": 58
     },
-    "marked_lines": 62,
+    "marked_lines": 60,
     "district_eastern": 0,
     "address_slots": 0,
     "address_no_antecedent": 0
@@ -1870,26 +1873,26 @@
    "usable_per_stated_name": null
   },
   "micro_IABROOKLYN_0048": {
-   "rows": 7490,
-   "usable": 6895,
-   "named": 7353,
-   "entry_shaped": 7108,
+   "rows": 7513,
+   "usable": 6918,
+   "named": 7376,
+   "entry_shaped": 7129,
    "roles": {
-    "start": 7114,
-    "other": 227,
-    "runover": 149
+    "start": 7141,
+    "other": 218,
+    "runover": 154
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 3978,
+   "printed_page_known": 3984,
    "line_source": {
-    "model": 7201,
-    "model-only": 143,
-    "tesseract": 126,
+    "model": 7217,
+    "model-only": 147,
+    "tesseract": 129,
     "bleed": 8
    },
-   "duplicates": 31,
-   "name_fragment": 38,
+   "duplicates": 30,
+   "name_fragment": 42,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1897,13 +1900,12 @@
     "usable_model_set": 80
    },
    "ditto": {
-    "carried": 16,
+    "carried": 14,
     "orphan": 0,
     "disputed": 3,
     "mark_lost": 0,
     "glued_marks": [
-     "-",
-     "\u2018"
+     "-"
     ],
     "headers_placed": 8,
     "from_header": 0,

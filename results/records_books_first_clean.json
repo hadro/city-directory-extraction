@@ -1,23 +1,23 @@
 {
- "derived": "2026-11-21",
+ "derived": "2026-11-30",
  "run": "4b-100k+guard",
- "root": "data/volumes_books_first_clean_v2",
+ "root": "data/volumes_books_first_clean_v3",
  "volumes": {
   "1856BPL": {
-   "rows": 42779,
-   "usable": 41304,
-   "named": 42696,
-   "entry_shaped": 42052,
+   "rows": 42781,
+   "usable": 41303,
+   "named": 42698,
+   "entry_shaped": 42053,
    "roles": {
     "other": 138,
-    "runover": 205,
+    "runover": 207,
     "start": 42436
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 560,
-   "printed_page_known": 40911,
+   "printed_page_known": 40913,
    "line_source": {
-    "model": 42582,
+    "model": 42584,
     "tesseract": 155,
     "model-only": 42
    },
@@ -50,20 +50,20 @@
    "usable_per_stated_name": null
   },
   "1857BPL": {
-   "rows": 45844,
-   "usable": 44106,
-   "named": 45747,
-   "entry_shaped": 45008,
+   "rows": 45846,
+   "usable": 44110,
+   "named": 45749,
+   "entry_shaped": 45011,
    "roles": {
-    "start": 45418,
+    "start": 45422,
     "runover": 315,
-    "other": 111
+    "other": 109
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 677,
-   "printed_page_known": 43135,
+   "printed_page_known": 43137,
    "line_source": {
-    "model": 45492,
+    "model": 45494,
     "model-only": 53,
     "tesseract": 271
    },
@@ -288,21 +288,21 @@
    "usable_per_stated_name": null
   },
   "1865BPL": {
-   "rows": 52157,
-   "usable": 48542,
-   "named": 51510,
-   "entry_shaped": 49661,
+   "rows": 52160,
+   "usable": 48546,
+   "named": 51513,
+   "entry_shaped": 49665,
    "roles": {
-    "start": 49819,
-    "runover": 614,
+    "start": 49823,
+    "runover": 613,
     "other": 1724
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 48936,
+   "printed_page_known": 48939,
    "line_source": {
     "tesseract": 196,
-    "model": 51027,
+    "model": 51030,
     "model-only": 905,
     "bleed": 29
    },
@@ -340,20 +340,20 @@
    "usable_per_stated_name": null
   },
   "1866BPL": {
-   "rows": 66076,
-   "usable": 60959,
-   "named": 65269,
-   "entry_shaped": 63163,
+   "rows": 66080,
+   "usable": 60963,
+   "named": 65273,
+   "entry_shaped": 63167,
    "roles": {
     "runover": 1397,
-    "start": 62943,
+    "start": 62947,
     "other": 1736
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 3561,
    "line_source": {
-    "model": 64546,
+    "model": 64550,
     "model-only": 908,
     "tesseract": 538,
     "bleed": 84
@@ -451,20 +451,20 @@
    "usable_per_stated_name": null
   },
   "1868BPL": {
-   "rows": 78856,
-   "usable": 74645,
-   "named": 77963,
-   "entry_shaped": 76119,
+   "rows": 78862,
+   "usable": 74650,
+   "named": 77969,
+   "entry_shaped": 76125,
    "roles": {
-    "start": 76189,
+    "start": 76194,
     "runover": 1116,
-    "other": 1551
+    "other": 1552
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 8955,
+   "printed_page_known": 8958,
    "line_source": {
-    "model": 77477,
+    "model": 77483,
     "tesseract": 612,
     "model-only": 714,
     "bleed": 33
@@ -478,7 +478,7 @@
     "usable_model_set": 731
    },
    "ditto": {
-    "carried": 36,
+    "carried": 37,
     "orphan": 0,
     "disputed": 0,
     "mark_lost": 3,
@@ -504,20 +504,20 @@
    "usable_per_stated_name": 1.007
   },
   "1869BPL": {
-   "rows": 78521,
-   "usable": 73791,
-   "named": 77070,
-   "entry_shaped": 75248,
+   "rows": 78537,
+   "usable": 73807,
+   "named": 77085,
+   "entry_shaped": 75263,
    "roles": {
-    "start": 75785,
+    "start": 75801,
     "runover": 977,
     "other": 1759
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 22407,
+   "printed_page_known": 22414,
    "line_source": {
-    "model": 77094,
+    "model": 77110,
     "model-only": 819,
     "tesseract": 574,
     "bleed": 11
@@ -558,20 +558,20 @@
    "usable_per_stated_name": null
   },
   "1871BPL": {
-   "rows": 91679,
-   "usable": 85602,
-   "named": 90061,
-   "entry_shaped": 87504,
+   "rows": 91683,
+   "usable": 85605,
+   "named": 90065,
+   "entry_shaped": 87508,
    "roles": {
-    "start": 88239,
-    "runover": 1108,
+    "start": 88242,
+    "runover": 1109,
     "other": 2332
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 55550,
+   "printed_page_known": 55551,
    "line_source": {
-    "model": 89606,
+    "model": 89610,
     "tesseract": 535,
     "model-only": 1276,
     "bleed": 235
@@ -585,7 +585,7 @@
     "usable_model_set": 481
    },
    "ditto": {
-    "carried": 47,
+    "carried": 48,
     "orphan": 0,
     "disputed": 8,
     "mark_lost": 1,
@@ -610,20 +610,20 @@
    "usable_per_stated_name": null
   },
   "1875BPL": {
-   "rows": 115258,
-   "usable": 108060,
-   "named": 113576,
-   "entry_shaped": 109163,
+   "rows": 115260,
+   "usable": 108062,
+   "named": 113577,
+   "entry_shaped": 109164,
    "roles": {
-    "start": 111331,
+    "start": 111333,
     "runover": 1724,
     "other": 2203
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 88421,
+   "printed_page_known": 88423,
    "line_source": {
-    "model": 112639,
+    "model": 112641,
     "tesseract": 752,
     "model-only": 1833,
     "bleed": 34
@@ -660,20 +660,20 @@
    "usable_per_stated_name": 0.984
   },
   "1878BPL": {
-   "rows": 123840,
-   "usable": 113241,
-   "named": 121391,
-   "entry_shaped": 115517,
+   "rows": 123847,
+   "usable": 113249,
+   "named": 121399,
+   "entry_shaped": 115525,
    "roles": {
     "other": 5799,
-    "start": 116919,
-    "runover": 1122
+    "start": 116927,
+    "runover": 1121
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 122062,
+   "printed_page_known": 122069,
    "line_source": {
-    "model": 119835,
+    "model": 119842,
     "tesseract": 1552,
     "model-only": 2418
    },
@@ -712,20 +712,20 @@
    "usable_per_stated_name": 0.957
   },
   "1879BPL": {
-   "rows": 129145,
-   "usable": 122599,
-   "named": 127904,
-   "entry_shaped": 123787,
+   "rows": 129151,
+   "usable": 122603,
+   "named": 127909,
+   "entry_shaped": 123790,
    "roles": {
-    "start": 125214,
+    "start": 125219,
     "runover": 1361,
-    "other": 2570
+    "other": 2571
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 8637,
    "line_source": {
-    "model": 125883,
+    "model": 125889,
     "tesseract": 1089,
     "model-only": 2122,
     "bleed": 51
@@ -761,20 +761,20 @@
    "usable_per_stated_name": null
   },
   "1880BPL": {
-   "rows": 132394,
-   "usable": 124596,
-   "named": 129403,
-   "entry_shaped": 125529,
+   "rows": 132400,
+   "usable": 124595,
+   "named": 129408,
+   "entry_shaped": 125532,
    "roles": {
     "start": 129083,
-    "other": 2368,
-    "runover": 943
+    "other": 2371,
+    "runover": 946
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 95707,
+   "printed_page_known": 95712,
    "line_source": {
-    "model": 128522,
+    "model": 128528,
     "tesseract": 842,
     "model-only": 2820,
     "bleed": 179
@@ -788,7 +788,7 @@
     "usable_model_set": 9
    },
    "ditto": {
-    "carried": 72,
+    "carried": 75,
     "orphan": 0,
     "disputed": 2,
     "mark_lost": 8,
@@ -814,22 +814,22 @@
    "usable_per_stated_name": 0.993
   },
   "1883BPL": {
-   "rows": 154291,
-   "usable": 143141,
-   "named": 150967,
-   "entry_shaped": 145058,
+   "rows": 154309,
+   "usable": 143155,
+   "named": 150983,
+   "entry_shaped": 145071,
    "roles": {
-    "start": 149065,
-    "other": 3650,
-    "runover": 1576
+    "start": 149081,
+    "other": 3651,
+    "runover": 1577
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 143822,
+   "printed_page_known": 143836,
    "line_source": {
     "model-only": 4102,
     "tesseract": 836,
-    "model": 149139,
+    "model": 149157,
     "bleed": 214
    },
    "duplicates": 72,
@@ -841,7 +841,7 @@
     "usable_model_set": 7
    },
    "ditto": {
-    "carried": 368,
+    "carried": 370,
     "orphan": 1,
     "disputed": 3,
     "mark_lost": 5,
@@ -867,23 +867,23 @@
    },
    "stated_name_count": 142371,
    "stated_approximate": false,
-   "usable_per_stated_name": 1.005
+   "usable_per_stated_name": 1.006
   },
   "1884BPL": {
-   "rows": 159783,
-   "usable": 148066,
-   "named": 156143,
-   "entry_shaped": 150253,
+   "rows": 159791,
+   "usable": 148073,
+   "named": 156151,
+   "entry_shaped": 150261,
    "roles": {
-    "other": 4923,
-    "runover": 2084,
-    "start": 152776
+    "other": 4924,
+    "runover": 2083,
+    "start": 152784
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 54213,
+   "printed_page_known": 54216,
    "line_source": {
-    "model": 154495,
+    "model": 154503,
     "tesseract": 1524,
     "model-only": 3595,
     "bleed": 77
@@ -897,7 +897,7 @@
     "usable_model_set": 62
    },
    "ditto": {
-    "carried": 120,
+    "carried": 121,
     "orphan": 0,
     "disputed": 8,
     "mark_lost": 13,
@@ -926,20 +926,20 @@
    "usable_per_stated_name": 0.972
   },
   "1885BPL": {
-   "rows": 168265,
-   "usable": 157230,
-   "named": 163997,
-   "entry_shaped": 159285,
+   "rows": 168277,
+   "usable": 157235,
+   "named": 164005,
+   "entry_shaped": 159290,
    "roles": {
-    "other": 4411,
-    "start": 162126,
-    "runover": 1728
+    "other": 4414,
+    "start": 162133,
+    "runover": 1730
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 134452,
+   "printed_page_known": 134463,
    "line_source": {
-    "model": 161270,
+    "model": 161282,
     "tesseract": 3446,
     "model-only": 3443,
     "bleed": 74
@@ -953,17 +953,19 @@
     "usable_model_set": 7
    },
    "ditto": {
-    "carried": 183,
+    "carried": 189,
     "orphan": 0,
-    "disputed": 5,
+    "disputed": 6,
     "mark_lost": 10,
     "glued_marks": [
      "*",
      "-",
      "'",
-     "\""
+     "\u201c",
+     "\"",
+     "\u2014"
     ],
-    "headers_placed": 225,
+    "headers_placed": 226,
     "from_header": 2,
     "lead_marks": {
      "\u2022": 6
@@ -978,26 +980,26 @@
    "usable_per_stated_name": null
   },
   "1886BPL": {
-   "rows": 172279,
-   "usable": 163879,
-   "named": 169637,
-   "entry_shaped": 165204,
+   "rows": 172293,
+   "usable": 163888,
+   "named": 169647,
+   "entry_shaped": 165214,
    "roles": {
-    "other": 2522,
-    "runover": 1688,
-    "start": 168069
+    "other": 2524,
+    "runover": 1690,
+    "start": 168079
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 146418,
+   "printed_page_known": 146430,
    "line_source": {
-    "model": 167128,
+    "model": 167142,
     "tesseract": 1874,
     "model-only": 2899,
     "bleed": 112
    },
    "duplicates": 71,
-   "name_fragment": 362,
+   "name_fragment": 361,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1005,7 +1007,7 @@
     "usable_model_set": 105
    },
    "ditto": {
-    "carried": 226,
+    "carried": 230,
     "orphan": 0,
     "disputed": 39,
     "mark_lost": 9,
@@ -1015,6 +1017,7 @@
      "\u2014",
      "'\u00ab",
      "\"",
+     "\u201c",
      "\"*",
      "'",
      "\"\""
@@ -1035,25 +1038,25 @@
    "usable_per_stated_name": 1.0
   },
   "1887BPL": {
-   "rows": 186590,
-   "usable": 176457,
-   "named": 182905,
-   "entry_shaped": 177920,
+   "rows": 186606,
+   "usable": 176470,
+   "named": 182923,
+   "entry_shaped": 177935,
    "roles": {
-    "runover": 1568,
-    "start": 181789,
-    "other": 3233
+    "runover": 1567,
+    "start": 181803,
+    "other": 3236
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 162570,
+   "printed_page_known": 162578,
    "line_source": {
     "tesseract": 2652,
-    "model": 180566,
+    "model": 180582,
     "model-only": 3149,
     "bleed": 184
    },
-   "duplicates": 164,
+   "duplicates": 165,
    "name_fragment": 695,
    "race": {
     "form": null,
@@ -1062,7 +1065,7 @@
     "usable_model_set": 76
    },
    "ditto": {
-    "carried": 161,
+    "carried": 164,
     "orphan": 0,
     "disputed": 16,
     "mark_lost": 26,
@@ -1095,26 +1098,26 @@
    "usable_per_stated_name": 1.004
   },
   "1889BPL": {
-   "rows": 198028,
-   "usable": 188058,
-   "named": 194885,
-   "entry_shaped": 190019,
+   "rows": 198045,
+   "usable": 188070,
+   "named": 194899,
+   "entry_shaped": 190033,
    "roles": {
-    "start": 193022,
-    "other": 3337,
+    "start": 193035,
+    "other": 3341,
     "runover": 1669
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 180290,
+   "printed_page_known": 180307,
    "line_source": {
-    "model": 191151,
+    "model": 191168,
     "tesseract": 3265,
     "model-only": 3189,
     "bleed": 306
    },
    "duplicates": 117,
-   "name_fragment": 721,
+   "name_fragment": 722,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1122,7 +1125,7 @@
     "usable_model_set": 72
    },
    "ditto": {
-    "carried": 265,
+    "carried": 267,
     "orphan": 0,
     "disputed": 28,
     "mark_lost": 41,
@@ -1134,6 +1137,7 @@
      "**",
      "-",
      "\"*",
+     "\u201c",
      "\u00ab"
     ],
     "headers_placed": 233,
@@ -1152,26 +1156,26 @@
    "usable_per_stated_name": 1.0
   },
   "1897BPL": {
-   "rows": 259714,
+   "rows": 259922,
    "usable": 0,
-   "named": 253827,
-   "entry_shaped": 245780,
+   "named": 254027,
+   "entry_shaped": 245957,
    "roles": {
-    "start": 246644,
-    "other": 5957,
-    "runover": 7113
+    "start": 246820,
+    "other": 5991,
+    "runover": 7111
    },
    "non_entry_page_rows": 0,
-   "eval_holdout_rows": 259714,
+   "eval_holdout_rows": 259922,
    "printed_page_known": 1566,
    "line_source": {
-    "model": 251646,
-    "model-only": 4788,
-    "tesseract": 2939,
+    "model": 251844,
+    "model-only": 4797,
+    "tesseract": 2940,
     "bleed": 341
    },
    "duplicates": 154,
-   "name_fragment": 1160,
+   "name_fragment": 1182,
    "race": {
     "form": null,
     "star_meaning": null,
@@ -1179,10 +1183,10 @@
     "usable_model_set": 0
    },
    "ditto": {
-    "carried": 187844,
+    "carried": 188007,
     "orphan": 0,
-    "disputed": 11178,
-    "mark_lost": 6335,
+    "disputed": 11002,
+    "mark_lost": 6339,
     "glued_marks": [
      "\"",
      "\u201c",
@@ -1209,26 +1213,26 @@
    "usable_per_stated_name": 0.0
   },
   "1899xBPL": {
-   "rows": 291971,
-   "usable": 266753,
-   "named": 286852,
-   "entry_shaped": 278488,
+   "rows": 292321,
+   "usable": 267035,
+   "named": 287184,
+   "entry_shaped": 278779,
    "roles": {
-    "start": 272838,
-    "other": 8258,
-    "runover": 10875
+    "start": 273119,
+    "other": 8320,
+    "runover": 10882
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 0,
    "line_source": {
-    "model": 277872,
-    "tesseract": 5111,
+    "model": 278207,
+    "tesseract": 5126,
     "model-only": 6694,
     "bleed": 2294
    },
-   "duplicates": 289,
-   "name_fragment": 1588,
+   "duplicates": 291,
+   "name_fragment": 1574,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1236,10 +1240,10 @@
     "usable_model_set": 33
    },
    "ditto": {
-    "carried": 209626,
+    "carried": 209945,
     "orphan": 0,
-    "disputed": 15759,
-    "mark_lost": 12135,
+    "disputed": 15797,
+    "mark_lost": 12137,
     "glued_marks": [
      "\u201c",
      "\"",
@@ -1252,8 +1256,8 @@
      "\u00ab",
      "'"
     ],
-    "headers_placed": 658,
-    "from_header": 475,
+    "headers_placed": 648,
+    "from_header": 476,
     "lead_marks": {
      "4": 20,
      "\u2022": 3
@@ -1265,29 +1269,29 @@
    },
    "stated_name_count": 271797,
    "stated_approximate": false,
-   "usable_per_stated_name": 0.981
+   "usable_per_stated_name": 0.982
   },
   "1902BPL": {
-   "rows": 169851,
-   "usable": 157485,
-   "named": 165627,
-   "entry_shaped": 160182,
+   "rows": 170211,
+   "usable": 157834,
+   "named": 165988,
+   "entry_shaped": 160530,
    "roles": {
-    "start": 161921,
-    "runover": 3577,
-    "other": 4353
+    "start": 162272,
+    "runover": 3528,
+    "other": 4411
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 0,
    "line_source": {
-    "model-only": 3502,
-    "model": 164484,
+    "model-only": 3482,
+    "model": 164864,
     "tesseract": 1618,
     "bleed": 247
    },
    "duplicates": 206,
-   "name_fragment": 726,
+   "name_fragment": 728,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1295,10 +1299,10 @@
     "usable_model_set": 24
    },
    "ditto": {
-    "carried": 121182,
+    "carried": 121505,
     "orphan": 0,
-    "disputed": 4704,
-    "mark_lost": 2771,
+    "disputed": 4739,
+    "mark_lost": 2773,
     "glued_marks": [
      "-",
      "\"",
@@ -1306,10 +1310,11 @@
      "*",
      "\u2019",
      "\u2014",
-     "'"
+     "'",
+     "\u00ab"
     ],
-    "headers_placed": 745,
-    "from_header": 498,
+    "headers_placed": 746,
+    "from_header": 500,
     "lead_marks": {
      "\u2022": 1
     },
@@ -1323,26 +1328,26 @@
    "usable_per_stated_name": null
   },
   "1903BPL": {
-   "rows": 175211,
-   "usable": 157853,
-   "named": 170103,
-   "entry_shaped": 161114,
+   "rows": 175419,
+   "usable": 158009,
+   "named": 170305,
+   "entry_shaped": 161300,
    "roles": {
-    "runover": 5202,
-    "start": 164314,
-    "other": 5695
+    "runover": 5189,
+    "start": 164477,
+    "other": 5753
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 5985,
+   "printed_page_known": 5987,
    "line_source": {
-    "model": 166864,
-    "tesseract": 2099,
+    "model": 167069,
+    "tesseract": 2102,
     "model-only": 6011,
     "bleed": 237
    },
    "duplicates": 300,
-   "name_fragment": 974,
+   "name_fragment": 973,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1350,10 +1355,10 @@
     "usable_model_set": 29
    },
    "ditto": {
-    "carried": 120421,
+    "carried": 120558,
     "orphan": 0,
-    "disputed": 4075,
-    "mark_lost": 2839,
+    "disputed": 4083,
+    "mark_lost": 2840,
     "glued_marks": [
      "\"",
      "\u201c",
@@ -1378,26 +1383,26 @@
    "usable_per_stated_name": null
   },
   "1904BPL": {
-   "rows": 169959,
-   "usable": 155330,
-   "named": 165325,
-   "entry_shaped": 158453,
+   "rows": 170277,
+   "usable": 155581,
+   "named": 165642,
+   "entry_shaped": 158763,
    "roles": {
-    "runover": 4472,
-    "start": 159907,
-    "other": 5580
+    "runover": 4466,
+    "start": 160156,
+    "other": 5655
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 0,
    "line_source": {
-    "tesseract": 2016,
-    "model": 162784,
-    "model-only": 4790,
+    "tesseract": 2018,
+    "model": 163099,
+    "model-only": 4791,
     "bleed": 369
    },
-   "duplicates": 230,
-   "name_fragment": 1066,
+   "duplicates": 229,
+   "name_fragment": 1065,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1405,23 +1410,23 @@
     "usable_model_set": 25
    },
    "ditto": {
-    "carried": 118417,
+    "carried": 118649,
     "orphan": 0,
-    "disputed": 4010,
-    "mark_lost": 2934,
+    "disputed": 4026,
+    "mark_lost": 2946,
     "glued_marks": [
      "\"",
      "-",
      "\u201c",
      "*",
+     "'",
      "**",
      "\u00ab",
      "'*",
-     "'",
      "\u2014"
     ],
-    "headers_placed": 841,
-    "from_header": 575,
+    "headers_placed": 842,
+    "from_header": 578,
     "lead_marks": {
      "\u2022": 2
     },
@@ -1435,37 +1440,37 @@
    "usable_per_stated_name": null
   },
   "1906BPL": {
-   "rows": 202980,
-   "usable": 167676,
-   "named": 198037,
-   "entry_shaped": 190237,
+   "rows": 203387,
+   "usable": 167842,
+   "named": 198437,
+   "entry_shaped": 190631,
    "roles": {
-    "start": 183751,
-    "runover": 11915,
-    "other": 7314
+    "start": 183937,
+    "runover": 12116,
+    "other": 7334
    },
    "non_entry_page_rows": 0,
-   "eval_holdout_rows": 12664,
-   "printed_page_known": 200626,
+   "eval_holdout_rows": 12693,
+   "printed_page_known": 201024,
    "line_source": {
-    "model-only": 5691,
-    "model": 193313,
+    "model-only": 5696,
+    "model": 193715,
     "tesseract": 3460,
     "bleed": 516
    },
-   "duplicates": 391,
+   "duplicates": 393,
    "name_fragment": 1251,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
     "usable_marked": 0,
-    "usable_model_set": 31
+    "usable_model_set": 29
    },
    "ditto": {
-    "carried": 141320,
+    "carried": 143838,
     "orphan": 0,
-    "disputed": 11621,
-    "mark_lost": 23768,
+    "disputed": 10919,
+    "mark_lost": 25948,
     "glued_marks": [
      "\"",
      "\u201c",
@@ -1477,8 +1482,8 @@
      "**",
      "\u2014"
     ],
-    "headers_placed": 2798,
-    "from_header": 38655,
+    "headers_placed": 2799,
+    "from_header": 40504,
     "lead_marks": {
      "\u2022": 12
     },
@@ -1492,37 +1497,37 @@
    "usable_per_stated_name": null
   },
   "1907BPL": {
-   "rows": 182503,
-   "usable": 158048,
-   "named": 178063,
-   "entry_shaped": 171718,
+   "rows": 182915,
+   "usable": 158201,
+   "named": 178473,
+   "entry_shaped": 172128,
    "roles": {
-    "start": 162488,
-    "runover": 13879,
-    "other": 6136
+    "start": 162643,
+    "runover": 14124,
+    "other": 6148
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 179929,
+   "printed_page_known": 180338,
    "line_source": {
-    "model-only": 4110,
-    "model": 175144,
-    "tesseract": 2993,
-    "bleed": 256
+    "model-only": 4105,
+    "model": 175560,
+    "tesseract": 2995,
+    "bleed": 255
    },
    "duplicates": 239,
-   "name_fragment": 889,
+   "name_fragment": 888,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
     "usable_marked": 0,
-    "usable_model_set": 33
+    "usable_model_set": 31
    },
    "ditto": {
-    "carried": 123708,
+    "carried": 126867,
     "orphan": 0,
-    "disputed": 10136,
-    "mark_lost": 30113,
+    "disputed": 10476,
+    "mark_lost": 32902,
     "glued_marks": [
      "\"",
      "-",
@@ -1532,15 +1537,15 @@
      "'",
      "**",
      "\u2014",
-     "\u00ab",
-     "\u2019"
+     "\u2019",
+     "\u00ab"
     ],
-    "headers_placed": 2563,
-    "from_header": 31687,
+    "headers_placed": 2564,
+    "from_header": 33459,
     "lead_marks": {
-     "\u2022": 11
+     "\u2022": 12
     },
-    "marked_lines": 13,
+    "marked_lines": 14,
     "district_eastern": 0,
     "address_slots": 1,
     "address_no_antecedent": 0
@@ -1550,26 +1555,26 @@
    "usable_per_stated_name": null
   },
   "1908BPL": {
-   "rows": 180516,
-   "usable": 158766,
-   "named": 176178,
-   "entry_shaped": 170290,
+   "rows": 180773,
+   "usable": 158875,
+   "named": 176435,
+   "entry_shaped": 170538,
    "roles": {
-    "other": 6380,
-    "runover": 11424,
-    "start": 162712
+    "other": 6383,
+    "runover": 11568,
+    "start": 162822
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 177302,
+   "printed_page_known": 177548,
    "line_source": {
-    "model-only": 4426,
-    "model": 173384,
+    "model-only": 4424,
+    "model": 173643,
     "tesseract": 2314,
     "bleed": 392
    },
    "duplicates": 316,
-   "name_fragment": 805,
+   "name_fragment": 800,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -1577,10 +1582,10 @@
     "usable_model_set": 33
    },
    "ditto": {
-    "carried": 123160,
+    "carried": 126372,
     "orphan": 0,
-    "disputed": 8896,
-    "mark_lost": 25341,
+    "disputed": 8847,
+    "mark_lost": 28310,
     "glued_marks": [
      "\"",
      "*",
@@ -1591,8 +1596,8 @@
      "\u2014",
      "'"
     ],
-    "headers_placed": 2648,
-    "from_header": 29578,
+    "headers_placed": 2652,
+    "from_header": 32454,
     "lead_marks": {
      "\u2022": 10
     },
@@ -1742,13 +1747,13 @@
    "usable_per_stated_name": null
   },
   "brooklyndirector00ogde": {
-   "rows": 5502,
+   "rows": 5503,
    "usable": 4936,
    "named": 5500,
    "entry_shaped": 5208,
    "roles": {
     "start": 5263,
-    "other": 116,
+    "other": 117,
     "runover": 123
    },
    "non_entry_page_rows": 0,
@@ -1756,11 +1761,11 @@
    "printed_page_known": 0,
    "line_source": {
     "tesseract": 60,
-    "model": 5349,
+    "model": 5350,
     "model-only": 93
    },
    "duplicates": 3,
-   "name_fragment": 29,
+   "name_fragment": 28,
    "race": {
     "form": "*",
     "star_meaning": null,
@@ -1792,26 +1797,26 @@
    "usable_per_stated_name": null
   },
   "bub_gb_hY4tAAAAYAAJ": {
-   "rows": 156729,
-   "usable": 147799,
-   "named": 154854,
-   "entry_shaped": 151368,
+   "rows": 156745,
+   "usable": 147812,
+   "named": 154871,
+   "entry_shaped": 151385,
    "roles": {
-    "runover": 2917,
-    "start": 150779,
-    "other": 3033
+    "runover": 2916,
+    "start": 150790,
+    "other": 3039
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 112094,
+   "printed_page_known": 112101,
    "line_source": {
-    "model": 151081,
-    "model-only": 3916,
+    "model": 151098,
+    "model-only": 3915,
     "tesseract": 1576,
     "bleed": 156
    },
    "duplicates": 73,
-   "name_fragment": 666,
+   "name_fragment": 665,
    "race": {
     "form": "(col'd)",
     "star_meaning": "advertiser",
@@ -1819,9 +1824,9 @@
     "usable_model_set": 1574
    },
    "ditto": {
-    "carried": 405,
+    "carried": 411,
     "orphan": 0,
-    "disputed": 82,
+    "disputed": 88,
     "mark_lost": 17,
     "glued_marks": [
      "\u2014",
@@ -1848,20 +1853,20 @@
    "usable_per_stated_name": null
   },
   "doggettsnewyorkc1846dogg": {
-   "rows": 65929,
+   "rows": 65930,
    "usable": 64949,
-   "named": 65873,
+   "named": 65874,
    "entry_shaped": 65632,
    "roles": {
     "start": 65658,
-    "runover": 234,
+    "runover": 235,
     "other": 37
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 469,
-   "printed_page_known": 65143,
+   "printed_page_known": 65144,
    "line_source": {
-    "model": 65443,
+    "model": 65444,
     "tesseract": 186,
     "model-only": 145,
     "bleed": 37
@@ -1895,20 +1900,20 @@
    "usable_per_stated_name": 0.986
   },
   "doggettsnewyorkc1847dogg": {
-   "rows": 66854,
+   "rows": 66855,
    "usable": 66268,
-   "named": 66796,
+   "named": 66797,
    "entry_shaped": 66554,
    "roles": {
-    "runover": 257,
+    "runover": 258,
     "start": 66523,
     "other": 74
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 66089,
+   "printed_page_known": 66090,
    "line_source": {
-    "model": 66552,
+    "model": 66553,
     "tesseract": 182,
     "model-only": 81
    },
@@ -1941,20 +1946,20 @@
    "usable_per_stated_name": 0.972
   },
   "doggettsnewyorkc1848dogg": {
-   "rows": 67112,
-   "usable": 66551,
-   "named": 67068,
-   "entry_shaped": 66838,
+   "rows": 67116,
+   "usable": 66553,
+   "named": 67071,
+   "entry_shaped": 66839,
    "roles": {
-    "start": 66787,
-    "runover": 268,
+    "start": 66789,
+    "runover": 270,
     "other": 57
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 66172,
+   "printed_page_known": 66176,
    "line_source": {
-    "model": 66900,
+    "model": 66904,
     "tesseract": 87,
     "model-only": 50,
     "bleed": 41
@@ -2033,21 +2038,21 @@
    "usable_per_stated_name": null
   },
   "flushingnewyork189192boyd": {
-   "rows": 3630,
-   "usable": 2751,
-   "named": 3450,
-   "entry_shaped": 2932,
+   "rows": 3632,
+   "usable": 2753,
+   "named": 3452,
+   "entry_shaped": 2934,
    "roles": {
     "other": 476,
-    "start": 3077,
+    "start": 3079,
     "runover": 69,
     "thin": 8
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 3596,
+   "printed_page_known": 3598,
    "line_source": {
-    "model": 3266,
+    "model": 3268,
     "model-only": 279,
     "tesseract": 85
    },
@@ -2358,8 +2363,8 @@
   "longworthsameric3818long": {
    "rows": 14499,
    "usable": 13535,
-   "named": 14487,
-   "entry_shaped": 13811,
+   "named": 14484,
+   "entry_shaped": 13810,
    "roles": {
     "other": 70,
     "runover": 227,
@@ -2671,20 +2676,20 @@
    "usable_per_stated_name": null
   },
   "newyorkcitydirec00rode": {
-   "rows": 108162,
-   "usable": 106348,
+   "rows": 108163,
+   "usable": 106350,
    "named": 108055,
-   "entry_shaped": 107605,
+   "entry_shaped": 107606,
    "roles": {
-    "start": 107553,
+    "start": 107555,
     "other": 142,
-    "runover": 467
+    "runover": 466
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 432,
-   "printed_page_known": 107183,
+   "printed_page_known": 107184,
    "line_source": {
-    "model": 107537,
+    "model": 107538,
     "model-only": 260,
     "tesseract": 294
    },
@@ -2806,37 +2811,37 @@
    "usable_per_stated_name": null
   },
   "trowsgenerald192223p1trow": {
-   "rows": 464946,
-   "usable": 374906,
-   "named": 453799,
-   "entry_shaped": 386158,
+   "rows": 465603,
+   "usable": 375454,
+   "named": 454459,
+   "entry_shaped": 386689,
    "roles": {
-    "start": 452757,
-    "runover": 10050,
-    "other": 2139
+    "start": 453443,
+    "runover": 10082,
+    "other": 2078
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 464359,
+   "printed_page_known": 465016,
    "line_source": {
-    "tesseract": 7007,
-    "model": 453272,
-    "model-only": 1719,
+    "tesseract": 7010,
+    "model": 453915,
+    "model-only": 1730,
     "bleed": 2948
    },
-   "duplicates": 314,
-   "name_fragment": 9926,
+   "duplicates": 315,
+   "name_fragment": 9910,
    "race": {
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 100
+    "usable_model_set": 102
    },
    "ditto": {
-    "carried": 342779,
+    "carried": 343349,
     "orphan": 0,
-    "disputed": 30680,
-    "mark_lost": 11501,
+    "disputed": 30201,
+    "mark_lost": 11507,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -2845,8 +2850,8 @@
      "'",
      "\"-"
     ],
-    "headers_placed": 3855,
-    "from_header": 143792,
+    "headers_placed": 3857,
+    "from_header": 144071,
     "lead_marks": {
      "0": 20,
      ")": 20,
@@ -2862,26 +2867,26 @@
    "usable_per_stated_name": null
   },
   "trowsgenerald192223p2trow": {
-   "rows": 515698,
-   "usable": 423190,
-   "named": 503985,
-   "entry_shaped": 432704,
+   "rows": 516927,
+   "usable": 423919,
+   "named": 505250,
+   "entry_shaped": 433703,
    "roles": {
-    "start": 505244,
-    "runover": 9034,
-    "other": 1420
+    "start": 506118,
+    "runover": 9160,
+    "other": 1649
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 508902,
+   "printed_page_known": 510117,
    "line_source": {
-    "model": 495157,
-    "tesseract": 8502,
-    "model-only": 8362,
+    "model": 496230,
+    "tesseract": 8504,
+    "model-only": 8516,
     "bleed": 3677
    },
    "duplicates": 293,
-   "name_fragment": 8588,
+   "name_fragment": 8572,
    "race": {
     "form": null,
     "star_meaning": null,
@@ -2889,10 +2894,10 @@
     "usable_model_set": 120
    },
    "ditto": {
-    "carried": 380351,
+    "carried": 381426,
     "orphan": 0,
-    "disputed": 43053,
-    "mark_lost": 12372,
+    "disputed": 43311,
+    "mark_lost": 12409,
     "glued_marks": [
      "\"",
      "\"-",
@@ -2901,8 +2906,8 @@
      "*",
      "\u2014"
     ],
-    "headers_placed": 3683,
-    "from_header": 134809,
+    "headers_placed": 3690,
+    "from_header": 135185,
     "lead_marks": {
      ")": 38,
      "\u2022": 4
@@ -2917,26 +2922,26 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1910p1trow": {
-   "rows": 173866,
-   "usable": 167316,
-   "named": 173025,
-   "entry_shaped": 170786,
+   "rows": 173960,
+   "usable": 167402,
+   "named": 173119,
+   "entry_shaped": 170877,
    "roles": {
-    "start": 169526,
-    "other": 905,
-    "runover": 3435
+    "start": 169613,
+    "other": 908,
+    "runover": 3439
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 172231,
+   "printed_page_known": 172325,
    "line_source": {
-    "model": 172810,
+    "model": 172904,
     "tesseract": 607,
     "model-only": 395,
     "bleed": 54
    },
    "duplicates": 52,
-   "name_fragment": 387,
+   "name_fragment": 386,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -2944,18 +2949,18 @@
     "usable_model_set": 54
    },
    "ditto": {
-    "carried": 137270,
+    "carried": 137345,
     "orphan": 1,
-    "disputed": 2598,
-    "mark_lost": 246,
+    "disputed": 2600,
+    "mark_lost": 249,
     "glued_marks": [
      "\"",
      "\u2014",
      "'",
      "-"
     ],
-    "headers_placed": 1668,
-    "from_header": 50967,
+    "headers_placed": 1669,
+    "from_header": 51092,
     "lead_marks": {
      "*": 38,
      "\u2022": 5
@@ -2970,26 +2975,26 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1910p2trow": {
-   "rows": 182754,
-   "usable": 175655,
-   "named": 181877,
-   "entry_shaped": 179425,
+   "rows": 182897,
+   "usable": 175799,
+   "named": 182020,
+   "entry_shaped": 179563,
    "roles": {
-    "start": 178223,
-    "other": 1084,
-    "runover": 3447
+    "start": 178372,
+    "other": 1067,
+    "runover": 3458
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 149060,
+   "printed_page_known": 149185,
    "line_source": {
-    "model": 180866,
-    "tesseract": 818,
-    "model-only": 1069,
+    "model": 180981,
+    "tesseract": 817,
+    "model-only": 1098,
     "bleed": 1
    },
    "duplicates": 50,
-   "name_fragment": 511,
+   "name_fragment": 510,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -2997,10 +3002,10 @@
     "usable_model_set": 59
    },
    "ditto": {
-    "carried": 145285,
+    "carried": 145400,
     "orphan": 47,
-    "disputed": 8349,
-    "mark_lost": 453,
+    "disputed": 8140,
+    "mark_lost": 461,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3008,8 +3013,8 @@
      "'",
      "\u2019"
     ],
-    "headers_placed": 1649,
-    "from_header": 54561,
+    "headers_placed": 1650,
+    "from_header": 54547,
     "lead_marks": {
      "*": 37,
      "\u2022": 6
@@ -3024,25 +3029,25 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1910p3trow": {
-   "rows": 154043,
-   "usable": 148273,
-   "named": 153274,
-   "entry_shaped": 151198,
+   "rows": 154174,
+   "usable": 148433,
+   "named": 153407,
+   "entry_shaped": 151328,
    "roles": {
-    "runover": 2838,
-    "start": 150284,
-    "other": 921
+    "runover": 2805,
+    "start": 150446,
+    "other": 923
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 152605,
+   "printed_page_known": 152736,
    "line_source": {
-    "model": 152339,
-    "model-only": 826,
+    "model": 152465,
+    "model-only": 831,
     "tesseract": 878
    },
-   "duplicates": 82,
-   "name_fragment": 367,
+   "duplicates": 81,
+   "name_fragment": 365,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3050,10 +3055,10 @@
     "usable_model_set": 50
    },
    "ditto": {
-    "carried": 119276,
+    "carried": 119380,
     "orphan": 0,
-    "disputed": 4719,
-    "mark_lost": 427,
+    "disputed": 4724,
+    "mark_lost": 429,
     "glued_marks": [
      "\u2014",
      "\"",
@@ -3063,7 +3068,7 @@
      "\u201c"
     ],
     "headers_placed": 1469,
-    "from_header": 46436,
+    "from_header": 46458,
     "lead_marks": {
      "*": 39,
      "\u2022": 2
@@ -3078,26 +3083,26 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1911p1trow": {
-   "rows": 188045,
-   "usable": 182352,
-   "named": 186886,
-   "entry_shaped": 183493,
+   "rows": 188247,
+   "usable": 182539,
+   "named": 187087,
+   "entry_shaped": 183689,
    "roles": {
-    "start": 185679,
-    "runover": 1349,
-    "other": 1017
+    "start": 185867,
+    "runover": 1357,
+    "other": 1023
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 187841,
+   "printed_page_known": 188043,
    "line_source": {
-    "model": 186323,
+    "model": 186525,
     "model-only": 681,
     "tesseract": 882,
     "bleed": 159
    },
    "duplicates": 68,
-   "name_fragment": 703,
+   "name_fragment": 702,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3105,10 +3110,10 @@
     "usable_model_set": 61
    },
    "ditto": {
-    "carried": 147426,
+    "carried": 147577,
     "orphan": 0,
-    "disputed": 3514,
-    "mark_lost": 240,
+    "disputed": 3520,
+    "mark_lost": 248,
     "glued_marks": [
      "\u2014",
      "\"",
@@ -3117,7 +3122,7 @@
      "'"
     ],
     "headers_placed": 1926,
-    "from_header": 56768,
+    "from_header": 56776,
     "lead_marks": {
      "*": 44,
      "\u2022": 3
@@ -3132,25 +3137,25 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1911p2trow": {
-   "rows": 196183,
-   "usable": 190809,
-   "named": 195082,
-   "entry_shaped": 191812,
+   "rows": 196346,
+   "usable": 190975,
+   "named": 195248,
+   "entry_shaped": 191974,
    "roles": {
-    "start": 193874,
-    "other": 966,
-    "runover": 1343
+    "start": 194041,
+    "other": 975,
+    "runover": 1330
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 193907,
+   "printed_page_known": 194069,
    "line_source": {
-    "model": 194553,
+    "model": 194716,
     "model-only": 676,
     "tesseract": 954
    },
    "duplicates": 80,
-   "name_fragment": 570,
+   "name_fragment": 569,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3158,10 +3163,10 @@
     "usable_model_set": 57
    },
    "ditto": {
-    "carried": 154115,
+    "carried": 154247,
     "orphan": 0,
-    "disputed": 6969,
-    "mark_lost": 280,
+    "disputed": 6963,
+    "mark_lost": 285,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3170,7 +3175,7 @@
      "**"
     ],
     "headers_placed": 1905,
-    "from_header": 56562,
+    "from_header": 56449,
     "lead_marks": {
      "*": 36,
      "\u2022": 2
@@ -3185,25 +3190,25 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1911p3trow": {
-   "rows": 141316,
-   "usable": 136437,
-   "named": 140532,
-   "entry_shaped": 138234,
+   "rows": 141422,
+   "usable": 136528,
+   "named": 140638,
+   "entry_shaped": 138340,
    "roles": {
-    "runover": 2001,
-    "start": 138540,
-    "other": 775
+    "runover": 2008,
+    "start": 138634,
+    "other": 780
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 107272,
+   "printed_page_known": 107367,
    "line_source": {
-    "model": 140200,
+    "model": 140305,
     "model-only": 555,
-    "tesseract": 561
+    "tesseract": 562
    },
    "duplicates": 60,
-   "name_fragment": 291,
+   "name_fragment": 290,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3211,10 +3216,10 @@
     "usable_model_set": 39
    },
    "ditto": {
-    "carried": 109936,
+    "carried": 110033,
     "orphan": 0,
-    "disputed": 1850,
-    "mark_lost": 161,
+    "disputed": 1856,
+    "mark_lost": 167,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3223,7 +3228,7 @@
      "\u201c"
     ],
     "headers_placed": 1460,
-    "from_header": 45102,
+    "from_header": 45136,
     "lead_marks": {
      "*": 33,
      "\u2022": 1
@@ -3238,22 +3243,22 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1912p1trow": {
-   "rows": 198183,
-   "usable": 189867,
-   "named": 196647,
-   "entry_shaped": 193365,
+   "rows": 198386,
+   "usable": 190058,
+   "named": 196849,
+   "entry_shaped": 193570,
    "roles": {
-    "start": 192817,
+    "start": 193014,
     "other": 1703,
-    "runover": 3663
+    "runover": 3669
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 148899,
+   "printed_page_known": 149030,
    "line_source": {
-    "model": 195604,
+    "model": 195806,
     "tesseract": 1507,
-    "model-only": 911,
+    "model-only": 912,
     "bleed": 161
    },
    "duplicates": 78,
@@ -3265,10 +3270,10 @@
     "usable_model_set": 46
    },
    "ditto": {
-    "carried": 154757,
+    "carried": 154924,
     "orphan": 0,
-    "disputed": 4405,
-    "mark_lost": 249,
+    "disputed": 4107,
+    "mark_lost": 257,
     "glued_marks": [
      "\u2014",
      "\"",
@@ -3277,7 +3282,7 @@
      "'"
     ],
     "headers_placed": 1998,
-    "from_header": 58945,
+    "from_header": 58924,
     "lead_marks": {
      "*": 33,
      "\u2022": 5
@@ -3289,29 +3294,29 @@
    },
    "stated_name_count": 550000,
    "stated_approximate": true,
-   "usable_per_stated_name": 0.345
+   "usable_per_stated_name": 0.346
   },
   "trowsgeneraldir1912p2trow": {
-   "rows": 196984,
-   "usable": 189540,
-   "named": 195463,
-   "entry_shaped": 192379,
+   "rows": 197248,
+   "usable": 189757,
+   "named": 195725,
+   "entry_shaped": 192640,
    "roles": {
-    "start": 192276,
-    "other": 1666,
-    "runover": 3042
+    "start": 192499,
+    "other": 1673,
+    "runover": 3076
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 164436,
+   "printed_page_known": 164647,
    "line_source": {
-    "model": 194241,
-    "model-only": 1394,
-    "tesseract": 1189,
+    "model": 194480,
+    "model-only": 1418,
+    "tesseract": 1190,
     "bleed": 160
    },
-   "duplicates": 52,
-   "name_fragment": 541,
+   "duplicates": 53,
+   "name_fragment": 537,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3319,10 +3324,10 @@
     "usable_model_set": 53
    },
    "ditto": {
-    "carried": 154353,
+    "carried": 154553,
     "orphan": 0,
-    "disputed": 8211,
-    "mark_lost": 571,
+    "disputed": 8223,
+    "mark_lost": 580,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3331,7 +3336,7 @@
      "\u201c"
     ],
     "headers_placed": 2009,
-    "from_header": 57947,
+    "from_header": 57929,
     "lead_marks": {
      "*": 39,
      "\u2022": 5
@@ -3346,22 +3351,22 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1912p3trow": {
-   "rows": 142963,
-   "usable": 134577,
-   "named": 141863,
-   "entry_shaped": 139671,
+   "rows": 143176,
+   "usable": 134797,
+   "named": 142079,
+   "entry_shaped": 139887,
    "roles": {
-    "start": 136518,
-    "other": 1634,
-    "runover": 4811
+    "start": 136742,
+    "other": 1626,
+    "runover": 4808
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 109962,
+   "printed_page_known": 110117,
    "line_source": {
-    "model-only": 1596,
-    "model": 140713,
-    "tesseract": 603,
+    "model-only": 1613,
+    "model": 140910,
+    "tesseract": 602,
     "bleed": 51
    },
    "duplicates": 33,
@@ -3373,10 +3378,10 @@
     "usable_model_set": 42
    },
    "ditto": {
-    "carried": 110211,
+    "carried": 110376,
     "orphan": 0,
-    "disputed": 3758,
-    "mark_lost": 769,
+    "disputed": 3407,
+    "mark_lost": 777,
     "glued_marks": [
      "\u2014",
      "\"",
@@ -3384,8 +3389,8 @@
      "'",
      "\u201c"
     ],
-    "headers_placed": 1532,
-    "from_header": 45170,
+    "headers_placed": 1533,
+    "from_header": 45199,
     "lead_marks": {
      "*": 32,
      "\u2022": 3
@@ -3400,37 +3405,37 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldir1914p2trow": {
-   "rows": 207766,
-   "usable": 199438,
-   "named": 206277,
-   "entry_shaped": 202889,
+   "rows": 209491,
+   "usable": 200372,
+   "named": 208007,
+   "entry_shaped": 204593,
    "roles": {
-    "other": 3019,
-    "start": 202628,
-    "runover": 2119
+    "runover": 2418,
+    "start": 203567,
+    "other": 3506
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 106487,
+   "printed_page_known": 107331,
    "line_source": {
-    "model": 187069,
-    "tesseract": 5880,
-    "model-only": 14591,
+    "model": 188560,
+    "tesseract": 5883,
+    "model-only": 14822,
     "bleed": 226
    },
    "duplicates": 31,
-   "name_fragment": 913,
+   "name_fragment": 910,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
     "usable_marked": 0,
-    "usable_model_set": 28
+    "usable_model_set": 29
    },
    "ditto": {
-    "carried": 165833,
+    "carried": 166964,
     "orphan": 0,
-    "disputed": 9168,
-    "mark_lost": 3142,
+    "disputed": 9114,
+    "mark_lost": 3203,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3441,13 +3446,13 @@
      "---",
      "\"\""
     ],
-    "headers_placed": 1996,
-    "from_header": 63333,
+    "headers_placed": 2003,
+    "from_header": 63699,
     "lead_marks": {
-     "*": 20,
+     "*": 21,
      "\u2022": 15
     },
-    "marked_lines": 46,
+    "marked_lines": 47,
     "district_eastern": 0,
     "address_slots": 1,
     "address_no_antecedent": 0
@@ -3457,26 +3462,26 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldire19142trow": {
-   "rows": 197381,
-   "usable": 185680,
-   "named": 195862,
-   "entry_shaped": 190843,
+   "rows": 198837,
+   "usable": 186334,
+   "named": 197313,
+   "entry_shaped": 192224,
    "roles": {
-    "other": 3677,
-    "start": 190197,
-    "runover": 3507
+    "other": 4023,
+    "start": 190855,
+    "runover": 3959
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
    "printed_page_known": 0,
    "line_source": {
-    "model": 179638,
-    "model-only": 9944,
-    "tesseract": 7075,
+    "model": 180946,
+    "model-only": 10093,
+    "tesseract": 7074,
     "bleed": 724
    },
-   "duplicates": 389,
-   "name_fragment": 2080,
+   "duplicates": 386,
+   "name_fragment": 2091,
    "race": {
     "form": null,
     "star_meaning": "advertiser",
@@ -3484,10 +3489,10 @@
     "usable_model_set": 26
    },
    "ditto": {
-    "carried": 152954,
+    "carried": 154097,
     "orphan": 0,
-    "disputed": 8524,
-    "mark_lost": 2831,
+    "disputed": 8547,
+    "mark_lost": 2898,
     "glued_marks": [
      "\"",
      "\u2014",
@@ -3501,8 +3506,8 @@
      "\u2014-",
      "--"
     ],
-    "headers_placed": 1891,
-    "from_header": 55639,
+    "headers_placed": 1895,
+    "from_header": 56136,
     "lead_marks": {
      "*": 27,
      "\u2022": 1
@@ -3517,37 +3522,37 @@
    "usable_per_stated_name": null
   },
   "trowsgeneraldire1915trow": {
-   "rows": 1041950,
-   "usable": 949418,
-   "named": 1032348,
-   "entry_shaped": 957425,
+   "rows": 1047680,
+   "usable": 953184,
+   "named": 1038038,
+   "entry_shaped": 961174,
    "roles": {
-    "start": 1030421,
-    "runover": 3533,
-    "other": 7996
+    "start": 1036378,
+    "runover": 3593,
+    "other": 7709
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 1041329,
+   "printed_page_known": 1047048,
    "line_source": {
-    "model": 1014528,
-    "tesseract": 11543,
-    "model-only": 3814,
+    "model": 1020241,
+    "tesseract": 11549,
+    "model-only": 3825,
     "bleed": 12065
    },
-   "duplicates": 1009,
-   "name_fragment": 8150,
+   "duplicates": 1010,
+   "name_fragment": 8281,
    "race": {
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 441
+    "usable_model_set": 436
    },
    "ditto": {
-    "carried": 786723,
+    "carried": 790353,
     "orphan": 0,
-    "disputed": 59023,
-    "mark_lost": 71853,
+    "disputed": 59436,
+    "mark_lost": 72888,
     "glued_marks": [
      "\"",
      "\u201d",
@@ -3555,11 +3560,12 @@
      "\u201c",
      "\"-",
      "'",
+     "\u2014",
      "*",
      "\u00ab"
     ],
-    "headers_placed": 9654,
-    "from_header": 313278,
+    "headers_placed": 9656,
+    "from_header": 312388,
     "lead_marks": {
      "\u2022": 18
     },
@@ -3570,40 +3576,40 @@
    },
    "stated_name_count": 1104676,
    "stated_approximate": false,
-   "usable_per_stated_name": 0.859
+   "usable_per_stated_name": 0.863
   },
   "trowsgeneraldire1917trow": {
-   "rows": 1112536,
-   "usable": 1018932,
-   "named": 1105875,
-   "entry_shaped": 1029163,
+   "rows": 1116251,
+   "usable": 1020648,
+   "named": 1109571,
+   "entry_shaped": 1031024,
    "roles": {
-    "start": 1103675,
-    "runover": 4199,
-    "other": 4662
+    "start": 1107409,
+    "runover": 4228,
+    "other": 4614
    },
    "non_entry_page_rows": 0,
-   "eval_holdout_rows": 1437,
-   "printed_page_known": 1112536,
+   "eval_holdout_rows": 1441,
+   "printed_page_known": 1116251,
    "line_source": {
-    "model": 1086122,
-    "tesseract": 12372,
-    "model-only": 3935,
+    "model": 1089754,
+    "tesseract": 12376,
+    "model-only": 4014,
     "bleed": 10107
    },
-   "duplicates": 905,
-   "name_fragment": 7753,
+   "duplicates": 906,
+   "name_fragment": 7899,
    "race": {
     "form": null,
     "star_meaning": null,
     "usable_marked": 0,
-    "usable_model_set": 489
+    "usable_model_set": 487
    },
    "ditto": {
-    "carried": 852028,
+    "carried": 853944,
     "orphan": 0,
-    "disputed": 70137,
-    "mark_lost": 88863,
+    "disputed": 69438,
+    "mark_lost": 89576,
     "glued_marks": [
      "\"",
      "-",
@@ -3615,8 +3621,8 @@
      "*",
      "''"
     ],
-    "headers_placed": 9396,
-    "from_header": 345408,
+    "headers_placed": 9400,
+    "from_header": 344483,
     "lead_marks": {
      "\u2022": 12
     },
@@ -3630,20 +3636,20 @@
    "usable_per_stated_name": null
   },
   "trowsnewyorkcity1857trow": {
-   "rows": 142271,
-   "usable": 139937,
-   "named": 142135,
-   "entry_shaped": 141559,
+   "rows": 142275,
+   "usable": 139940,
+   "named": 142138,
+   "entry_shaped": 141562,
    "roles": {
-    "start": 141654,
+    "start": 141658,
     "runover": 498,
     "other": 119
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 140847,
+   "printed_page_known": 140851,
    "line_source": {
-    "model": 141973,
+    "model": 141977,
     "tesseract": 139,
     "model-only": 120
    },
@@ -3676,20 +3682,20 @@
    "usable_per_stated_name": 0.933
   },
   "trowsnewyorkcity1859trow": {
-   "rows": 146202,
-   "usable": 145239,
-   "named": 146047,
-   "entry_shaped": 145625,
+   "rows": 146207,
+   "usable": 145242,
+   "named": 146050,
+   "entry_shaped": 145627,
    "roles": {
-    "start": 145826,
+    "start": 145831,
     "other": 104,
     "runover": 272
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 145177,
+   "printed_page_known": 145182,
    "line_source": {
-    "model": 146028,
+    "model": 146033,
     "tesseract": 121,
     "model-only": 53
    },
@@ -3771,20 +3777,20 @@
    "usable_per_stated_name": 0.989
   },
   "trowsnewyorkcity1876trow": {
-   "rows": 244515,
-   "usable": 239514,
-   "named": 243890,
-   "entry_shaped": 240876,
+   "rows": 244524,
+   "usable": 239521,
+   "named": 243896,
+   "entry_shaped": 240882,
    "roles": {
-    "start": 242441,
+    "start": 242449,
     "other": 1441,
-    "runover": 633
+    "runover": 634
    },
    "non_entry_page_rows": 0,
    "eval_holdout_rows": 0,
-   "printed_page_known": 224137,
+   "printed_page_known": 224146,
    "line_source": {
-    "model": 243031,
+    "model": 243040,
     "model-only": 628,
     "tesseract": 288,
     "bleed": 42
@@ -3798,7 +3804,7 @@
     "usable_model_set": 420
    },
    "ditto": {
-    "carried": 18,
+    "carried": 20,
     "orphan": 0,
     "disputed": 0,
     "mark_lost": 6,

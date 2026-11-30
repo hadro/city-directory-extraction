@@ -4123,7 +4123,12 @@ run-overs the text test calls entries (`Bway Mhtn`, `Pierrepont House`), so ~90 
 duplicate scan the finder drops. Tails joined 2,671 -> 2,695.
 
 *Still open*: the misplaced boxes themselves, in the `--film` dump; the orphaned tails follow
-from them.
+from them. A split-off entry with a misplaced box is its own record now, but its role comes out
+`other` and so not usable (`Fitzgerald William, laborer, h. 234 Water`, 0039:142:73); the finder
+still finds it.
+
+*Round 14 back 2026-11-30* (#47, #48 and #49 together; BOOKSCAN_HANDOFF, update 2026-11-30):
+usable +9,423 damaged, +11,415 first/clean, +5,600 reocr.
 
 ## Larger, and the ones that unblock claims
 

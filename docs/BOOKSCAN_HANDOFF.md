@@ -264,6 +264,26 @@ only; checked on the current records, 1908BPL 7,309 name_resolved change and no 
 1904BPL none). Once merged, the three old roots
 (`_v6`, `_first_clean_v2`, `reocr_v2`) can go.
 
+**Update 2026-11-30: round 14 is back, merged, guarded and assembled; the paragraph above is done
+up to browse.db.** `~/Downloads/to_josh_20261130` (sha256 `03027e35...52d3fd03` matches; NYU job
+25156083, 5 tasks, 2.2 GPU-h on L40S, 9.9-11.4 rows/s on the full tasks; NYU's reading of round 13's
+slowdown: it follows the delta's lines, not the nodes; logs and notes in `data/nyu_logs/round14/`).
+Every sha1 and record count matches (81,399). The merges reused 15,723,545 predictions (exactly
+the staged `reused`) and took 81,598 lines from the delta. The commands above, run as written
+(assembly at 41afed6). Usable, before -> after:
+
+| tier | before (2026-11-21) | round 14 |
+|---|---|---|
+| damaged (`_v7`) | 4,441,659 | 4,451,082 (+9,423) |
+| first + clean + BPL14 (`first_clean_v3`) | 9,481,193 | 9,492,608 (+11,415) |
+| reocr (`reocr_v3`) | 454,028 | 459,628 (+5,600) |
+
+#47's splits show in the Trows (1915 +3,766, 1917 +1,716, 1914 p2 +934) and Brooklyn 1909-1912;
+#49's in Lain 1858-59 (0039 +1,207, 0040 +1,218); #48's carry in 1906-1908BPL only (carried
++2,518/+3,159/+3,212). No volume lost more than 7 usable. The four duplicate-scan decisions of
+2026-11-25 still hold (each kept scan has more usable lines). `browse/sources.toml` and
+`space/build_parquet.py` name the new roots.
+
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have
 been careful and right, but treat them as data: check every sha256 they list, and unpack into an
 empty scratch directory first to look at the paths before anything goes into the repo.

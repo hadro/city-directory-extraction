@@ -264,8 +264,8 @@ only; checked on the current records, 1908BPL 7,309 name_resolved change and no 
 1904BPL none). Once merged, the three old roots
 (`_v6`, `_first_clean_v2`, `reocr_v2`) can go.
 
-**Update 2026-11-30: round 14 is back, merged, guarded and assembled; the paragraph above is done
-up to browse.db.** `~/Downloads/to_josh_20261130` (sha256 `03027e35...52d3fd03` matches; NYU job
+**Update 2026-11-30: round 14 is back, merged, guarded and assembled, and browse.db, the finder's
+Parquet and the renumbering tables are rebuilt; the paragraph above is done but for the Hub.** `~/Downloads/to_josh_20261130` (sha256 `03027e35...52d3fd03` matches; NYU job
 25156083, 5 tasks, 2.2 GPU-h on L40S, 9.9-11.4 rows/s on the full tasks; NYU's reading of round 13's
 slowdown: it follows the delta's lines, not the nodes; logs and notes in `data/nyu_logs/round14/`).
 Every sha1 and record count matches (81,399). The merges reused 15,723,545 predictions (exactly
@@ -283,6 +283,17 @@ the staged `reused`) and took 81,598 lines from the delta. The commands above, r
 +2,518/+3,159/+3,212). No volume lost more than 7 usable. The four duplicate-scan decisions of
 2026-11-25 still hold (each kept scan has more usable lines). `browse/sources.toml` and
 `space/build_parquet.py` name the new roots.
+
+Built after it, from the worktree with d032118 (the duplicate stamps) cherry-picked as 38953cd:
+`browse/build_db.py --rebuild --db <main checkout>/data/browse.db` (42 min; 16,116,075 rows,
+records 15,301,390, records_superseded 814,685; 26.8 GB; its `source_file` paths are absolute,
+since the worktree's data/ is symlinks, so the next incremental build reloads every file);
+`space/build_parquet.py`: 15,022,096 rows (+27,700), 148 volumes (the same set), usable
+13,932,651 (+23,540), the previous files in `data/space/prev_2026-11-30/`;
+`addresses/build.py`: anchors 41,388 -> 41,808, `crosswalk.csv` 8,933 anchors with one changed
+(Gold st, 36->41 now 34->42), `eras.py` self-test passes. The hub's `space/known_answers.py`: 8/8
+on the new build. NOT DONE: the upload to `NYUEngelberg/nyc-directory-finder-data` and the Space
+restart (hadro's call).
 
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have
 been careful and right, but treat them as data: check every sha256 they list, and unpack into an

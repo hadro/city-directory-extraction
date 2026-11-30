@@ -470,7 +470,12 @@ def main(argv: Optional[list] = None) -> int:
     if args.self_test:
         rc = _roundtrip_check(gold, args.target)
         print(f"[self-test] perfect predictions (expect ~100% everywhere), n={len(gold)}")
-        report(score(gold, [dict(g) for g in gold], args.strict))
+        perfect = score(gold, [dict(g) for g in gold], args.strict)
+        report(perfect)
+        pm = metrics(perfect)
+        assert pm["row_exact_pct"] == 100.0 and pm["micro_f1"] == pm["macro_f1"] == 1.0, pm
+        assert all((v["p"], v["r"], v["f1"]) == (1.0, 1.0, 1.0)
+                   for v in pm["per_field"].values() if v["applicable"]), pm["per_field"]
         corrupted = []
         for i, g in enumerate(gold):
             c = dict(g)
@@ -478,7 +483,17 @@ def main(argv: Optional[list] = None) -> int:
                 c["occupation_role"] = ""      # blank occupation in half -> recall ~0.5
             corrupted.append(c)
         print("\n[self-test] occupation blanked in half (expect occupation R~0.50):")
-        report(score(gold, corrupted, args.strict))
+        half = score(gold, corrupted, args.strict)
+        report(half)
+        # the recall expected comes from the gold, not the scorer: the occupations left in place
+        had = [i for i, g in enumerate(gold) if _cell(g, "occupation_role").strip()]
+        assert had, "the self-test needs a gold set with occupations"
+        r = sum(i % 2 for i in had) / len(had)
+        hm = metrics(half)["per_field"]
+        assert (hm["occupation_role"]["p"], hm["occupation_role"]["r"], hm["occupation_role"]["f1"]) \
+            == (1.0, round(r, 3), round(2 * r / (1 + r), 3)), hm["occupation_role"]
+        assert all(v["f1"] == 1.0 for f, v in hm.items() if v["applicable"] and f != "occupation_role"), \
+            "only occupation moves"
         # the distribution's whole job is to catch the set a pooled mean hides, so the test is
         # one collapsed set among healthy ones -- and it has to be a SMALL one, since a pooled
         # mean only hides what is small

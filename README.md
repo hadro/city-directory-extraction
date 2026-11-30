@@ -229,6 +229,7 @@ browse/                   # local Datasette browser over data/records/ -- see br
 # ──────────────── shared ────────────────
 data/                     # gitignored: downloads + generated sets (the interface artifacts)
 docs/                     # handoffs (per-workstream), plan.md, BLOG_NOTES.md
+tools/mutate.py           # runs every --self-test; breaks code on purpose to test the tests
 ```
 
 ## The future split

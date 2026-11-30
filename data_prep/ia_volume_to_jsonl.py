@@ -359,13 +359,9 @@ PLACE_PAIR = re.compile(r"\b(?:N\.?\s?[JY]|L\.?\s?I|S\.?\s?I)\b")
 _GIVEN = None
 
 
-def opens_entry(text: str, block: bool) -> bool:
+def given_names() -> set:
+    """The given names the corpus prints at least GIVEN_MIN times (data_prep/names)."""
     global _GIVEN
-    if MARK_OPENING.match(text):
-        return True
-    t = text.split()
-    if not block or len(t) < 2 or PLACE_PAIR.search(" ".join(t[:4])):
-        return False
     if _GIVEN is None:
         _GIVEN = set()
         for line in (REPO / "data_prep" / "names" / "given_harvested.tsv").read_text(
@@ -373,12 +369,48 @@ def opens_entry(text: str, block: bool) -> bool:
             name, _tab, n = line.partition("\t")
             if n.strip().isdigit() and int(n) >= GIVEN_MIN:
                 _GIVEN.add(name.strip())
+    return _GIVEN
+
+
+# PIPELINE #49. Under a FULL-SURNAME entry on the microfilm, a model-read start that opens like
+# the next name in the alphabet is the next entry, however far in its box sits. The film re-dump
+# (`reocr_pair.py dump --film`) puts some lines' boxes far right of their column (Lain 1858 leaf
+# 142: `Fitzgerald William, laborer, h. 234 Water` at x 2085 in a column at 1575), and the indent
+# then glued 841 pairs of entries in round 14's first staging. "The next name": a capitalised
+# word sharing its first two letters with the entry's surname, then a given name or an initial.
+# A leading `E` (Eastern District) or `*` is a marker, not the surname.
+NEIGHBOUR_SKIP = frozenset({"E", "*"})
+
+
+def neighbour_entry(t: list, parent: list) -> bool:
+    t = t[1:] if t and t[0] in NEIGHBOUR_SKIP else t
+    parent = parent[1:] if parent and parent[0] in NEIGHBOUR_SKIP else parent
+    if len(t) < 2 or not parent or PLACE_PAIR.search(" ".join(t[:4])):
+        return False
+    w0, w1, surname = t[0].rstrip(".,"), t[1].rstrip(".,"), parent[0].rstrip(".,")
+    if w1.lower() in STREET_WORDS or (len(t) > 2 and t[2].rstrip(".,").lower() in STREET_WORDS):
+        return False
+    if not re.fullmatch(r"[A-Z][A-Za-z'’]+", w0) or surname[:2].lower() != w0[:2].lower():
+        return False
+    return w1 in given_names() or re.fullmatch(r"[A-Z]", w1) is not None
+
+
+def opens_entry(text: str, block: bool, parent: str = "", neighbour: bool = False) -> bool:
+    """`neighbour` (PIPELINE #49, the microfilm only): outside a block, a line that opens like the
+    next name after `parent`'s surname starts an entry too (neighbour_entry)."""
+    if MARK_OPENING.match(text):
+        return True
+    t = text.split()
+    if neighbour and not block:
+        return neighbour_entry(t, parent.split())
+    if not block or len(t) < 2 or PLACE_PAIR.search(" ".join(t[:4])):
+        return False
     w0, w1 = t[0].rstrip(".,"), t[1].rstrip(".,")
     if w1.lower() in STREET_WORDS or (len(t) > 2 and t[2].rstrip(".,").lower() in STREET_WORDS):
         return False
-    if w0 in _GIVEN and LOST_DASH_NEXT.fullmatch(t[1]):
+    if w0 in given_names() and LOST_DASH_NEXT.fullmatch(t[1]):
         return True                                       # a ditto line, its dash lost
-    return re.fullmatch(r"[A-Z][a-z'’]+[A-Za-z'’-]*,?", t[0]) is not None and w1 in _GIVEN
+    return re.fullmatch(r"[A-Z][a-z'’]+[A-Za-z'’-]*,?", t[0]) is not None and w1 in given_names()
 
 
 def word_parent(text):
@@ -425,7 +457,7 @@ def text_start(ws):
 
 
 def join_wraps(lines, med_h, deep_indent=False, indent_ratio=INDENT_RATIO, cont=None, text_x=None,
-               sources=None, start_cap=None, seen=None):
+               sources=None, start_cap=None, seen=None, neighbour=False):
     """Join wrapped entries into one line. Returns ([(box, text, height)], n_joins).
 
     `indent_ratio` replaces INDENT_RATIO for one volume; `calibrate_indent` reads it off the
@@ -598,11 +630,12 @@ def join_wraps(lines, med_h, deep_indent=False, indent_ratio=INDENT_RATIO, cont=
             # sits: Trow hangs its dash in the margin and the layer reads some lines' starts late,
             # so the next entry clears the indent (Trow 1907 p2 `— Fred F dentist 300 W 17th` +
             # `— John engineer h 564 E 144th`; `— Moses clerk ...` + `Moses real estate ...`;
-            # PIPELINE #47). The indent cannot tell them apart; the text can (opens_entry).
+            # PIPELINE #47). The indent cannot tell them apart; the text can (opens_entry). With
+            # `neighbour` (#49, the microfilm), also under a full-surname entry.
             capped = capped or (cont is not None and sources is not None and not cont[i]
                                 and sources[i] in ("model", "model-only")
                                 and opens_entry(text, starts[-1] is not None
-                                                or MARK_OPENING.match(pt) is not None))
+                                                or MARK_OPENING.match(pt) is not None, pt, neighbour))
             if (not capped and indent > floor * med_h
                     and 0 < box[1] - pb[1] < VGAP_RATIO * med_h
                     and min(box[2], pb[2]) - max(box[0], pb[0]) > OVERLAP_FRAC * (box[2] - box[0])):
@@ -1502,8 +1535,10 @@ def page_raw(item, leaf, split_columns, stats):
 def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped_fh, out_fh,
           normalize_dittos=True, confirmed_marks=(), band=True, deep_indent=False,
           holdout=None, indent_ratio=INDENT_RATIO, split_columns=False, digit_s=False,
-          model_start_cap=None, col_widths=None):
+          model_start_cap=None, col_widths=None, neighbour_guard=False):
     """Walk leaves, emit kept lines, return (stats, reasons, ad_scores, ditto_report).
+
+    `neighbour_guard`: join_wraps' `neighbour` (PIPELINE #49), for the microfilm's film re-dump.
 
     `col_widths`: {leaf: its widest column tile's width}, for the re-OCR'd leaves (geom_reject).
 
@@ -1536,7 +1571,7 @@ def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped
         med_h_raw = statistics.median([b[3] - b[1] for b, _ in raw]) or 1.0
         if join:
             lines, joins = join_wraps(raw, med_h_raw, deep_indent, indent_ratio, cont, text_x,
-                                      sources, model_start_cap)
+                                      sources, model_start_cap, neighbour=neighbour_guard)
             stats["joins"] += joins
             stats["model_runovers"] += sum(cont) if cont else 0
         else:
@@ -1813,6 +1848,26 @@ def _self_test() -> int:
     assert join_wraps(mcelroy, 54, cont=[0, 0], sources=["model", "model"], start_cap=4.0)[1] == 0
     assert join_wraps(mcelroy, 54, cont=[0, 0], sources=["model", "tesseract"], start_cap=4.0)[1] == 1, \
         "only a line the model read"
+    # PIPELINE #49: the film re-dump's misplaced box (Lain 1858 microfilm, leaf 142, as dumped):
+    # under a full-surname entry the indent glues the next Fitzgerald on; `neighbour` stops it
+    fitz = [((1575, 1223, 2600, 1295), "Fitzgerald Thomas, seaman, h. 53 Front"),
+            ((2085, 1300, 2900, 1372), "Fitzgerald William, laborer, h. 234 Water")]
+    two = dict(cont=[0, 0], sources=["model", "model"])
+    assert join_wraps(fitz, 72, **two)[1] == 1, "without the guard, as staged on 2026-11-23"
+    assert join_wraps(fitz, 72, **two, neighbour=True)[1] == 0, "two Fitzgeralds"
+    for parent, child in [("Essig Peter, salesman, h. 196 High", "Esslinger J. F. warden, h. Henry"),
+                          ("E Shannon Thomas, cabinetmkr. h. 2d", "E Shannon Thomas, smith, h. N. 10th"),
+                          ("Pike Robert G, President b Clinton", "Pilgrim Charles, veterinary surgeon")]:
+        pair = [(fitz[0][0], parent), (fitz[1][0], child)]
+        assert join_wraps(pair, 72, **two, neighbour=True)[1] == 0, child
+    # ...and a run-over still joins: a place (N Y), a street, or a word not near the surname
+    for parent, child in [("Knight Daniel M, merchant 53", "Cedar N Y h Union b"),
+                          ("Kennedy James, mason, h.", "Kent av. c. Myrtle av"),
+                          ("Robinson Wm, carman, h.", "Bridge n. Water")]:
+        pair = [(fitz[0][0], parent), (fitz[1][0], child)]
+        assert join_wraps(pair, 72, **two, neighbour=True)[1] == 1, child
+    assert opens_entry("Fitzgerald William, laborer", False) is False, "#47 alone: a block only"
+    assert opens_entry("— John engineer h 564 E 144th", False) is True, "a mark always"
     seen = []
     join_wraps(shallow, 18, cont=[0, 1], sources=["model", "model"], seen=seen)
     assert seen == [(2.0, 1, "model")], seen

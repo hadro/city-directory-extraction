@@ -583,6 +583,7 @@ def derive(ident: str, holdout: dict) -> dict:
     ocr = ((side_doc.get("catalog_says") or {}).get("ia") or {}).get("ocr") or ""
     prev = ((side_doc.get("harvest") or {}).get("filtered") or {}).get("wrap_calibration")
     abbyy8 = ocr.startswith("ABBYY FineReader 8")   # fix_digit_s was measured on this engine
+    film = bool((side_doc.get("reocr") or {}).get("film"))   # the microfilm's re-dump (PIPELINE #49)
     dump = WordDump(p["words.jsonl.gz"], ident)
     content, reocr = [], False
     for r in dump.records():
@@ -613,7 +614,7 @@ def derive(ident: str, holdout: dict) -> dict:
             dump, publisher, year, content, True, None, True, dropped_fh, out_fh,
             holdout=holdout, indent_ratio=wraps["indent_ratio"], split_columns=True,
             confirmed_marks=confirmed, digit_s=abbyy8, model_start_cap=wraps.get("start_cap"),
-            col_widths=col_widths)
+            col_widths=col_widths, neighbour_guard=film)
     dump.close()
     tmp_l.rename(p["lines.jsonl.gz"])
     tmp_d.rename(p["dropped.txt.gz"])
@@ -621,6 +622,7 @@ def derive(ident: str, holdout: dict) -> dict:
     return {
         "publisher_tag": publisher, "publisher_tag_note": why or None, "year_tag": year or None,
         "hocr_lines": stats["raw"], "wrap_joins": stats["joins"], "candidates": cand,
+        **({"neighbour_guard": True} if film else {}),
         "wrap_calibration": wraps,
         **({"model_runovers": stats["model_runovers"],
             "cont_dropped_leaves": stats["cont_dropped_leaves"]} if stats["model_runovers"] else {}),

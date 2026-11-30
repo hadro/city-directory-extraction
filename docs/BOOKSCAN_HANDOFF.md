@@ -292,8 +292,15 @@ since the worktree's data/ is symlinks, so the next incremental build reloads ev
 13,932,651 (+23,540), the previous files in `data/space/prev_2026-11-30/`;
 `addresses/build.py`: anchors 41,388 -> 41,808, `crosswalk.csv` 8,933 anchors with one changed
 (Gold st, 36->41 now 34->42), `eras.py` self-test passes. The hub's `space/known_answers.py`: 8/8
-on the new build. NOT DONE: the upload to `NYUEngelberg/nyc-directory-finder-data` and the Space
-restart (hadro's call).
+on the new build. On the Hub 2026-11-30: dataset `NYUEngelberg/nyc-directory-finder-data` commit
+`0b50410` (after `7bc69b2`) holds the three Parquets and `crosswalk.csv`, each LFS sha256 (the
+CSV's git blob) equal to the local file's (records `aacc0a74...`, words `3e07a7d2...`, terms
+`c60f86c1...`); the public Space restarted, RUNNING, still on `f84d787`. On the live Space: Lain
+1858's `Fitzgerald William, laborer, h. 234 Water` (`micro_IABROOKLYN_0039:142:73`) is listed under
+**304** Water st, not 234: the finder files a Brooklyn number before 1875 under today's number, and
+the crosswalk maps old 234 to new 304 (the old data had it as `taborer, hy 284 Weiter`, under
+neither). 45 Fulton's three known answers and 146 Berkeley pl's two are listed. Hub repo
+`releases/v1.toml` names the new roots (caebff0, not pushed). The test Space keeps the old data.
 
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have
 been careful and right, but treat them as data: check every sha256 they list, and unpack into an

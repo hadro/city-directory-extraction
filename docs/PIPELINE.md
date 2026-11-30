@@ -4129,6 +4129,7 @@ still finds it.
 
 *Round 14 back 2026-11-30* (#47, #48 and #49 together; BOOKSCAN_HANDOFF, update 2026-11-30):
 usable +9,423 damaged, +11,415 first/clean, +5,600 reocr.
+On the public finder 2026-11-30: dataset commit `0b50410`, Space restarted on `f84d787`, checked live.
 
 ## Larger, and the ones that unblock claims
 

@@ -35,6 +35,8 @@ def run(script: str, *args):
 if __name__ == "__main__":
     for script in ("streets.py", "guides.py", "fit.py", "registry.py", "atlas.py", "chain.py"):
         run(script, "--self-test")
+    if sys.argv[1:] == ["--self-test"]:     # tools/mutate.py: the six self-tests, no build
+        sys.exit()
     run("events.py", "people", sys.argv[1])
     pairs = list(csv.DictReader(open(HERE / "tables/guide_pairs.csv")))
     run("guides.py", *sorted({p[k] for p in pairs for k in ("guide_before", "guide_after")}))

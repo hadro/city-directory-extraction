@@ -17,12 +17,12 @@ section says it changed.
 
 | # | output | what it found |
 |---|---|---|
-| 0.1 | `results/spacetime_inventory.py`, `.json`; the files in `data/spacetime/x_<name>/` | Six datasets, each one's counts equal to its data package's. **Brooklyn's 1855 Perris atlas is there** (Map Warper layer 860): 12,643 buildings, and in `addresses` 6,068 house numbers with street and point on 159 streets. Court St has 128, up to about no. 247. Manhattan: 1857 Perris (35,854 addresses) and 1854 Perris footprints (62,701 addresses). The joined address set is published as `addresses`, not `building-inspector-nyc-streets` (that name is refused). |
+| 0.1 | `NYC-maps-connections/results/spacetime_inventory.py`, `.json`; the files in `data/spacetime/x_<name>/` | Six datasets, each one's counts equal to its data package's. **Brooklyn's 1855 Perris atlas is there** (Map Warper layer 860): 12,643 buildings, and in `addresses` 6,068 house numbers with street and point on 159 streets. Court St has 128, up to about no. 247. Manhattan: 1857 Perris (35,854 addresses) and 1854 Perris footprints (62,701 addresses). The joined address set is published as `addresses`, not `building-inspector-nyc-streets` (that name is refused). |
 | 0.2 | `docs/STREET_GUIDES.md` | **A guide prints the left and right house number at each cross street**, in walking order. 1869 and 1871 are the same on Court St; 1875 differs at every corner (Joralemon 18/17 → 45/46, Union 265/269 → 343/346, which is the stayers' +78). The 1871 guide says of one street "the new numbers are not ready": the renumbering came after it. `1871BPL` leaf 935, "STREET DIRECTORY CHANGES.", is 31 street **renamings**, no numbers. The 1869/71 guides print dashes south of Carroll St, so old numbers there rest on stayers. OCR: both numbers right on 93% (1869), 95% (1871), 85% (1875) of 81-85 rows. Which side "Left" is: not settled. |
 | 0.3 | `results/renumbering_phase0.py`, `results/printed_pairs.json` | "old No." 3,578 lines (3,565 in `1887BPL`); "formerly" + number 346; every other form under 30. |
 | 0.4 | the same script, `data/addresses/street_strings.parquet` | 71,920 rows (place, decade, street string). |
 | 0.5 | `docs/RENUMBERING_SOURCES.md` | No ordinance text or conversion table found for any event. One primary source: Lain's 1887 preface (the Eastern District streets "were renamed, but not renumbered" yet). Secondary sources date Brooklyn's renumbering 1870 to 1871-72. Not opened by the orchestrator. |
-| 0.6 | `docs/ATLAS_INVENTORY.md`; `results/allmaps_coverage.py`, `.json` | Before 1871: Perris 1855. After: Hopkins 1880 vol. 5 plate O (Court, Lorraine, Columbia, Carroll), Robinson 1886. Map Warper is retired, but **its georeferences are in Allmaps**: asked by IIIF image address (`annotations.allmaps.org/?url=https://iiif.nypl.org/iiif/3/<imageId>`), 298 of the first 302 sheets sampled across atlases answered with a georeference annotation. So 6.2's first step (turning control points into annotations) is already done by others. |
+| 0.6 | `NYC-maps-connections/docs/ATLAS_INVENTORY.md`; `NYC-maps-connections/results/allmaps_coverage.py`, `.json` | Before 1871: Perris 1855. After: Hopkins 1880 vol. 5 plate O (Court, Lorraine, Columbia, Carroll), Robinson 1886. Map Warper is retired, but **its georeferences are in Allmaps**: asked by IIIF image address (`annotations.allmaps.org/?url=https://iiif.nypl.org/iiif/3/<imageId>`), 298 of the first 302 sheets sampled across atlases answered with a georeference annotation. So 6.2's first step (turning control points into annotations) is already done by others. |
 | 0.7 | `results/city_data_inventory.json`, `data/city/` | Address points (`uf93-f8nk`, 967,871 rows) and street centerline (`inkn-q76z`, 122,312 rows) downloaded. The Property Address Directory was not found. |
 
 Also on hand, on hadro's NAS (`/Volumes/NYPL stuff/CityDirectories`): New York directories 1849-1923
@@ -104,7 +104,7 @@ renumbering), and Brooklyn 1856-1908 as PDFs.
   a row when a volume with a guide comes in.
 - Allmaps, finished: of 6,031 Map Warper sheets in 148 atlases (1850-1925, New York City), 740
   were asked and **734 are in Allmaps**, 642 with the same number of control points
-  (`results/allmaps_coverage.json`).
+  (`NYC-maps-connections/results/allmaps_coverage.json`).
 - Not yet done: grades on an answer; the 1855 atlas as anchors; the registry; renamings; the
   guide entries the parser drops.
 
@@ -251,7 +251,7 @@ Everything is committed on `claude/tender-planck-rcrih6`. **Not pushed**: hadro 
   request, timeouts), so `allmaps_coverage.py` caches.
 - IA's IIIF image server times out on some leaves (`1875BPL` 1146 and 1153 never came).
 - oldmapsonline.org refuses automated readers (403).
-- The two web-research notes (`RENUMBERING_SOURCES.md`, `ATLAS_INVENTORY.md`) were written by
+- The two web-research notes (`RENUMBERING_SOURCES.md`, `NYC-maps-connections/docs/ATLAS_INVENTORY.md`) were written by
   agents and their sources were not opened by the orchestrator.
 
 **A first message for the next session**
@@ -577,12 +577,12 @@ Nothing here changes code. Each task ends in a short note under `docs/` or a JSO
 
 | # | task | who | output | gate |
 |---|---|---|---|---|
-| 0.1 | **Space/Time datasets.** Get `building-inspector`, `building-inspector-nyc-streets`, `nyc-streets`, `mapwarper`, `perris-atlas-footprints` (hadro's copies, or the published files with his go-ahead). For each: record count, fields, years, a count by borough from the geometry, 5 sample records. | Script, run by one Haiku agent with DuckDB | `results/spacetime_inventory.json`, sha256 of each file | Counts add up to the data package's own |
+| 0.1 | **Space/Time datasets.** Get `building-inspector`, `building-inspector-nyc-streets`, `nyc-streets`, `mapwarper`, `perris-atlas-footprints` (hadro's copies, or the published files with his go-ahead). For each: record count, fields, years, a count by borough from the geometry, 5 sample records. | Script, run by one Haiku agent with DuckDB | `NYC-maps-connections/results/spacetime_inventory.json`, sha256 of each file | Counts add up to the data package's own |
 | 0.2 | **What the street guides print.** Read 3 leaves each of `1869BPL` 855-896, `1871BPL` 935-977 and `1875BPL` 1146-1187, from the page images and from the OCR text on disk. Say what a guide entry is, transcribe two streets from each (Court St one of them), and say what "STREET DIRECTORY CHANGES." is. | One Sonnet agent with the images (it is a judgment about format, 9 pages) | `docs/STREET_GUIDES.md`: the format, the samples, how good the OCR is | hadro or the orchestrator looks at the same leaves |
 | 0.3 | **The printed pairs.** Count and sample every line with "old No.", "new No.", "new number", "now" and "formerly" before a number, by volume and street. | Script | `results/printed_pairs.json` | |
 | 0.4 | **Street spellings.** Every distinct street string in an address, by place and decade, with its line count. | Script | `data/addresses/street_strings.parquet` | |
 | 0.5 | **The record.** What is published on these renumberings: Brooklyn's 1870-71 ordinance and its dates, Williamsburg 1887-89, the Bronx 1907-08, Manhattan's avenues in the 1860s; Hoffmann's 1937 article on changed house numbers; Rose-Redwood's 2012 paper. With citations. | One Sonnet agent with web search | `docs/RENUMBERING_SOURCES.md` | Each claim has a source the orchestrator can open |
-| 0.6 | **Maps to hand.** Which atlases cover Brooklyn and Manhattan between 1850 and 1920 (Perris, Dripps, Bromley, Robinson, Hopkins, Sanborn), where each is served as IIIF (Library of Congress, NYPL), and which are already georeferenced (Map Warper, Allmaps). | One Sonnet agent with web search | `docs/ATLAS_INVENTORY.md`, a table | |
+| 0.6 | **Maps to hand.** Which atlases cover Brooklyn and Manhattan between 1850 and 1920 (Perris, Dripps, Bromley, Robinson, Hopkins, Sanborn), where each is served as IIIF (Library of Congress, NYPL), and which are already georeferenced (Map Warper, Allmaps). | One Sonnet agent with web search | `NYC-maps-connections/docs/ATLAS_INVENTORY.md`, a table | |
 | 0.7 | **City data in bulk.** Find the NYC Open Data ids for address points, the Property Address Directory, the street centerline, MapPLUTO and "Building Footprints (Historical)", and download the first three. | One Haiku agent | `results/city_data_inventory.json` | |
 
 **G0, decided by the orchestrator with hadro (about half an hour):**
@@ -785,6 +785,11 @@ groups; a street with no event shows one; a reversed street (Berry) maps the rig
 
 ## Phase 6. The maps (a pilot of 3 to 5 days, then open-ended)
 
+**Moved 2026-11-30:** the map work now lives in the private repo `hadro/NYC-maps-connections`,
+checked out beside this one as `../NYC-maps-connections`. That covers the mapsnap/Sanborn plan and
+spot check, the atlas inventory, the Allmaps and Space/Time inventories, and their data.
+`addresses/atlas.py` stays here, as part of the crosswalk build.
+
 **6.1 What goes out to the maps.**
 - The crosswalk as points with year ranges (GeoJSON).
 - The geocoded directory: `records.parquet` with `bbl`, `bin`, `lat`, `lon` and
@@ -795,7 +800,7 @@ groups; a street with no event shows one; a reversed street (Berry) maps the rig
    georeference annotations on NYPL's IIIF images. A script.
 2. Library of Congress Sanborn volumes through `danvk/mapsnap`, which writes Allmaps annotations.
    Tried on one Brooklyn volume first. (2026-11-16: its published v2.0 run already places 9,332 of
-   12,362 NYC sheets; see `docs/SANBORN_MAPSNAP_PLAN.md`.)
+   12,362 NYC sheets; see `NYC-maps-connections/docs/SANBORN_MAPSNAP_PLAN.md`.)
 3. The Allmaps editor by hand, for what neither gives.
 - The test of a georeferenced sheet: the crosswalk's grade A points, drawn on it, land on the
   buildings carrying those numbers.

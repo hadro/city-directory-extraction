@@ -1208,9 +1208,11 @@ TRAINED_VOCAB = {
     "mercein", "franks", "ogden",
 }
 
-# Catalog spellings that are a trained token wearing a possessive or an extra "s".
+# Catalog spellings that are a trained token wearing a possessive, an extra "s", or the firm's
+# full name. The last two fell back to 'trow' until 2026-12-12 (Lain 1857 and 1859, M&B 1931).
 _TAG_ALIASES = {"hearnes": "hearne", "doggetts": "doggett",
-                "hope & henderson": "hopehenderson", "hope&henderson": "hopehenderson"}
+                "hope & henderson": "hopehenderson", "hope&henderson": "hopehenderson",
+                "j. lain and company": "lain", "manhattan & bronx directory co.": "mb"}
 
 
 def tag_publisher(publisher: str):
@@ -2123,6 +2125,19 @@ def _self_test() -> int:
     assert moved["calibrated"] and "held" not in moved, "calibrated before, under the gate: as before"
     far = calibrate_indent(item, range(10), prev={"calibrated": False, "indent_ratio": 3.0})
     assert far["calibrated"], "a share far from the gate (0%) is not held"
+
+    # publisher tags, on the catalog's own spellings (master_directories.csv)
+    for catalog, tag, why in (("Trow", "trow", ""), ("Hearnes", "hearne", "normalised"),
+                              ("Doggett's", "doggett", "normalised"),
+                              ("Hope & Henderson", "hopehenderson", "normalised"),
+                              ("J. LAIN AND COMPANY", "lain", "normalised"),
+                              ("Manhattan & Bronx Directory Co.", "mb", "normalised"),
+                              ("Trow/Wilson", "trow", "trained partner"),
+                              ("Spooner", "trow", "falling back"), ("", "trow", "no publisher")):
+        got, said = tag_publisher(catalog)
+        assert got == tag, (catalog, got)
+        assert why in said, (catalog, said)
+        assert bool(said) == bool(why), (catalog, said)
 
     print("self-test OK", file=sys.stderr)
     return 0

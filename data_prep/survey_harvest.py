@@ -25,10 +25,11 @@ Per volume, under data/survey_ocr/ (gitignored):
                             else), at ~7.6% of the hOCR's bytes -- measured on 1857BPL, 60.5 MB
                             of hOCR -> 4.6 MB gzipped, so ~1.6 GB for the 21.7 GB corpus.
     <id>_lines.jsonl.gz     ia_volume_to_jsonl.sweep() over the dump: the `{raw_line, context,
-                            record}` file eval/qwen_predict.py reads. Default filters, plus two
-                            per-volume corrections the CLI leaves off: the wrap threshold is read
-                            off the volume's own indent histogram (calibrate_indent), and lines
-                            tesseract ran across the gutter are cut (split_merged_columns). On a
+                            record}` file eval/qwen_predict.py reads. Default filters, plus the
+                            two per-volume corrections the CLI also makes by default: the wrap
+                            threshold is read off the volume's own indent histogram
+                            (calibrate_indent), and lines tesseract ran across the gutter are cut
+                            (split_merged_columns). On a
                             re-OCR'd leaf the wrap-joiner also reads the dump's `cont` (see
                             page_cont and join_wraps).
     <id>_dropped.txt.gz     every line the filters rejected, with its reason. Together with

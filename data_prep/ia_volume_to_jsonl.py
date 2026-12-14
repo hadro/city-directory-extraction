@@ -62,8 +62,20 @@ because its normalizer was a plain median over a BIMODAL width distribution, dra
 the body by the page's own short fragments. Corrected 2026-09-13; `body_width` carries the
 measurement, and `geom_reject` carries the post-mortem on how six leaves hid it.
 
+It was wrong a second way on a single ragged-right column. Durham NC 1907 (cold test, 2026-12-10)
+lost 14% of its lines to `banner`, most of them long entries, which run far past 1.4 body widths
+where nothing to their right stops them. Since 2026-12-13, on a page whose text block is one
+column wide, a line that reads like an entry and fits the block is kept (`one_column`,
+BANNER_ENTRY), except in a volume whose OCR runs lines across a gutter (MERGED_SPLIT_SHARE). The
+run says how many it kept and warns when `banner` still cuts 5% of the lines (`banner_report`).
+
 **Wrapped entries are joined first** (see `join_wraps`) -- 37,196 joins in 1906BPL's 329,989
-lines. End to end, WHOLE VOLUME: 329,989 hOCR lines -> 292,793 candidate entries ->
+lines. The indent that marks a run-over is read from the swept leaves (`calibrate_indent`) and
+printed at the start of the run, with a warning where the layout is not a hanging indent
+(`layout_warnings`); `--indent-ratio` pins it. Lines tesseract read across a gutter are cut
+first (`split_merged_columns`; `--no-split-columns`). Both have been the CLI's default since
+2026-12-13, as they were the New York run's; the counts here were measured before, at 3.0
+without splitting. End to end, WHOLE VOLUME: 329,989 hOCR lines -> 292,793 candidate entries ->
 **205,103 kept (70.1%)**. Before the `body_width` correction that was 199,012 (68.0%), so the
 fix returned **6,091 lines**, disproportionately real entries -- `banner` drops fell 9,492 ->
 3,401 with advertising retention unchanged.
@@ -133,10 +145,11 @@ _HAS_LOWER = re.compile(r"[a-z]")
 # --- geometry thresholds (find_ad_pages.py) ---------------------------------------------------
 BIG_RATIO = 2.0          # a line this many times the page's median line HEIGHT is display type
 # ...and this many times the page's BODY line width is a banner. Not a column width -- no column
-# width is computed anywhere here, and page_geometry() explains at length why column detection was
-# tried and removed. On a listing page a body line spans one column, so the body line width IS
-# about one column wide in practice, which is what makes the threshold mean "crosses columns"
-# without ever needing to find one.
+# is detected anywhere here, and page_geometry() explains at length why column detection was
+# tried and removed (one_column only asks whether a page's whole text block is one column wide).
+# On a listing page a body line spans one column, so the body line width IS about one column wide
+# in practice, which is what makes the threshold mean "crosses columns" without ever needing to
+# find one.
 #
 # 1.5x THE PLAIN MEDIAN WAS THE ORIGINAL SETTING AND IT WAS A COIN FLIP. Measured 2026-09-13 on 300
 # random content leaves of 1906BPL (49,918 lines surviving text+bigtype): it killed 1,038
@@ -151,7 +164,43 @@ WIDE_RATIO = 1.4
 # banners, Brooklyn 1912's copies ~7.5% (`ALFORD F. A. CO., fixtures, 1029`, `Molther Wm R
 # cashier 29 W 34th Mhtn h 522 Greene av`). Over the 123 re-OCR'd book volumes 165,290 banner
 # drops fit a tile column and read so; 36,748 fit one and do not, nearly all ad copy, and stay cut.
-BANNER_ENTRY = re.compile(r"^(?:[—\-–\"“]+\s*)?[A-Z][A-Za-z'’]+\b.*[a-z].*\d")
+# 2026-12-13 (release review fix 3): the shape also takes a residence word where there is no
+# number (`h West Durham`, `bds Sans Souci`, Fort Wayne 1900's `r same.`, `b Aldine` and `Co,
+# res`) and a mark before the name: a ditto quote (`" Jas S (Abrams & Co) h New London Conn`), the
+# M' some early Brooklyn books print as a quote (`‘Narney Hugh`), or the marker Durham 1907 prints
+# for its Black residents (`•Adams Louis`, `*Thomas Ida`, `♦'Thomas Henry`) and Brooklyn's 1830s-50s
+# books print as `*`. Without the marks the rescue below kept the unmarked entries and cut the
+# marked ones: 147 of Durham's 1,439. Read against the page images (2026-12-13, New York survey
+# volumes, random samples): by a residence word, 40 of 40 kept through a tile were entries and 25
+# of 26 on a one-column listing page; by a mark, 34 of 40 and 9 of 11 (the misses Trow's keyword
+# cards, `*Lawyer, Commissioner ...`, and ad fragments). Most other misses sit on pages outside
+# the listing (almanac, ads, front matter), which the survey's scope drops later.
+BANNER_ENTRY = re.compile(
+    r"^(?:[—\-–\"“'‘’*•♦]+\s*)?[A-Z][A-Za-z'’]+\b.*[a-z].*(?:\d|\b(?:h|r|b|bds|res)\b)")
+# ...and on a page with no tile, a line that fits the page's text block, where that block is one
+# column (one_column): Durham 1907 prints a single ragged-right column 1,290 px wide whose body
+# lines run 750, and `banner` cut 1,691 of its lines (14%), most of them entries. One column = a
+# block (p95 of right edges less p5 of left) at most BLOCK_ONE_COLUMN body widths across. The two
+# kinds of page do not separate cleanly there. Durham's listing pages run 1.26-2.24 (p5 1.58, p95
+# 2.06); its leaf 187 is one column at 2.24 and keeps its `banner` cuts (9 entries). Of 1,239
+# 1906BPL pages, 36 measure under 2.2: an advertiser index (leaf 6, 2.05) and almanac copy (leaf
+# 130, 2.07) are two columns judged one, though no line on them is kept for it. Its two-column
+# listing pages run down to 2.23 (leaves 594, 610), so a higher bound would judge them one column,
+# where a wide line that reads like an entry is more likely two run across the gutter. A rescued
+# line is at most RESCUE_MAX body widths: micro13 leaf 85's lines the OCR ran across both columns
+# are 2.16.
+BLOCK_ONE_COLUMN = 2.2
+BLOCK_TOL = 1.03
+RESCUE_MAX = 2.0
+# Where the OCR runs lines across a gutter, page shape cannot tell a long entry from two merged
+# ones (`Jesberger David, tailor, b. 127 Meserole Johnson James, seaman`): Brooklyn microfilm
+# micro_IABROOKLYN_0034 and 0036 would get back 140-157 lines each, most of them merged. Those
+# volumes are the ones split_merged_columns cuts (34-70 leaves; 0 for Durham, Fort Wayne and
+# 1906BPL, 1 of 100 for micro13 (11 lines on leaf 75), 3 at the New York p90), so the rescue is
+# off for a volume where it cut this share of the leaves. It counts leaves, not lines: one leaf
+# can split many.
+MERGED_SPLIT_SHARE = 0.02
+BANNER_WARN = 0.05       # `banner` drops past this share of the lines past the text filter warn
 MIN_CHARS_LEAF = 200    # below this a leaf is a blank verso or a plate, not a listing page
 
 
@@ -668,15 +717,17 @@ CAL_TIE = 1.10                 # a previous trough bin with at most 10% more pai
 
 
 def _indent_pairs(raw, med_h):
-    """Indent, in median line heights, of each line under the one before it -- only for pairs
-    join_wraps could join at all (just below it, overlapping it)."""
-    for (pb, _), (b, _) in zip(raw, raw[1:]):
+    """(indent, upper text, lower text) for each line under the one before it, the indent in
+    median line heights -- only for pairs join_wraps could join at all (just below it,
+    overlapping it)."""
+    for (pb, pt), (b, t) in zip(raw, raw[1:]):
         if (0 < b[1] - pb[1] < VGAP_RATIO * med_h
                 and min(b[2], pb[2]) - max(b[0], pb[0]) > OVERLAP_FRAC * (b[2] - b[0])):
-            yield (b[0] - pb[0]) / med_h
+            yield (b[0] - pb[0]) / med_h, pt, t
 
 
-def calibrate_indent(item, leaves, split_columns=False, prev: dict | None = None) -> dict:
+def calibrate_indent(item, leaves, split_columns=False, prev: dict | None = None,
+                     runovers: list | None = None) -> dict:
     """The wrap threshold for THIS volume, from its own indent histogram. No labels.
 
     INDENT_RATIO = 3.0 was calibrated on 1906BPL, whose runovers sit at 3.9-5.2 line heights.
@@ -704,6 +755,9 @@ def calibrate_indent(item, leaves, split_columns=False, prev: dict | None = None
     and of Brooklyn c1910 5% -> 48%, and the default 3.0 was wrong for the first two (21/21 joins
     lost were run-overs) and right for the third (4/4 joins at 2.0 glued ditto entries). Those are
     pinned in survey_harvest.WRAP_PINS, which also reports every volume whose threshold moved.
+
+    `runovers`, when given a list, gets (indent bin, leaf, upper text, lower text) for every pair
+    whose lower line opens like a run-over (RUNOVER_OPENING): what layout_warnings reads.
     """
     prev_cal = bool(prev and prev.get("calibrated"))
     held = []
@@ -724,9 +778,11 @@ def calibrate_indent(item, leaves, split_columns=False, prev: dict | None = None
             tok = t.split()[0] if t.split() else ""
             n_lines += 1
             marks += bool(DITTO_SHAPE.match(tok)) and not any(c.isdigit() for c in tok)
-        for r in _indent_pairs(raw, med_h):
+        for r, upper, lower in _indent_pairs(raw, med_h):
             pairs += 1
             hist[round(r / CAL_BIN) * CAL_BIN] += 1
+            if runovers is not None and RUNOVER_OPENING.match(lower):
+                runovers.append((round(r / CAL_BIN) * CAL_BIN, leaf, upper, lower))
     out = {"indent_ratio": INDENT_RATIO, "calibrated": False, "pairs": pairs,
            "mark_share": round(marks / n_lines, 4) if n_lines else None}
     lo, hi = CAL_MODE_RANGE
@@ -768,6 +824,92 @@ def calibrate_indent(item, leaves, split_columns=False, prev: dict | None = None
     elif trough is None or share > CAL_TROUGH_SHARE:
         return done({**out, "reason": "runover mode not isolated from the next-entry band"})
     return done({**out, "indent_ratio": trough, "calibrated": True, "reason": "sharp runover mode"})
+
+
+# Layout warnings (release review fix 2, 2026-12-13). calibrate_indent and join_wraps assume a
+# HANGING indent: entries flush, run-overs indented. A line opening lower-case or with a digit
+# has a run-over's shape (`h 405 Liberty`, `derhill av`), seldom an entry's, so where such lines
+# sit says whether the assumption holds. Measured on the listing leaves of 177 New York volumes
+# and of Durham 1907, Salem 1864, Boston 1803 and Fort Wayne 1900, in calibrate_indent's bins:
+#   * left unjoined, 1.25 line heights in or more but not past the threshold (ORPHAN_SHARE of all
+#     pairs): fires on 25 of the 181 at their own calibration, among them Fort Wayne (4.7%) and
+#     Boston (5.7%), whose calibration declined, and Trow 1915/1917 at 3.0 (7.0%, 7.4%), where 21
+#     of 21 joins a lower threshold made were real run-overs (survey_harvest.WRAP_PINS). At the
+#     thresholds the survey pinned after reading joins it is quiet on Trow (0.1%, 0.2%), Doggett
+#     1845 and 1879BPL. It fires on 1869/1871/1875/1876BPL at their pinned 3.0 (5.5-7.9%), and
+#     their sampled lines are real run-overs (`Abraham Abraham, drygds. 285 Fulton, h` / `293 1/2
+#     Sackett`): 3.0 was kept there because lower thresholds also glued entries, so the warning
+#     names that cost.
+#   * 1.25 line heights or more LEFT of the line above (FIRST_INDENT_SHARE): a first-line indent,
+#     where every entry after a run-over looks like a run-over to the joiner. The highest real
+#     volume is 4.4%, OCR garbage on Ogden's Brooklyn 1840s scan; none reaches 8%.
+#   * at the margin, against those indented (FLUSH_RATIO): run-overs printed flush, which no
+#     threshold can join. One real volume fires: Longworth 1826 (519 against 14), whose re-OCR
+#     tiles crop each line's first letter (`ache, Theophylact` for Bache) -- also worth reading.
+RUNOVER_OPENING = re.compile(r"^(?:[a-z]|\d)")
+LAYOUT_MIN = 100             # run-over-shaped lines before a layout warning
+ORPHAN_SHARE = 0.03          # of all line pairs
+FIRST_INDENT_SHARE = 0.08    # of all line pairs
+FLUSH_RATIO = 3.0            # margin run-over-shaped lines per indented one
+
+
+def describe_wraps(cal: dict, pinned: float | None = None) -> str:
+    """One line on the wrap threshold a run uses and where it came from."""
+    ratio = pinned if pinned is not None else cal["indent_ratio"]
+    if pinned is not None:
+        how = "set by --indent-ratio"
+    elif cal["calibrated"]:
+        how = "read from this volume's indents"
+    else:
+        how = f"the default, kept because: {cal['reason']}"
+    seen = [f"{cal['pairs']:,} line pairs"]
+    if cal.get("mode") is not None:
+        seen.append(f"commonest shallow indent {cal['mode']} ({cal['mode_pairs']:,} pairs)")
+    if cal.get("mark_share") is not None:
+        seen.append(f"{cal['mark_share']:.1%} of lines open with a ditto mark")
+    return (f"  wrap joins: a line indented more than {ratio} line heights under the one above is "
+            f"joined to it -- {how}\n      ({'; '.join(seen)})")
+
+
+def layout_warnings(cal: dict, runovers: list, ratio: float) -> list:
+    """Warnings, each with lines to read, where the volume's run-over-shaped lines say its layout
+    is not the hanging indent the joiner reads at `ratio`. `runovers` as calibrate_indent fills
+    it. See the measurement above RUNOVER_OPENING."""
+    pairs = cal["pairs"]
+    lo = CAL_MODE_RANGE[0]
+    shallow = [x for x in runovers if lo <= x[0] <= ratio]
+    left = [x for x in runovers if x[0] <= -lo]
+    margin = [x for x in runovers if abs(x[0]) <= 0.5]
+    indented = sum(1 for x in runovers if x[0] >= lo)
+
+    def show(xs):
+        step = max(1, len(xs) // 3)
+        return "".join(f'\n        leaf {leaf}: "{up[:60]}" / "{low[:50]}"'
+                       for _, leaf, up, low in xs[::step][:3])
+    out = []
+    if len(shallow) >= LAYOUT_MIN and len(shallow) >= ORPHAN_SHARE * pairs:
+        trough = cal.get("trough")
+        try_ = (f"--indent-ratio {max(trough, lo)}" if trough is not None and trough < ratio
+                else "a lower --indent-ratio")
+        out.append(f"  ⚠ {len(shallow):,} lines ({len(shallow) / pairs:.1%} of line pairs) open "
+                   f"lower-case or with a digit {lo}-{ratio} line heights in, short of the "
+                   f"threshold: run-overs left on lines of their own?{show(shallow)}\n"
+                   f"    If they are, try {try_}, and read a sample of the joins it adds: in a "
+                   f"volume with ditto marks or a marker before some names, a lower threshold "
+                   f"also joins the next entry when the OCR lost its mark.")
+    if len(left) >= LAYOUT_MIN and len(left) >= FIRST_INDENT_SHARE * pairs:
+        out.append(f"  ⚠ {len(left):,} lines ({len(left) / pairs:.1%} of line pairs) open "
+                   f"lower-case or with a digit {lo} line heights or more LEFT of the line above: "
+                   f"entries indented and run-overs flush?{show(left)}\n"
+                   f"    The joiner reads only a hanging indent. In this layout it joins each "
+                   f"entry that follows a run-over onto it, and no --indent-ratio fixes that; "
+                   f"--no-join keeps the entries apart (docs/KNOWN_ISSUES.md).")
+    if len(margin) >= LAYOUT_MIN and len(margin) >= FLUSH_RATIO * indented:
+        out.append(f"  ⚠ {len(margin):,} lines at the left margin open lower-case or with a "
+                   f"digit, against {indented:,} indented: run-overs printed flush, which no "
+                   f"--indent-ratio can join, or a scan that cuts off each line's first "
+                   f"letter?{show(margin)}")
+    return out
 
 
 # Column-merged microfilm lines
@@ -1131,12 +1273,52 @@ def page_geometry(lines):
     return med_h, med_w, big + wide
 
 
+def too_wide(box, body):
+    """Wider than WIDE_RATIO `body` widths: geom_reject's `banner` test, and sweep's to count what
+    the one-column rescue kept."""
+    return box[2] - box[0] > body * WIDE_RATIO
+
+
+def one_column(lines, body):
+    """How wide an entry may run on this page when its text block is one column: the block's width
+    (p95 of right edges less p5 of left edges) give or take BLOCK_TOL, at most RESCUE_MAX `body`
+    widths. None when the block is wider than BLOCK_ONE_COLUMN bodies (columns side by side) or
+    the page has under 8 lines. geom_reject's `col_w` for a page with no re-OCR tile."""
+    if len(lines) < 8:
+        return None
+    x0s = sorted(b[0] for b, _, _ in lines)
+    x1s = sorted(b[2] for b, _, _ in lines)
+    block = x1s[int(0.95 * (len(x1s) - 1))] - x0s[int(0.05 * (len(x0s) - 1))]
+    if block > BLOCK_ONE_COLUMN * body:
+        return None
+    return min(BLOCK_TOL * block, RESCUE_MAX * body)
+
+
+def banner_report(stats: dict, reasons: dict) -> list:
+    """What the run says about `banner`, from sweep's stats: the one-column rescue's count or why
+    it was off, and a warning past BANNER_WARN."""
+    out, cut = [], reasons.get("banner", 0)
+    if stats["banner_rescue_off"]:
+        out.append(f"  `banner` kept no wide lines: the OCR ran lines across a gutter on "
+                   f"{stats['split_leaves']:,} of {stats['leaves']:,} leaves, so a wide line that "
+                   f"reads like an entry may be two")
+    elif stats["banner_rescued"]:
+        out.append(f"  {stats['banner_rescued']:,} lines wider than the page's body kept: they read "
+                   f"like entries and fit a one-column page")
+    share = cut / max(stats["past_text"], 1)
+    if share >= BANNER_WARN:
+        out.append(f"  ⚠ {cut:,} lines ({share:.1%} of those past the text filter) were cut as "
+                   f"`banner`, wider than {WIDE_RATIO}x the page's body lines. Read them in "
+                   f"--dump-dropped before trusting the run: on some layouts they are entries.")
+    return out
+
+
 def geom_reject(box, height, med_h, med_w, col_w=None, text=""):
     """Reason this line's geometry says it is not a body entry, or None to keep it.
 
     `med_w` must come from page_geometry, i.e. be a `body_width` and not a plain median.
-    `col_w`: a re-OCR'd leaf's widest column tile, inside which an entry-like line is no banner
-    (BANNER_ENTRY).
+    `col_w`: a re-OCR'd leaf's widest column tile, or one_column's width for a page without one,
+    inside which an entry-like line is no banner (BANNER_ENTRY).
 
     ⚠️ THE SIX-LEAF "NO FALSE POSITIVES FOUND" CLAIM WAS WRONG, and it is worth knowing how it
     got made. The original note here read: 28 drops in 1,557 lines, every one inspected a running
@@ -1156,7 +1338,7 @@ def geom_reject(box, height, med_h, med_w, col_w=None, text=""):
     """
     if height > med_h * BIG_RATIO:
         return "bigtype"
-    if (box[2] - box[0]) > med_w * WIDE_RATIO:
+    if too_wide(box, med_w):
         if col_w and box[2] - box[0] <= col_w and BANNER_ENTRY.match(text):
             return None
         return "banner"
@@ -1543,6 +1725,8 @@ def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped
     `neighbour_guard`: join_wraps' `neighbour` (PIPELINE #49), for the microfilm's film re-dump.
 
     `col_widths`: {leaf: its widest column tile's width}, for the re-OCR'd leaves (geom_reject).
+    Other leaves are judged by one_column, when `split_columns` is on (it is how a volume whose
+    OCR merges columns is known: MERGED_SPLIT_SHARE turns that rescue off at the end).
 
     `indent_ratio` is the wrap-join threshold (see calibrate_indent); `model_start_cap` how far a
     model-read start may still join on it (start_cap, join_wraps). `split_columns` cuts hOCR
@@ -1559,8 +1743,9 @@ def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped
     """
     stats = {"leaves": 0, "raw": 0, "joins": 0, "kept": 0, "splits": 0, "split_leaves": 0,
              "band_words": 0, "band_leaves": 0, "marker_fixes": 0, "digit_fixes": 0,
-             "model_runovers": 0, "cont_dropped_leaves": 0}
-    reasons, ad_scores, buffered = {}, [], []
+             "model_runovers": 0, "cont_dropped_leaves": 0, "past_text": 0,
+             "banner_rescued": 0, "banner_rescue_off": False}
+    reasons, ad_scores, buffered, held = {}, [], [], []
     for n, leaf in enumerate(leaves, 1):
         raw, dims, cont, text_x, sources = page_raw(item, leaf, split_columns, stats)
         if not raw:
@@ -1582,11 +1767,14 @@ def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped
         med_h, med_w, ad = page_geometry(lines)
         ad_scores.append((leaf, round(ad, 3)))
         margins = left_margins([b for b, _, _ in lines]) if margin_tol is not None else []
+        tile = (col_widths or {}).get(leaf)
+        col_w = tile or (one_column(lines, med_w) if split_columns else None)
 
         for box, text, height in lines:
             why = text_reject(text)
+            stats["past_text"] += why is None
             if why is None and use_geometry:
-                why = geom_reject(box, height, med_h, med_w, (col_widths or {}).get(leaf), text)
+                why = geom_reject(box, height, med_h, med_w, col_w, text)
             if why is None and margin_tol is not None:
                 why = margin_reject(box, margins, margin_tol)
             if why is not None:
@@ -1594,10 +1782,25 @@ def sweep(item, publisher, year, leaves, use_geometry, margin_tol, join, dropped
                 if dropped_fh:
                     dropped_fh.write(f"{leaf}\t{why}\t{box}\t{text}\n")
                 continue
+            if use_geometry and not tile and too_wide(box, med_w):
+                held.append(len(buffered))           # kept by one_column: judged at the end
             buffered.append((text, leaf, list(box), list(dims) if dims else None))
             stats["kept"] += 1
         if n % 50 == 0:
             print(f"  ... {n}/{len(leaves)} leaves, {stats['kept']:,} lines kept", file=sys.stderr)
+
+    stats["banner_rescued"] = len(held)
+    if held and stats["split_leaves"] >= MERGED_SPLIT_SHARE * stats["leaves"]:
+        # This OCR runs lines across a gutter, so a wide entry-shaped line may be two entries.
+        for i in held:
+            text, leaf, box, _ = buffered[i]
+            if dropped_fh:
+                dropped_fh.write(f"{leaf}\tbanner\t{tuple(box)}\t{text}\n")
+        reasons["banner"] = reasons.get("banner", 0) + len(held)
+        stats["kept"] -= len(held)
+        stats["banner_rescued"], stats["banner_rescue_off"] = 0, True
+        gone = set(held)
+        buffered = [b for i, b in enumerate(buffered) if i not in gone]
 
     marks, ditto_report = set(), None
     if normalize_dittos:
@@ -2139,8 +2342,493 @@ def _self_test() -> int:
         assert why in said, (catalog, said)
         assert bool(said) == bool(why), (catalog, said)
 
+    _layout_checks()
+    _banner_checks()
     print("self-test OK", file=sys.stderr)
     return 0
+
+
+def _layout_checks():
+    """The CLI's wrap threshold and layout warnings (release review fix 2), on a real page."""
+    import contextlib
+    import io
+    import tempfile
+
+    # Fort Wayne 1900 (fortwayneindiana1900rlpo) leaf 268, lines 25-37 and 60-70 as IA's hOCR
+    # gives them. Polk indents its run-overs ~2.0 line heights, under the default 3.0.
+    page = [((409, 433, 1866, 487), "Gaskins Thomas F, fireman Penn Co, b 188 W Creighton"),
+            ((514, 503, 576, 528), "av."),
+            ((404, 545, 1866, 597), "Gasper Charlotte, wid Peter), line cor Chestnut and Lum-"),
+            ((514, 602, 632, 641), "ba'rd."),
+            ((405, 657, 1676, 709), "Gassert Frederick J, eondr Penn Co, b 208 Smith."),
+            ((404, 711, 1684, 766), "Gassert Nicholas, janitor Penn Co, h 316 Lafayette."),
+            ((409, 767, 1868, 830), "GASTON ELLIS D? Traveling Agent Richmond Casket Co,"),
+            ((516, 823, 1279, 876), "h 140 Columbia av, Tel 531 B."),
+            ((406, 880, 1584, 931), "Gatchell Grant U, condr Penn Co, h 21 Euclid"),
+            ((405, 935, 1219, 988), "Gates Abraham, h 326 Harrison."),
+            ((406, 992, 1623, 1044), "Gates George, cigar mkr F J Gruber, h 86 Barr."),
+            ((407, 1047, 1648, 1100), "Gates Horatio S, elk Penn Co, h 52 E Williams."),
+            ((406, 1103, 1272, 1156), "Gates Maude M, b 29 E Williams."),
+            ((408, 2457, 1871, 2512), "Geake Edward C, stone cutter Wm Geake, h 254 W Jeffer-"),
+            ((518, 2539, 610, 2565), "son."),
+            ((412, 2569, 1870, 2630), "Geake Marina J, teacher Washington school, b 254 W Jef-"),
+            ((516, 2637, 675, 2676), "ferson."),
+            ((412, 2686, 1215, 2740), "Geake Maud, b 254 W Jefferson."),
+            ((410, 2742, 1253, 2795), "Geake Sarah, b 142 W Jefferson."),
+            ((409, 2794, 1790, 2851), "Geake Thomas M, appr Wm Geake, b 142 W Jefferson."),
+            ((410, 2851, 1616, 2905), "Geake Walter, stone cutter, b 254 W Jefferson."),
+            ((412, 2903, 1870, 2962), "GEAKE WM. Steam Stone Works, 76-82 Pearl, Tel 94 M, h"),
+            ((522, 2964, 1225, 3020), "142 W Jefferson, Tel 659 M."),
+            ((410, 3019, 1574, 3073), "Geake Wm C, law student, b 142 W Jefferson.")]
+    tails = ["av.", "ba'rd.", "h 140 Columbia av, Tel 531 B.", "son.", "ferson.",
+             "142 W Jefferson, Tel 659 M."]
+
+    class Volume:
+        """Copies of the page, for a volume's worth of pairs. One word per line, so sweep's
+        word-level steps (side bands, column splits) see the lines unchanged."""
+        ident, prefix = "fortwayneindiana1900rlpo", None
+
+        def __init__(self, lines, leaves=20):
+            self.lines, self.index = lines, [[0, 1000, 0, 0]] * leaves
+
+        def page_lines(self, leaf):
+            return self.lines, (2046, 3456)
+
+        def page_words(self, leaf):
+            return [[[*b, 90, t]] for b, t in self.lines], (2046, 3456)
+
+    seen = []
+    cal = calibrate_indent(Volume(page), range(20), runovers=seen)
+    assert cal["calibrated"], cal
+    assert cal["mode"] == 2.0, cal
+    assert cal["indent_ratio"] == 1.75, cal
+    assert len(seen) == 120, len(seen)
+    assert {low for _, _, _, low in seen} == set(tails), "only the run-overs"
+    assert seen[0] == (2.0, 0, page[0][1], "av."), seen[0]
+    assert seen[-1][1] == 19, "each pair keeps its leaf"
+    assert layout_warnings(cal, seen, 1.75) == [], "at its own threshold every run-over joins"
+    said = describe_wraps(cal)
+    assert "more than 1.75 line heights" in said, said
+    assert "read from this volume's indents" in said, said
+    assert "360 line pairs; commonest shallow indent 2.0 (120 pairs); 0.0% of lines" in said, said
+    assert "set by --indent-ratio" in describe_wraps(cal, 3.0)
+    assert "more than 3.0 line heights" in describe_wraps(cal, 3.0)
+    warned = layout_warnings(cal, seen, 3.0)
+    assert len(warned) == 1, warned
+    assert "120 lines (33.3% of line pairs)" in warned[0], warned
+    assert "short of the threshold" in warned[0], warned
+    assert "try --indent-ratio 1.75" in warned[0], warned
+    assert f'leaf 0: "{page[0][1]}" / "av."' in warned[0], warned
+    assert warned[0].count("\n        leaf ") == 3, "three lines to read"
+    assert "try a lower --indent-ratio" in layout_warnings({**cal, "trough": None}, seen, 3.0)[0]
+    assert "try a lower --indent-ratio" in layout_warnings({**cal, "trough": 3.0}, seen, 3.0)[0]
+    assert layout_warnings(cal, seen[:99], 3.0) == [], "under LAYOUT_MIN lines"
+    assert layout_warnings(cal, seen[:100], 3.0) != [], "LAYOUT_MIN lines"
+    assert layout_warnings({**cal, "pairs": 4001}, seen, 3.0) == [], "under 3% of pairs"
+    assert layout_warnings({**cal, "pairs": 4000}, seen, 3.0) != [], "3% of pairs"
+    # the band's edges: 1.25 line heights in, and the threshold itself (joining needs more)
+    for edge, ratio in ((1.25, 3.0), (3.0, 3.0)):
+        moved = [(edge, *x[1:]) for x in seen]
+        assert len(layout_warnings(cal, moved, ratio)) == 1, (edge, ratio)
+
+    # The same lines re-laid in the two other styles -- real text and widths, moved boxes (no
+    # New York volume prints either): entries indented 2.0 line heights with run-overs flush,
+    # and everything flush.
+    def relaid(entry_dx, tail_x):
+        return [((tail_x, b[1], tail_x + b[2] - b[0], b[3]) if t in tails else
+                 (b[0] + entry_dx, b[1], b[2] + entry_dx, b[3]), t) for b, t in page]
+    # First-line indent: a flush run-over shorter than the indent (`av.`, `son.`) is not under
+    # its entry at all, so only the three long ones count, and only the two longest reach far
+    # enough under the next entry to be joined to it: 60 leaves give 180 and 120.
+    seen = []
+    first = calibrate_indent(Volume(relaid(106, 409), 60), range(60), runovers=seen)
+    assert first["calibrated"], "the histogram alone reads the entries as run-overs"
+    assert first["mode_pairs"] == 120, first
+    assert len(seen) == 180, len(seen)
+    warned = layout_warnings(first, seen, first["indent_ratio"])
+    assert len(warned) == 1, warned
+    assert "LEFT of the line above" in warned[0], warned
+    assert "180 lines (" in warned[0], warned
+    assert layout_warnings({**first, "pairs": 2251}, seen, first["indent_ratio"]) == [], "< 8%"
+    assert layout_warnings({**first, "pairs": 2250}, seen, first["indent_ratio"]) != [], "8%"
+    assert layout_warnings(first, seen[:99], first["indent_ratio"]) == [], "under LAYOUT_MIN"
+    assert layout_warnings(first, seen[:100], first["indent_ratio"]) != [], "LAYOUT_MIN"
+    moved = [(-1.25, *x[1:]) for x in seen]
+    assert len(layout_warnings(first, moved, first["indent_ratio"])) == 1, "1.25 to the left"
+    seen = []
+    flush = calibrate_indent(Volume(relaid(0, 409)), range(20), runovers=seen)
+    assert not flush["calibrated"], flush
+    assert "kept because: no line pairs in the runover range" in describe_wraps(flush)
+    warned = layout_warnings(flush, seen, flush["indent_ratio"])
+    assert len(warned) == 1, warned
+    assert "120 lines at the left margin" in warned[0], warned
+    assert "against 0 indented" in warned[0], warned
+    for edge in (0.5, -0.5):
+        moved = [(edge, *x[1:]) for x in seen]
+        assert len(layout_warnings(flush, moved, 3.0)) == 1, edge
+    # indented from 1.25: 41 there (under LAYOUT_MIN, so no warning of their own) outweigh 120
+    assert layout_warnings(flush, seen + [(1.25, 0, "", "x")] * 41, 3.0) == [], "120 < 3 x 41"
+    assert len(layout_warnings(flush, seen + [(1.25, 0, "", "x")] * 40, 3.0)) == 1, "120 = 3 x 40"
+    assert layout_warnings(flush, seen[:99], 3.0) == [], "under LAYOUT_MIN"
+    assert layout_warnings(flush, seen[:100], 3.0) != [], "LAYOUT_MIN"
+
+    # The CLI: calibrated and column-split by default, each with a flag to turn it off
+    g, calls = globals(), []
+    real = g["Item"], g["calibrate_indent"], g["sweep"]
+
+    def calibrate(*a, **k):
+        calls.append(("calibrate", k["split_columns"]))
+        return real[1](*a, **k)
+
+    def swept(*a, **k):
+        calls.append(("sweep", k["split_columns"], k["indent_ratio"]))
+        return real[2](*a, **k)
+    g["Item"] = lambda ident, cache, prefix=None: Volume(page)
+    g["calibrate_indent"], g["sweep"] = calibrate, swept
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            def run(*flags):
+                calls.clear()
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    assert main(["--ident", "fortwayneindiana1900rlpo", "--publisher", "polk",
+                                 "--year", "1900", "--leaves", "0-19", "--range-only",
+                                 "--out", f"{tmp}/out.jsonl", *flags]) == 0
+                lines = [json.loads(x)["raw_line"] for x in open(f"{tmp}/out.jsonl")]
+                return lines, err.getvalue()
+            lines, err = run()
+            assert calls == [("calibrate", True), ("sweep", True, 1.75)], calls
+            assert f"{page[6][1]} {tails[2]}" in lines, lines[:8]
+            assert tails[2] not in lines, "joined, not left on its own line"
+            assert "read from this volume's indents" in err, err
+            assert "wrap threshold 1.75 line heights, no layout warning" in err, err
+            lines, err = run("--indent-ratio", "3.0", "--no-split-columns")
+            assert calls == [("calibrate", False), ("sweep", False, 3.0)], calls
+            assert tails[2] in lines, "3.0 leaves the run-over on its own line"
+            assert "set by --indent-ratio" in err, err
+            assert err.count("⚠ 120 lines (33.3% of line pairs)") == 2, "before and after"
+            lines, err = run("--no-join")
+            assert calls == [("sweep", True, INDENT_RATIO)], calls
+            assert "wrap joins" not in err, err
+            assert "wrap threshold" not in err, err
+    finally:
+        g["Item"], g["calibrate_indent"], g["sweep"] = real
+
+
+def _banner_checks():
+    """`banner` on a one-column ragged-right page (release review fix 3), on real pages."""
+    import contextlib
+    import io
+    import tempfile
+
+    # Durham NC 1907 (durhamncdirector1907hill), every raw hOCR line of leaves 36 and 274 as
+    # page_raw gives them: each a listing between ads, one column, ragged right, so a long entry
+    # runs far past the body lines.
+    leaf36 = [
+        ((208, 44, 772, 136), 'J. S. HALL CO.'),
+        ((208, 190, 494, 228), '228 West Main St'),
+        ((619, 191, 773, 227), 'Phone 127'),
+        ((882, 46, 1498, 122), 'FUNERAL DIRECTORS'),
+        ((883, 139, 1498, 182), 'AND LIVERYMEN'),
+        ((995, 205, 1383, 237), 'DURHAM, N. C.'),
+        ((283, 267, 558, 296), 'ABERXATHY'),
+        ((893, 267, 963, 304), '(34)'),
+        ((1393, 267, 1574, 297), 'ADCOCK'),
+        ((285, 368, 1207, 406), 'Abernathy Victoria wid William, h East Durham'),
+        ((286, 415, 1253, 454), 'Academy of Music, City Hall, J W Burroughs mngr'),
+        ((287, 463, 905, 500), '•Adams Allen, lab h 510 s Queen'),
+        ((286, 509, 1576, 549), 'ADAMS CLAUDE A, physician lOBi/o e Main— phone 33 h 405 Lib-'),
+        ((422, 556, 653, 594), 'erty— phone 320'),
+        ((286, 603, 1158, 640), 'Adams Daisy Miss, h Angier av, East Durham'),
+        ((286, 651, 1352, 688), 'Adams Erastus,, grocer 103 s Young av h 108 s Young av'),
+        ((286, 697, 1020, 735), 'Adams Erwin H, appr h 211 Elizabeth'),
+        ((288, 744, 1020, 781), '*Adams Prank, lab h 1240 e Pettigrew'),
+        ((288, 791, 1576, 829), 'Adams Gaston T Rev, pastor Trinity ;\\I E Church South h 219 n'),
+        ((348, 838, 480, 868), 'Church'),
+        ((287, 884, 945, 922), '*Adams Henry, lab h 806 Whitted'),
+        ((287, 931, 1253, 968), 'Adams Hiram R, tinner 314 w Main h 211 Elizabeth'),
+        ((285, 979, 1145, 1016), 'Adams J Franklin, h Angier av, East Durham'),
+        ((286, 1026, 1054, 1063), 'Adams James A, farmer h 504 Angier av'),
+        ((287, 1072, 980, 1109), '*Adams Jefferson, lab h 113 Ferrell'),
+        ((287, 1119, 946, 1157), '•Adams Joseph, lab h 514 Ramsey'),
+        ((287, 1167, 1576, 1205), 'Adams Joseph A, driver National Steam Laundry h 718 Annette'),
+        ((349, 1223, 390, 1244), 'av'),
+        ((287, 1261, 1535, 1297), 'Adams Ii A, stengr The Erwin Cotton Mills Co h West Durham'),
+        ((286, 1308, 921, 1342), '•Adams Louis, lab h 806 Whitted'),
+        ((288, 1355, 945, 1391), 'Adams Lydia Miss, h 219 n Church'),
+        ((287, 1402, 1105, 1439), '•Adams Nathaniel, lab h 1206 Morehead av'),
+        ((285, 1448, 946, 1481), 'Adams Ollie Miss, bds 108 Walker'),
+        ((286, 1495, 1021, 1533), 'Adams Orville E, lab h 718 Annette av'),
+        ((286, 1543, 1426, 1581), 'Adams Oscar F, v-pres Durham Paper Box Co h 415 Liberty'),
+        ((285, 1590, 1021, 1627), 'Adams Pansy B Miss, h 718 Annette av'),
+        ((285, 1636, 905, 1674), 'Adams Ruth Miss, h 415 Liberty'),
+        ((286, 1684, 1095, 1720), '•Adams Sandy, driver h 1206 Morehead av'),
+        ((286, 1731, 1128, 1768), '•Adams Thomas, driver h 1206 Morehead av'),
+        ((285, 1778, 1278, 1816), 'Adams Thomas, shoemkr 2051/2 e Main h 414 Liberty'),
+        ((286, 1825, 1019, 1858), 'Adams William, mchst bds 1201 e Main'),
+        ((286, 1872, 1128, 1909), '•Adams William H, dyer h 1240 e Pettigrew'),
+        ((284, 1919, 1028, 1958), 'Adeock Charles J, carp h 616 Shepherd'),
+        ((285, 1965, 945, 1999), 'Adeock Clara Miss, h 124 Railroad'),
+        ((284, 2012, 1019, 2050), 'Adeock Emily Miss, bds 908 n Roxboro'),
+        ((284, 2059, 1207, 2091), 'Adeock Garland E, sub carrier P 0 h 1109 e Main'),
+        ((284, 2107, 1102, 2140), 'Adeock James, barber bds 116 Peachtree al'),
+        ((284, 2153, 1103, 2190), 'Adeock Lillie Miss, h 127 Morning Glory av'),
+        ((285, 2201, 944, 2232), 'Adeock Lizzie Mrs, h East Durham'),
+        ((284, 2247, 1053, 2284), 'Adeock Mary wid Orrin, h 124 Railroad'),
+        ((285, 2294, 1169, 2331), 'Adeock Nettie B Miss, h 127 Morning Glory av'),
+        ((100, 2374, 850, 2452), 'MERCHANTS BANK'),
+        ((99, 2479, 850, 2510), 'C. C. THOMAS, Pres. P. S. HUTCHINS, Cashier'),
+        ((268, 2529, 682, 2556), 'J. A. WARREN. Asst. Cashier'),
+        ((984, 2373, 1546, 2414), 'Ample Capital and Resources to'),
+        ((942, 2423, 1546, 2463), 'meet your requirements. A reasonable'),
+        ((941, 2472, 1545, 2514), 'rate will be paid you on time deposits.'),
+        ((941, 2521, 1162, 2562), 'Inquire of us.'),
+    ]
+    leaf274 = [
+        ((156, 92, 1444, 174), 'R. BLACKNALL & SON'),
+        ((177, 187, 1400, 249), 'Northeast Corner Main Drtl^^lStS 801 Chapel Bill'),
+        ((216, 238, 1324, 276), 'and Corcoran Sts. BS Street'),
+        ((102, 2308, 216, 2402), 'IZ'),
+        ((274, 312, 1570, 353), 'THOMAS (268) THOMPSON'),
+        ((279, 417, 991, 455), 'Thomas George W, carp h 618 e Main'),
+        ((279, 464, 975, 502), 'Thomas Hattie Miss, bds Sans Souci'),
+        ((280, 509, 1398, 549), "♦'Thomas Henry, janitor The Fidelity Bank h 305 Mobile av"),
+        ((278, 558, 824, 595), 'Thomas Henry A, h 601 Eva'),
+        ((277, 605, 823, 642), '*Thomas Ida, h 512 Ramsey'),
+        ((278, 652, 890, 691), 'Thomas Ira, painter h 315 Pearl'),
+        ((278, 699, 902, 737), 'Thomas Jesse, weaver h 601 Eva'),
+        ((279, 746, 1093, 783), 'Thomas John, mill hand h 120 Peachtree al'),
+        ((278, 792, 1066, 831), 'Thomas John C, mill hand h 327 Franklin'),
+        ((276, 840, 989, 878), 'Thomas John L, carp h West Durham'),
+        ((278, 887, 900, 925), 'Thomas Maggie Miss, h 601 Eva'),
+        ((277, 933, 991, 971), 'Thomas Mamie Miss, h West Durham'),
+        ((276, 981, 1047, 1019), 'Thomas Mary E wid John, h 1020 Glenn'),
+        ((275, 1028, 887, 1065), 'Thomas Maude Mrs, h 443 Wall'),
+        ((280, 1075, 976, 1112), 'Thomas IMinnie M Miss, h 606 e Main'),
+        ((279, 1121, 977, 1160), 'Thomas Nannie Miss, bds 214 Morris'),
+        ((280, 1168, 903, 1207), 'Thomas Nannie Miss, h 601 Eva'),
+        ((281, 1213, 1532, 1253), 'Thomas Octavia D wid Dr R W, propr Sans Souci h 314 e Main'),
+        ((278, 1262, 1422, 1301), 'Thomas Pharmacy Co, 102 e Main, Benjamin H Thomas pres'),
+        ((276, 1309, 1173, 1349), 'Thomas Repsie Miss, h Driver av. East Durham'),
+        ((276, 1356, 979, 1396), 'Thomas Robert D, inspr h 606 e Main'),
+        ((276, 1404, 949, 1441), 'Thomas Rosa Miss, h West Durham'),
+        ((279, 1451, 992, 1487), 'Thomas Rose Miss, h 120 Peachtree al'),
+        ((280, 1498, 977, 1535), 'Thomas Sallie Miss, h West Durham'),
+        ((281, 1544, 1201, 1583), 'Thomas Samuel, carp h Driver av, East Durham'),
+        ((277, 1591, 904, 1630), '•Thomas Samuel, lab h 1004 Pine'),
+        ((282, 1637, 1276, 1678), '*Thomas Squire, driver h Morehead av beyond limits'),
+        ((280, 1686, 977, 1725), 'Thomas Stephen H, lab h 1020 Glenn'),
+        ((279, 1730, 1572, 1770), 'Thomas, White Co (Ine), wholesale grocers 328-330 e Peabody,'),
+        ((343, 1779, 1133, 1818), 'Charles C Thomas pres, C L Howard treas'),
+        ((280, 1825, 1347, 1864), 'Thomas William H, elk Sorrell, Stone & Co h 618 e Main'),
+        ((280, 1873, 1240, 1912), 'Thomas Zachariah R, sawyer h Hart, East Durham'),
+        ((280, 1918, 1574, 1960),
+         'Thomason Edgar, auditor Durham and Southern Ry Co h 806 Viekers'),
+        ((340, 1980, 382, 2000), 'av'),
+        ((280, 2014, 1057, 2051), 'Thomason Paul, student h 806 Viekers av'),
+        ((281, 2060, 1126, 2096), 'Thomasson William A, lab h 108 n Blacknall'),
+        ((278, 2108, 941, 2149), 'Thompson Addie Miss, h 107 s Elm'),
+        ((281, 2155, 1102, 2196), 'Thompson Albert W, carp h 313 s Alston av'),
+        ((282, 2202, 1018, 2243), '♦Thompson Allen, lab h 311 Fowler av'),
+        ((281, 2249, 1018, 2290), '•Thompson Alvis, lab 401 Piedmont av'),
+        ((281, 2294, 1241, 2337), '•Thompson Americus, drayman h 410 Piedmont av'),
+        ((128, 2426, 1546, 2548), 'W. L WALL Wood & Coal'),
+        ((216, 2547, 1547, 2627), "S17 E. Pettigrew St. Phone Sl'i SHuigleS & Ldths"),
+    ]
+    # 1906BPL leaf 443: five lines from each of its two columns
+    bpl443 = [
+        ((402, 1806, 995, 1827), 'Hamilton Wm architect 608 Fulton h Hemp-'),
+        ((434, 1851, 889, 1871), '“ Wm electrician h 333 Milford'),
+        ((434, 1875, 913, 1893), "*' Wm fireman h 134 Carlton av"),
+        ((433, 1897, 948, 1916), '44 Wm florist Franklin av c Fulton'),
+        ((433, 1920, 913, 1939), '44 Wm hatter h 743 DeKalb av'),
+        ((1055, 970, 1490, 992), '44 H’y conductor h 43 S 10th'),
+        ((1055, 994, 1618, 1016), '44 H’y Democratic Club 82 T’pkins av'),
+        ((1055, 1017, 1470, 1037), '44 John shoemkr h 367 17th'),
+        ((1055, 1040, 1522, 1062), '44 John jr mechanic h 367 17th'),
+        ((1055, 1064, 1457, 1086), '44 John A insp h 1250 46th'),
+    ]
+
+    def text(page, start):
+        return next(t for _, t in page if t.startswith(start))
+
+    def rows(page):
+        return [(b, t, b[3] - b[1]) for b, t in page]
+
+    # --- BANNER_ENTRY: an entry's shape, with a number or a residence word, marked or not
+    for line in (text(leaf36, "Adams Ii A"),                                # `h`, no number
+                 text(leaf274, "Thomas Hattie"),                            # `bds`
+                 "Beamer Henry, hostler F H Myers, r same.",                # Fort Wayne 1900 leaf 110
+                 "Adelman Israel M, stenogr N Y, C & St L R R, b Aldine",   # leaf 78
+                 "BERGHOFF HERMAN J, Pres Berghoff Brewing Co, res",        # leaf 119
+                 text(leaf36, "ADAMS CLAUDE A"),
+                 text(leaf274, "♦'Thomas Henry"),                           # Durham's markers
+                 text(leaf274, "*Thomas Ida"),
+                 text(leaf36, "•Adams Louis"),
+                 '" Jas S (Abrams & Co) h New London Conn',                 # Trow 1915, a tile
+                 "‘Narney Hugh, dealer in old iron 202 Prospect",           # Brooklyn 1840s M'
+                 "’ Mullen James, cartman, h. Stewart, n. York"):           # Brooklyn micro34
+        assert BANNER_ENTRY.match(line), line
+    for line in (text(leaf274, "THOMAS (268)"),                             # a running head
+                 text(leaf274, "and Corcoran"),                             # an ad's second line
+                 # leaf 257's lumber ad: `bei.` is no residence word (the closing \b)
+                 "Hardwoods (s„ bei. p^e, m^i m) Richmond, va.",
+                 # Boston 1803 leaf 33: a speck before the name, so no entry's shape (the speck
+                 # also pulled the line's left edge out, and join_wraps hung the next entry on it)
+                 "| Brooks Peter C. infurance office, State ftreet ; houfe Atkinfon itreet. "
+                 "Brooks John, tailor, no. 8, Cornhill."):
+        assert not BANNER_ENTRY.match(line), line
+    # its known miss: leaf 274's top ad reads like an entry, number and all (kept below)
+    assert BANNER_ENTRY.match(text(leaf274, "Northeast Corner"))
+
+    # --- too_wide and geom_reject's tile test, at their edges: leaf 36's `Adams Gaston T Rev`,
+    # joined to its run-over, is 1,288 px wide and `Adams Joseph A` 1,289
+    gaston, joseph = (288, 791, 1576, 868), (287, 1167, 1576, 1244)
+    assert not too_wide(gaston, 920.0), "1,288 is 1.4 x 920: not wider"
+    assert too_wide(joseph, 920.0)
+    said = text(leaf36, "Adams Gaston")
+    assert geom_reject(gaston, 38, 37.0, 744, 1288, said) is None, "fits a 1,288 px column"
+    assert geom_reject(gaston, 38, 37.0, 744, 1287, said) == "banner"
+
+    # --- one_column: how wide an entry may run on a page whose text block is one column
+    p274 = rows(leaf274)
+    body = page_geometry(p274)[1]
+    assert body == 774.0, body
+    # the block: p95 of right edges (1,547) less p5 of left (156), give or take 3%
+    assert round(one_column(p274, body), 2) == 1432.73, one_column(p274, body)
+    assert one_column(p274[5:13], body) is not None, "8 lines are enough to judge"
+    assert one_column(p274[5:12], body) is None, "7 are not"
+    edge = 1391 / 2.2                  # a body that puts the block at exactly BLOCK_ONE_COLUMN
+    assert one_column(p274, edge) == 2 * edge, "still one column, capped at RESCUE_MAX bodies"
+    assert one_column(p274, edge - 0.01) is None, "past BLOCK_ONE_COLUMN: columns"
+    two = rows(bpl443)
+    assert page_geometry(two)[1] == 473.0
+    assert one_column(two, 473.0) is None, "these ten lines span 2.37 bodies (the page, 3.06)"
+
+    # --- sweep: the pages as the CLI reads them, columns split (so one_column is on), joined at
+    # Durham's own calibrated 1.25
+    class Durham:
+        ident, prefix = "durhamncdirector1907hill", None
+
+        def __init__(self, n):
+            self.pages = {k: (leaf274, (1629, 2635)) if k % 2 else (leaf36, (1629, 2620))
+                          for k in range(n)}
+            self.index = [[0, 1000, 0, 0]] * n
+
+        def page_lines(self, leaf):
+            return self.pages[leaf]
+
+        def page_words(self, leaf):           # one word per line: no word-level step moves it
+            lines, dims = self.pages[leaf]
+            return [[[*b, 90, t]] for b, t in lines], dims
+
+    def run(n, use_geometry=True, **kw):
+        out, dropped = io.StringIO(), io.StringIO()
+        stats, reasons, *_ = sweep(Durham(n), "hill", "1907", range(n), use_geometry, None, True,
+                                   dropped, out, normalize_dittos=False, band=False,
+                                   indent_ratio=1.25, **{"split_columns": True, **kw})
+        kept = [json.loads(x)["raw_line"] for x in out.getvalue().splitlines()]
+        return stats, reasons, kept, dropped.getvalue().splitlines()
+
+    stats, reasons, kept, dropped = run(2)
+    assert stats["past_text"] == 89, stats     # 106 lines, 7 joined to the one above, 10 cut by text
+    assert reasons == {"allcaps": 7, "short": 3, "bigtype": 2, "banner": 1}, reasons
+    assert stats["banner_rescued"] == 12, stats
+    assert not stats["banner_rescue_off"], stats
+    assert stats["kept"] == len(kept) == 86, (stats, len(kept))
+    for start in ("ADAMS CLAUDE A", "Adams Erastus", "Adams Gaston", "Adams Joseph A",
+                  "Adams Oscar F", "♦'Thomas Henry", "Thomas Octavia", "Thomas Pharmacy",
+                  "Thomas, White", "Thomason Edgar"):
+        assert any(k.startswith(start) for k in kept), start
+    assert text(leaf36, "Adams Ii A") in kept
+    assert "1\tbanner\t(216, 238, 1324, 276)\tand Corcoran Sts. BS Street" in dropped, dropped
+    # the known false rescue: the ad above leaf 274's listing, as wide as an entry and shaped
+    # like one (a number), on a page whose block is one column
+    assert text(leaf274, "Northeast Corner") in kept
+    # with --no-split-columns nothing is judged one column, and all thirteen are cut
+    off, why_off, kept_off, _ = run(2, split_columns=False)
+    assert why_off["banner"] == 13, why_off
+    assert off["banner_rescued"] == 0, off
+    assert len(kept_off) == 86 - 12, len(kept_off)
+    assert text(leaf36, "Adams Ii A") not in kept_off
+    # without the geometry filter nothing is cut for its width, so nothing is rescued
+    raw_only = run(2, use_geometry=False)
+    assert "banner" not in raw_only[1], raw_only[1]
+    assert raw_only[0]["banner_rescued"] == 0, raw_only[0]
+    # a re-OCR tile, where a leaf has one, is the measure instead: as if leaf 274 had one 1,250
+    # px wide, its three entries wider than that are cut, and only leaf 36's six count
+    tiled = run(2, col_widths={1: 1250})
+    assert tiled[1]["banner"] == 4, tiled[1]
+    assert tiled[0]["banner_rescued"] == 6, tiled[0]
+    assert text(leaf274, "Thomas Pharmacy") in tiled[2]
+    assert not any(k.startswith("Thomas Octavia") for k in tiled[2])
+
+    # --- the gate: no rescue in a volume whose OCR runs lines across a gutter. One leaf cut in
+    # 50 is MERGED_SPLIT_SHARE: as if split_merged_columns had cut 11 lines on leaf 0, as it does
+    # on micro13's leaf 75. It counts leaves, not lines: 11 lines on 1 leaf in 51 leave it on
+    g, real_split = globals(), split_merged_columns
+
+    def gated(n):
+        calls = []
+
+        def cut_first(words, dims):
+            calls.append(dims)
+            return words, 11 if len(calls) == 1 else 0
+        g["split_merged_columns"] = cut_first
+        try:
+            return run(n)
+        finally:
+            g["split_merged_columns"] = real_split
+    s50, r50, k50, d50 = gated(50)
+    assert s50["split_leaves"] == 1, s50
+    assert s50["splits"] == 11, s50
+    assert s50["banner_rescue_off"], s50
+    assert s50["banner_rescued"] == 0, s50
+    same = run(50, split_columns=False)
+    assert k50 == same[2], "it keeps what --no-split-columns keeps"
+    assert r50 == same[1], (r50, same[1])
+    assert sorted(d50) == sorted(same[3]), "and lists the same cuts"
+    assert s50["kept"] == same[0]["kept"], (s50, same[0])
+    s51 = gated(51)[0]
+    assert not s51["banner_rescue_off"], "1 leaf in 51 is under the share"
+    assert s51["banner_rescued"] == 26 * 6 + 25 * 6, s51
+
+    # --- what the run says
+    assert banner_report(stats, reasons) == [
+        "  12 lines wider than the page's body kept: they read like entries and fit a one-column "
+        "page"], banner_report(stats, reasons)
+    said = banner_report(off, why_off)
+    assert len(said) == 1, said
+    assert "⚠ 13 lines (14.6% of those past the text filter) were cut as `banner`" in said[0], said
+    said = banner_report(s50, r50)
+    assert len(said) == 2, said
+    assert said[0].startswith("  `banner` kept no wide lines: the OCR ran lines across a gutter "
+                              "on 1 of 50 leaves"), said
+    assert "⚠ 325 lines (14.6%" in said[1], said
+    assert len(banner_report(dict(stats, past_text=20), reasons)) == 2, "1 cut in 20 is 5%: warns"
+    assert len(banner_report(dict(stats, past_text=21), reasons)) == 1, "1 in 21 is under"
+
+    # --- the CLI prints it, and --no-split-columns turns the rescue off
+    real_item = g["Item"]
+    g["Item"] = lambda ident, cache, prefix=None: Durham(2)
+    try:
+        with tempfile.TemporaryDirectory() as tmp:
+            def cli(*flags):
+                err = io.StringIO()
+                with contextlib.redirect_stderr(err):
+                    assert main(["--ident", "durhamncdirector1907hill", "--publisher", "hill",
+                                 "--year", "1907", "--leaves", "0-1", "--range-only",
+                                 "--indent-ratio", "1.25", "--out", f"{tmp}/out.jsonl",
+                                 *flags]) == 0
+                return err.getvalue()
+            err = cli()
+            assert "12 lines wider than the page's body kept" in err, err
+            assert "were cut as `banner`" not in err, err
+            err = cli("--no-split-columns")
+            assert "lines wider than the page's body kept" not in err, err
+            assert "⚠ 13 lines (14.6% of those past the text filter)" in err, err
+    finally:
+        g["Item"] = real_item
 
 
 def main(argv=None) -> int:
@@ -2162,6 +2850,18 @@ def main(argv=None) -> int:
     ap.add_argument("--no-join", action="store_true",
                     help="do NOT join wrapped entries. The gold convention joins them and the "
                          "model was trained that way, so this is for diagnosis only.")
+    ap.add_argument("--indent-ratio", type=float, default=None, metavar="R",
+                    help="join a line to the one above when it is indented more than R median "
+                         "line heights. Default: read from the swept leaves' own indents "
+                         "(calibrate_indent), as the New York run did, or %.1f when they show no "
+                         "clean run-over indent; the run prints which. Set it to pin a value."
+                         % INDENT_RATIO)
+    ap.add_argument("--no-split-columns", action="store_true",
+                    help="do NOT cut lines the OCR read across two columns. Default is to cut "
+                         "them where the right halves read as one alphabetical column "
+                         "(split_merged_columns), as the New York run did. Also turns off "
+                         "keeping wide entry-shaped lines on one-column pages (one_column), "
+                         "which relies on these cuts to know a volume whose OCR merges columns.")
     ap.add_argument("--drop-off-margin", nargs="?", const=40, type=int, default=None,
                     metavar="TOL",
                     help="ALSO drop lines that do not start at a common left margin (~3 extra "
@@ -2261,13 +2961,27 @@ def main(argv=None) -> int:
                   file=sys.stderr)
         item.prefetch_hocr()
 
+    # The New York run's assembly (survey_harvest.derive): the wrap threshold read off the
+    # volume's own indents, and lines read across the gutter cut, before the sweep.
+    split = not args.no_split_columns
+    ratio, layout = INDENT_RATIO, []
+    if not args.no_join:
+        runovers = []
+        cal = calibrate_indent(item, leaves, split_columns=split, runovers=runovers)
+        ratio = args.indent_ratio if args.indent_ratio is not None else cal["indent_ratio"]
+        print(describe_wraps(cal, args.indent_ratio), file=sys.stderr)
+        layout = layout_warnings(cal, runovers, ratio)
+        for w in layout:
+            print(w, file=sys.stderr)
+
     dropped_fh = open(args.dump_dropped, "w", encoding="utf-8") if args.dump_dropped else None
     with open(out_path, "w", encoding="utf-8") as out_fh:
         stats, reasons, ad_scores, ditto_report, band_report = sweep(
             item, publisher, year, leaves, not args.no_geometry, args.drop_off_margin,
             not args.no_join, dropped_fh, out_fh, not args.no_ditto_normalize,
             confirmed_marks=tuple(args.ditto_marks.split(",")) if args.ditto_marks else (),
-            band=not args.no_band, deep_indent=args.deep_indent_gate)
+            band=not args.no_band, deep_indent=args.deep_indent_gate, indent_ratio=ratio,
+            split_columns=split)
     if dropped_fh:
         dropped_fh.close()
 
@@ -2278,6 +2992,17 @@ def main(argv=None) -> int:
           f"-> {stats['kept']:,} kept ({pct:.1f}% of candidates)", file=sys.stderr)
     for why, n in sorted(reasons.items(), key=lambda kv: -kv[1]):
         print(f"    dropped {n:>7,}  {why}", file=sys.stderr)
+    for line in banner_report(stats, reasons):
+        print(line, file=sys.stderr)
+    if stats["splits"]:
+        print(f"  {stats['splits']:,} lines read across the gutter were cut in two, on "
+              f"{stats['split_leaves']:,} leaves (--no-split-columns turns this off)",
+              file=sys.stderr)
+    if not args.no_join:
+        print(f"  wrap threshold {ratio} line heights" + ("" if layout else
+              ", no layout warning"), file=sys.stderr)
+        for w in layout:                             # again: the sweep's progress buried them
+            print(w, file=sys.stderr)
     if band_report is not None:
         b = band_report
         placed = b["head"] + b["body"] + b["foot"]

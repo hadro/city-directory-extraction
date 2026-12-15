@@ -388,13 +388,13 @@
    },
    "marker_fixes": 15,
    "digit_fixes": 20,
-   "kept": 107153,
+   "kept": 107161,
    "keep_rate": 0.7373,
    "dropped": {
     "short": 27755,
     "allcaps": 8471,
     "bigtype": 1018,
-    "banner": 887,
+    "banner": 879,
     "nonascii": 54,
     "pagenum": 3
    },
@@ -428,10 +428,10 @@
    ],
    "band": {
     "leaves_banded": 623,
-    "head": 1522,
-    "body": 101977,
+    "head": 1523,
+    "body": 101981,
     "foot": 2566,
-    "unbanded": 1088
+    "unbanded": 1091
    },
    "top_ad_leaves": [
     13,
@@ -445,8 +445,8 @@
     125,
     509
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 9124262,
   "hocr_deleted": true,
@@ -455,8 +455,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 35,
   "end_leaf": 1311,
   "first_letter": "A",
@@ -675,8 +675,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 655,
   "fitted_leaves": 639,
   "read_leaves": 445,
@@ -725,8 +725,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -827,8 +827,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc1910geor_listing.jsonl.gz",
   "sections": [
    {
@@ -842,12 +842,12 @@
     "end_leaf": 1311
    }
   ],
-  "kept": 106824,
-  "dropped": 329,
+  "kept": 106829,
+  "dropped": 332,
   "kept_share": 0.9969,
   "kept_by_section": {
    "late_names": 46,
-   "listing": 106778
+   "listing": 106783
   }
  },
  "non_entry_pages": {

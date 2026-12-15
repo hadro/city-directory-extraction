@@ -352,12 +352,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 48822,
-   "keep_rate": 0.8674,
+   "kept": 48835,
+   "keep_rate": 0.8676,
    "dropped": {
     "short": 3605,
     "allcaps": 1936,
-    "banner": 1894,
+    "banner": 1881,
     "bigtype": 30,
     "nonascii": 1
    },
@@ -382,8 +382,8 @@
     149,
     585
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 4494258,
   "elapsed_s": 4,
@@ -432,8 +432,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 65,
   "end_leaf": 390,
   "first_letter": "A",
@@ -628,8 +628,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 635,
   "fitted_leaves": 572,
   "read_leaves": 383,
@@ -806,8 +806,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1086,8 +1086,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/1856BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1111,13 +1111,13 @@
     "end_leaf": 584
    }
   ],
-  "kept": 43094,
-  "dropped": 5728,
-  "kept_share": 0.8827,
+  "kept": 43097,
+  "dropped": 5738,
+  "kept_share": 0.8825,
   "kept_by_section": {
-   "listing": 27350,
+   "listing": 27351,
    "late_names": 413,
-   "district: EASTERN DISTRICT,": 15331
+   "district: EASTERN DISTRICT,": 15333
   }
  },
  "non_entry_pages": {

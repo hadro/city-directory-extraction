@@ -361,13 +361,13 @@
    },
    "marker_fixes": 10,
    "digit_fixes": 220,
-   "kept": 172355,
+   "kept": 172368,
    "keep_rate": 0.9379,
    "dropped": {
     "allcaps": 5431,
     "short": 4616,
     "bigtype": 842,
-    "banner": 489,
+    "banner": 476,
     "nonascii": 42
    },
    "ditto_marks": [
@@ -377,10 +377,10 @@
    "ditto_applied": 89340,
    "band": {
     "leaves_banded": 568,
-    "head": 2241,
+    "head": 2242,
     "body": 162527,
     "foot": 4186,
-    "unbanded": 3401
+    "unbanded": 3413
    },
    "top_ad_leaves": [
     9,
@@ -394,8 +394,8 @@
     61,
     43
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 14881105,
   "hocr_deleted": true,
@@ -404,8 +404,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 97,
   "end_leaf": 1255,
   "first_letter": "A",
@@ -570,8 +570,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 626,
   "fitted_leaves": 561,
   "read_leaves": 252,
@@ -604,8 +604,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -729,8 +729,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1909p1trow_listing.jsonl.gz",
   "sections": [
    {
@@ -744,12 +744,12 @@
     "end_leaf": 1255
    }
   ],
-  "kept": 171220,
-  "dropped": 1135,
-  "kept_share": 0.9934,
+  "kept": 171221,
+  "dropped": 1147,
+  "kept_share": 0.9933,
   "kept_by_section": {
    "late_names": 244,
-   "listing": 170976
+   "listing": 170977
   }
  },
  "non_entry_pages": {

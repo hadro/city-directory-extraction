@@ -305,8 +305,8 @@
    "publisher_tag_note": null,
    "year_tag": "1906",
    "hocr_lines": 141606,
-   "wrap_joins": 8916,
-   "candidates": 132690,
+   "wrap_joins": 8915,
+   "candidates": 132691,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -328,12 +328,12 @@
    },
    "marker_fixes": 430,
    "digit_fixes": 1730,
-   "kept": 84059,
+   "kept": 84060,
    "keep_rate": 0.6335,
    "dropped": {
     "short": 34536,
-    "banner": 9038,
-    "allcaps": 2801,
+    "banner": 9037,
+    "allcaps": 2802,
     "bigtype": 1757,
     "nonascii": 476,
     "pagenum": 23
@@ -354,7 +354,7 @@
     "head": 2496,
     "body": 40920,
     "foot": 2946,
-    "unbanded": 37697
+    "unbanded": 37698
    },
    "top_ad_leaves": [
     7,
@@ -368,8 +368,8 @@
     331,
     1128
    ],
-   "filters_at": "ef1d8e8-dirty",
-   "derived": "2026-10-06"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 6939360,
   "hocr_deleted": true,
@@ -652,8 +652,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 13,
   "end_leaf": 1243,
   "first_letter": "K",
@@ -889,8 +889,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 915,
   "fitted_leaves": 31,
   "read_leaves": 18,
@@ -931,8 +931,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1006,8 +1006,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc19062geor_listing.jsonl.gz",
   "sections": [
    {
@@ -1017,7 +1017,7 @@
    }
   ],
   "kept": 74577,
-  "dropped": 9482,
+  "dropped": 9483,
   "kept_share": 0.8872,
   "kept_by_section": {
    "listing": 74577
@@ -1025,9 +1025,9 @@
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-10-16",
+  "derived": "2026-12-13",
   "entry_min": 0.15,
-  "scoped_lines": 304,
+  "scoped_lines": 301,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    18,

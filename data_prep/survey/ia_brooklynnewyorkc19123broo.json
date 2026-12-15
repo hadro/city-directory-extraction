@@ -397,24 +397,24 @@
    },
    "marker_fixes": 72,
    "digit_fixes": 292,
-   "kept": 61734,
-   "keep_rate": 0.7264,
+   "kept": 61764,
+   "keep_rate": 0.7268,
    "dropped": {
     "short": 9420,
     "allcaps": 8184,
     "bigtype": 3535,
-    "banner": 2003,
+    "banner": 1973,
     "nonascii": 93,
     "pagenum": 12
    },
    "ditto_marks": [
     "\u2014"
    ],
-   "ditto_applied": 28100,
+   "ditto_applied": 28121,
    "band": {
     "leaves_banded": 298,
     "head": 1498,
-    "body": 46914,
+    "body": 46944,
     "foot": 4376,
     "unbanded": 8946
    },
@@ -430,8 +430,8 @@
     981,
     31
    ],
-   "filters_at": "34c6a1b-dirty",
-   "derived": "2026-11-29"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 5623500,
   "hocr_deleted": true,
@@ -440,8 +440,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 113,
   "end_leaf": 749,
   "first_letter": "S",
@@ -590,8 +590,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 586,
   "fitted_leaves": 317,
   "read_leaves": 189,
@@ -776,8 +776,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -875,8 +875,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc19123broo_listing.jsonl.gz",
   "sections": [
    {
@@ -885,11 +885,11 @@
     "end_leaf": 749
    }
   ],
-  "kept": 56280,
+  "kept": 56310,
   "dropped": 5454,
   "kept_share": 0.9117,
   "kept_by_section": {
-   "listing": 56280
+   "listing": 56310
   }
  },
  "non_entry_pages": {

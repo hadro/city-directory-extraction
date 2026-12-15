@@ -416,11 +416,11 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 73761,
-   "keep_rate": 0.9152,
+   "kept": 73767,
+   "keep_rate": 0.9153,
    "dropped": {
     "short": 4295,
-    "banner": 1528,
+    "banner": 1522,
     "allcaps": 974,
     "bigtype": 30,
     "nonascii": 6
@@ -446,8 +446,8 @@
     507,
     10
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 6124077,
   "hocr_deleted": true,
@@ -456,8 +456,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 25,
   "end_leaf": 467,
   "first_letter": "A",
@@ -649,8 +649,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 525,
   "fitted_leaves": 499,
   "read_leaves": 372,
@@ -741,8 +741,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1025,8 +1025,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/doggettsnewyorkc1847dogg_listing.jsonl.gz",
   "sections": [
    {
@@ -1036,8 +1036,8 @@
    }
   ],
   "kept": 66988,
-  "dropped": 6773,
-  "kept_share": 0.9082,
+  "dropped": 6779,
+  "kept_share": 0.9081,
   "kept_by_section": {
    "listing": 66988
   }

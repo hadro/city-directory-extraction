@@ -359,12 +359,12 @@
     "leaves": 0
    },
    "marker_fixes": 14,
-   "kept": 166158,
-   "keep_rate": 0.8999,
+   "kept": 166165,
+   "keep_rate": 0.9,
    "dropped": {
     "allcaps": 8572,
     "short": 6388,
-    "banner": 2297,
+    "banner": 2290,
     "bigtype": 1123,
     "nonascii": 99
    },
@@ -389,8 +389,8 @@
     646,
     610
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 12564696,
   "hocr_deleted": true,
@@ -399,8 +399,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 21,
   "end_leaf": 1178,
   "first_letter": "A",
@@ -621,8 +621,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 1420,
   "fitted_leaves": 1041,
   "read_leaves": 371,
@@ -767,8 +767,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1020,8 +1020,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/1880BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -1035,19 +1035,19 @@
     "end_leaf": 1178
    }
   ],
-  "kept": 132655,
-  "dropped": 33503,
-  "kept_share": 0.7984,
+  "kept": 132657,
+  "dropped": 33508,
+  "kept_share": 0.7983,
   "kept_by_section": {
    "late_names": 46,
-   "listing": 132609
+   "listing": 132611
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-11-03",
+  "derived": "2026-12-13",
   "entry_min": 0.15,
-  "scoped_lines": 255,
+  "scoped_lines": 256,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    29,

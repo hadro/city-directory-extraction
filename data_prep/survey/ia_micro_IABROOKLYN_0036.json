@@ -382,8 +382,8 @@
    "publisher_tag_note": null,
    "year_tag": "1856",
    "hocr_lines": 31210,
-   "wrap_joins": 1563,
-   "candidates": 29647,
+   "wrap_joins": 1555,
+   "candidates": 29655,
    "wrap_calibration": {
     "indent_ratio": 3.0,
     "calibrated": false,
@@ -404,13 +404,13 @@
     "leaves": 0
    },
    "marker_fixes": 2,
-   "kept": 19355,
+   "kept": 19358,
    "keep_rate": 0.6528,
    "dropped": {
-    "short": 7228,
-    "banner": 1756,
+    "short": 7230,
+    "banner": 1755,
     "bigtype": 800,
-    "allcaps": 409,
+    "allcaps": 413,
     "nonascii": 94,
     "pagenum": 5
    },
@@ -435,8 +435,8 @@
     459,
     556
    ],
-   "filters_at": "572efd7-dirty",
-   "derived": "2026-10-05"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 1909921,
   "hocr_deleted": true,
@@ -445,8 +445,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 34,
   "end_leaf": 353,
   "first_letter": "A",
@@ -725,8 +725,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 520,
   "fitted_leaves": 357,
   "read_leaves": 103,
@@ -863,8 +863,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-10-05",
-  "code_at": "572efd7-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -982,8 +982,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-10-05",
-  "code_at": "572efd7-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0036_listing.jsonl.gz",
   "sections": [
    {
@@ -997,12 +997,12 @@
     "end_leaf": 504
    }
   ],
-  "kept": 18588,
-  "dropped": 767,
-  "kept_share": 0.9604,
+  "kept": 18589,
+  "dropped": 769,
+  "kept_share": 0.9603,
   "kept_by_section": {
    "listing": 13810,
-   "district: EASTERN DISTRIOT,": 4778
+   "district: EASTERN DISTRIOT,": 4779
   }
  },
  "non_entry_pages": {

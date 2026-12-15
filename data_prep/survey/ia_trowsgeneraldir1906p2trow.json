@@ -427,24 +427,24 @@
    },
    "marker_fixes": 8,
    "digit_fixes": 139,
-   "kept": 163654,
-   "keep_rate": 0.9426,
+   "kept": 163659,
+   "keep_rate": 0.9427,
    "dropped": {
     "allcaps": 5137,
     "short": 3634,
     "bigtype": 733,
-    "banner": 444,
+    "banner": 439,
     "nonascii": 10
    },
    "ditto_marks": [
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 88970,
+   "ditto_applied": 88974,
    "band": {
     "leaves_banded": 581,
     "head": 2942,
-    "body": 155543,
+    "body": 155548,
     "foot": 3108,
     "unbanded": 2061
    },
@@ -460,8 +460,8 @@
     53,
     377
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 13828860,
   "hocr_deleted": true,
@@ -470,8 +470,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 9,
   "end_leaf": 1191,
   "first_letter": "G",
@@ -662,8 +662,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 593,
   "fitted_leaves": 586,
   "read_leaves": 122,
@@ -688,8 +688,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -728,8 +728,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1906p2trow_listing.jsonl.gz",
   "sections": [
    {
@@ -738,11 +738,11 @@
     "end_leaf": 1191
    }
   ],
-  "kept": 163645,
+  "kept": 163650,
   "dropped": 9,
   "kept_share": 0.9999,
   "kept_by_section": {
-   "listing": 163645
+   "listing": 163650
   }
  },
  "non_entry_pages": {

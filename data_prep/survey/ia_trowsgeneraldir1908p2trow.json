@@ -392,25 +392,25 @@
    },
    "marker_fixes": 1,
    "digit_fixes": 211,
-   "kept": 141298,
+   "kept": 141301,
    "keep_rate": 0.9047,
    "dropped": {
     "short": 8451,
     "allcaps": 4950,
     "bigtype": 1114,
-    "banner": 340,
+    "banner": 337,
     "nonascii": 31
    },
    "ditto_marks": [
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 77014,
+   "ditto_applied": 77015,
    "band": {
     "leaves_banded": 503,
     "head": 2158,
-    "body": 134211,
-    "foot": 3005,
+    "body": 134213,
+    "foot": 3006,
     "unbanded": 1924
    },
    "top_ad_leaves": [
@@ -425,8 +425,8 @@
     115,
     145
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 12949115,
   "hocr_deleted": true,
@@ -435,8 +435,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 15,
   "end_leaf": 1037,
   "first_letter": "F",
@@ -585,8 +585,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 516,
   "fitted_leaves": 467,
   "read_leaves": 126,
@@ -619,8 +619,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -659,8 +659,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1908p2trow_listing.jsonl.gz",
   "sections": [
    {
@@ -669,11 +669,11 @@
     "end_leaf": 1037
    }
   ],
-  "kept": 141099,
+  "kept": 141102,
   "dropped": 199,
   "kept_share": 0.9986,
   "kept_by_section": {
-   "listing": 141099
+   "listing": 141102
   }
  },
  "non_entry_pages": {

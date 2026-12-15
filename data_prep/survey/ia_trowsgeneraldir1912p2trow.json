@@ -415,13 +415,13 @@
    },
    "marker_fixes": 1,
    "digit_fixes": 19,
-   "kept": 197286,
+   "kept": 197288,
    "keep_rate": 0.9313,
    "dropped": {
     "short": 7186,
     "allcaps": 5412,
     "bigtype": 1263,
-    "banner": 661,
+    "banner": 659,
     "nonascii": 21,
     "pagenum": 2
    },
@@ -429,11 +429,11 @@
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 118259,
+   "ditto_applied": 118261,
    "band": {
     "leaves_banded": 622,
     "head": 2792,
-    "body": 188743,
+    "body": 188745,
     "foot": 3075,
     "unbanded": 2676
    },
@@ -449,8 +449,8 @@
     5,
     949
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 15765359,
   "hocr_deleted": true,
@@ -459,8 +459,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 7,
   "end_leaf": 1277,
   "first_letter": "H",
@@ -665,8 +665,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 636,
   "fitted_leaves": 528,
   "read_leaves": 109,
@@ -715,8 +715,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -755,8 +755,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1912p2trow_listing.jsonl.gz",
   "sections": [
    {
@@ -765,11 +765,11 @@
     "end_leaf": 1277
    }
   ],
-  "kept": 197285,
+  "kept": 197287,
   "dropped": 1,
   "kept_share": 1.0,
   "kept_by_section": {
-   "listing": 197285
+   "listing": 197287
   }
  },
  "non_entry_pages": {

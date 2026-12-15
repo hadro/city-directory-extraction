@@ -339,12 +339,12 @@
     "leaves": 9
    },
    "marker_fixes": 0,
-   "kept": 3746,
-   "keep_rate": 0.7762,
+   "kept": 3759,
+   "keep_rate": 0.7789,
    "dropped": {
     "short": 594,
     "allcaps": 345,
-    "banner": 100,
+    "banner": 87,
     "bigtype": 33,
     "nonascii": 8
    },
@@ -369,8 +369,8 @@
     229,
     17
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 377174,
   "hocr_deleted": true,
@@ -379,8 +379,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 23,
   "end_leaf": 155,
   "first_letter": "A",
@@ -734,8 +734,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 119,
   "fitted_leaves": 74,
   "read_leaves": 23,
@@ -768,8 +768,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -874,8 +874,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/flushingnewyork188586boyd_listing.jsonl.gz",
   "sections": [
    {
@@ -884,11 +884,11 @@
     "end_leaf": 155
    }
   ],
-  "kept": 2296,
-  "dropped": 1450,
-  "kept_share": 0.6129,
+  "kept": 2302,
+  "dropped": 1457,
+  "kept_share": 0.6124,
   "kept_by_section": {
-   "listing": 2296
+   "listing": 2302
   }
  },
  "reocr": {

@@ -364,8 +364,8 @@
   },
   "status": "ok",
   "filtered": {
-   "publisher_tag": "trow",
-   "publisher_tag_note": "'j. lain and company' is not in the trained vocabulary -- falling back to 'trow'",
+   "publisher_tag": "lain",
+   "publisher_tag_note": "'j. lain and company' normalised to the trained token 'lain'",
    "year_tag": "1859",
    "hocr_lines": 69522,
    "wrap_joins": 7903,
@@ -398,13 +398,13 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 52342,
-   "keep_rate": 0.8494,
+   "kept": 52392,
+   "keep_rate": 0.8503,
    "dropped": {
     "short": 6483,
     "bigtype": 1343,
     "allcaps": 939,
-    "banner": 434,
+    "banner": 384,
     "nonascii": 70,
     "pagenum": 8
    },
@@ -429,8 +429,8 @@
     443,
     437
    ],
-   "filters_at": "34c6a1b-dirty",
-   "derived": "2026-11-29"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 5054493,
   "hocr_deleted": true,
@@ -439,8 +439,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 10,
   "end_leaf": 421,
   "first_letter": "A",
@@ -636,8 +636,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 455,
   "fitted_leaves": 342,
   "read_leaves": 178,
@@ -782,8 +782,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -942,8 +942,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0040_listing.jsonl.gz",
   "sections": [
    {
@@ -952,11 +952,11 @@
     "end_leaf": 421
    }
   ],
-  "kept": 51005,
+  "kept": 51055,
   "dropped": 1337,
   "kept_share": 0.9745,
   "kept_by_section": {
-   "listing": 51005
+   "listing": 51055
   }
  },
  "non_entry_pages": {

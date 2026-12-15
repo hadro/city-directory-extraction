@@ -335,11 +335,11 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 14809,
-   "keep_rate": 0.749,
+   "kept": 14819,
+   "keep_rate": 0.7495,
    "dropped": {
     "short": 2913,
-    "banner": 1576,
+    "banner": 1566,
     "allcaps": 445,
     "bigtype": 14,
     "nonascii": 13,
@@ -366,8 +366,8 @@
     33,
     22
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 1201142,
   "hocr_deleted": true,
@@ -376,8 +376,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 109,
   "end_leaf": 324,
   "first_letter": "A",
@@ -554,8 +554,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 326,
   "fitted_leaves": 309,
   "read_leaves": 226,
@@ -596,8 +596,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "register",
@@ -665,8 +665,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/longworthsameric2618long_listing.jsonl.gz",
   "sections": [
    {
@@ -676,8 +676,8 @@
    }
   ],
   "kept": 10368,
-  "dropped": 4441,
-  "kept_share": 0.7001,
+  "dropped": 4451,
+  "kept_share": 0.6996,
   "kept_by_section": {
    "listing": 10368
   }

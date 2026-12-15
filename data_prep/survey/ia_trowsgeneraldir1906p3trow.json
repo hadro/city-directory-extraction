@@ -353,11 +353,11 @@
    },
    "marker_fixes": 10,
    "digit_fixes": 343,
-   "kept": 158703,
+   "kept": 158704,
    "keep_rate": 0.8868,
    "dropped": {
     "short": 9128,
-    "banner": 5034,
+    "banner": 5033,
     "allcaps": 4882,
     "bigtype": 667,
     "nonascii": 538,
@@ -367,11 +367,11 @@
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 66068,
+   "ditto_applied": 66069,
    "band": {
     "leaves_banded": 464,
     "head": 2775,
-    "body": 122324,
+    "body": 122325,
     "foot": 3217,
     "unbanded": 30387
    },
@@ -387,8 +387,8 @@
     1199,
     1167
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 13109099,
   "hocr_deleted": true,
@@ -397,8 +397,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 9,
   "end_leaf": 917,
   "first_letter": "P",
@@ -589,8 +589,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 617,
   "fitted_leaves": 580,
   "read_leaves": 234,
@@ -631,8 +631,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -746,8 +746,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1906p3trow_listing.jsonl.gz",
   "sections": [
    {
@@ -756,11 +756,11 @@
     "end_leaf": 917
    }
   ],
-  "kept": 124327,
+  "kept": 124328,
   "dropped": 34376,
   "kept_share": 0.7834,
   "kept_by_section": {
-   "listing": 124327
+   "listing": 124328
   }
  },
  "non_entry_pages": {

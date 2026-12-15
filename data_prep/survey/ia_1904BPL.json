@@ -347,12 +347,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 171172,
-   "keep_rate": 0.7306,
+   "kept": 171189,
+   "keep_rate": 0.7307,
    "dropped": {
     "short": 43250,
     "allcaps": 16005,
-    "banner": 1990,
+    "banner": 1973,
     "bigtype": 1696,
     "nonascii": 166,
     "pagenum": 14
@@ -361,11 +361,11 @@
     "\"",
     "\u201c"
    ],
-   "ditto_applied": 82842,
+   "ditto_applied": 82848,
    "band": {
     "leaves_banded": 998,
-    "head": 2901,
-    "body": 164121,
+    "head": 2906,
+    "body": 164133,
     "foot": 3212,
     "unbanded": 938
    },
@@ -381,8 +381,8 @@
     123,
     490
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 14575678,
   "hocr_deleted": true,
@@ -391,8 +391,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 9,
   "end_leaf": 1046,
   "first_letter": "A",
@@ -674,8 +674,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 1034,
   "fitted_leaves": 0,
   "read_leaves": 0,
@@ -693,8 +693,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -743,8 +743,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/1904BPL_listing.jsonl.gz",
   "sections": [
    {
@@ -753,11 +753,11 @@
     "end_leaf": 1046
    }
   ],
-  "kept": 170782,
+  "kept": 170799,
   "dropped": 390,
   "kept_share": 0.9977,
   "kept_by_section": {
-   "listing": 170782
+   "listing": 170799
   }
  },
  "non_entry_pages": {

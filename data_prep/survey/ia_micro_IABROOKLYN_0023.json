@@ -383,12 +383,12 @@
     "leaves": 0
    },
    "marker_fixes": 0,
-   "kept": 12134,
-   "keep_rate": 0.8387,
+   "kept": 12225,
+   "keep_rate": 0.845,
    "dropped": {
     "short": 1078,
     "allcaps": 617,
-    "banner": 409,
+    "banner": 318,
     "bigtype": 203,
     "nonascii": 25,
     "pagenum": 2
@@ -414,8 +414,8 @@
     18,
     295
    ],
-   "filters_at": "34c6a1b-dirty",
-   "derived": "2026-11-29"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 1053144,
   "hocr_deleted": true,
@@ -424,8 +424,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 21,
   "end_leaf": 279,
   "first_letter": "A",
@@ -621,8 +621,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 337,
   "fitted_leaves": 263,
   "read_leaves": 144,
@@ -647,8 +647,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -724,8 +724,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-29",
-  "code_at": "34c6a1b-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/micro_IABROOKLYN_0023_listing.jsonl.gz",
   "sections": [
    {
@@ -734,11 +734,11 @@
     "end_leaf": 279
    }
   ],
-  "kept": 10746,
-  "dropped": 1388,
-  "kept_share": 0.8856,
+  "kept": 10828,
+  "dropped": 1397,
+  "kept_share": 0.8857,
   "kept_by_section": {
-   "listing": 10746
+   "listing": 10828
   }
  },
  "reocr": {

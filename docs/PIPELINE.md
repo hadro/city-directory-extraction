@@ -4138,6 +4138,73 @@ still finds it.
 usable +9,423 damaged, +11,415 first/clean, +5,600 reocr.
 On the public finder 2026-11-30: dataset commit `0b50410`, Space restarted on `f84d787`, checked live.
 
+**50. `banner` cut long entries on one-column pages. PORTED from the release 2026-12-14 (775e70f);
+round 15 STAGED, NOT SENT.** The release review of 2026-12-10 (cde-split `RELEASE_REVIEW_2026-12-10.md`,
+fix 3) found the ingest's `banner` filter, which drops a line wider than its column (an ad or a
+running head across the page), also dropped real entries: on a one-column page an entry long enough
+to reach the margin looks the same. The release fixed it (city-directory-pipeline `a7f4fc0`, with
+fix 2's CLI on the production path, `1a40703`); 775e70f ports both, with their self-tests
+(`_layout_checks`, `_banner_checks`). Mutation runs before and after are in cde-split
+`review_2026-12-10/week2/mutation/`.
+
+*Re-derived*: all 153 run-set volumes, as round 14 (`survey_harvest --rederive`, `survey_derive`
+bounds/pages/sections/scope, `survey_adleaves features --merge` + `inventory --write`). No listing
+bound, section, page claim or non-entry page moved, and no wrap threshold. Staged lines: damaged
++412 (`_v8`, 4,766,602), first/clean +3,995 (`_first_clean_v4`, 10,534,641), reocr +1,655
+(`reocr_v4`, 509,962). Not one round 14 line changed or went: the change only adds.
+The old files are in `data/fix3_backup_20261213/` (README there): an accidental
+`survey_harvest.py --rederive --plan` (**`--plan` does not stop `--rederive`**) re-derived 85
+volumes before the backup was taken, so theirs were regenerated with the pre-port code and checked
+against round 14's.
+
+*The delta*, `data/volumes_delta_round15`: **56,292 prompts** of 15.81M lines, 3 tasks. 5,973 are
+the 6,013 rescued lines; 50,373 are Lain 1859 (`micro_IABROOKLYN_0040`), whose publisher tag went
+trow -> lain in 4d5c2f9 (the tag is in every prompt, so every line of the volume is new; the tag
+was measured inert on Hearne 1852, so keeping trow there would save ~50k prompts but leave the code
+and the data apart). 54 prompts are both.
+
+*Read on the page* (100 rescued lines drawn at random, seed 20261213; each doubtful verdict read a
+second time; a critic over the whole): **98 are listings**, 2 ads (a bank's officers line merged
+with the ROSENFELD column head, Trow 1911 p1; the tagline of a KORBER display ad). Of the 98, 84
+complete, 11 missing a run-over, 3 with words added. 9 of the 14 faults are the old books' bracket
+turnovers (`[Commerce` set at the end of the line above or below), which the joiner gives to the
+neighbour: those are join faults of every line in those books, but wide lines are the ones that
+turn over, so the rescue brings in more of them (Smith Brooklyn 0033: 5 of 14 sampled). Counting
+ditto marks lost or added and a lost `h`, ~77 of 98 parse clean. Verdicts, crops' list and scripts: cde-split
+`review_2026-12-10/week2/round15/` (local, not in a repo).
+
+*Duplicates.* Two of the 100 were a second copy of an entry already staged, so every rescued line
+was tested: is the same entry staged elsewhere on its leaf (its opening line at ratio >= 0.9)?
+By `sources`: **model-only 148 of 333**, tesseract 18 of 59, model 29 of 3,194, box not matched
+(IA volumes, Trow 1915/1917) 28 of 2,626, and most of the last two are namesakes (`Davenport
+Charles` and `Davenport John, merchant N Y h Warren n Henry`). The model-only ones are LightOn's
+reading of a whole entry (`Abbey Lorenzo H. mer. 13 Maiden lane, N. Y. h. 140 Washington`) beside
+tesseract's reading of its printed line and run-over, which reocr_pair failed to pair; joined, it
+is wider than a line, so `banner` used to cut it. Where the page layer is garbled (Trow 1905 p3
+leaf 573: `Va.anth Jo's'^ter h VS"'^`) the model-only line is the only good reading, so excluding
+model-only lines from the rescue would lose those. The twins are older than this change (#51).
+Settled at assembly, so round 15 needs no change for them.
+
+*Round 15*: runbook `hpc/runbooks/round15.md` (and the NYU page), `cde-round15.tar.gz` (1.8 MB,
+sha256 `fc0391b8...21fa409441621`). On return: BOOKSCAN_HANDOFF, update 2026-12-14.
+
+**51. A model-only line and the same entry's paired reading are both usable. OPEN (found
+2026-12-14 by #50's review; not built).** Where reocr_pair fails to pair a stretch of a page,
+LightOn's lines go `model-only` with stand-in boxes and tesseract's (or the model's) reading of the
+same print stays too: 1887BPL leaf 244 holds both `Clarry John A. lawyer, 26 Court & 679 De Kalb
+av, h 134 1/2 Kosciusko` (model-only, stacked with 36 others on two boxes) and tesseract's
+`Clarry John A. lawyer, 26 Court & 67S De` + `Kalb av, h 134£ Kosciusko`, ~37 rows apart. #35 (7)'s
+`tesseract_duplicates` catches only a tesseract line within 3 rows of a model line. *Measured* on
+today's records (all three tiers, 16.1M rows): of 91,598 usable model-only records, **5,554 repeat
+another usable record on their leaf** (same first six letters, 2+-digit numbers agree, the shorter
+reads as the other's opening at ratio >= 0.9); 12 of 12 drawn at random are the same entry
+(`Lewis William M. clk. h 5 Hicks` / tesseract's `elk.`). Most in the BPL books (1887BPL 330,
+1903BPL 244, 1889BPL 238) and Trow 1907 c3 (394), 1915 (265). #50 adds ~148 more (cde-split
+`review_2026-12-10/week2/round15/modelonly_dups.py` and its output). *To decide*: which copy stays usable. The model-only text
+is usually the better reading (LightOn, the entry whole) but its box is a stand-in (the finder
+shows no line image for it, #44); the other copy has the real box. Assembly only: no GPU round,
+rides the next re-assembly; the release's `assemble_records` takes it too.
+
 ## Larger, and the ones that unblock claims
 
 **10. A whole-volume gold slice.** Hand-label ~200 lines sampled across one volume's *listing*

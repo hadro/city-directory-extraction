@@ -366,13 +366,13 @@
    },
    "marker_fixes": 491,
    "digit_fixes": 2116,
-   "kept": 89011,
-   "keep_rate": 0.6821,
+   "kept": 89013,
+   "keep_rate": 0.6822,
    "dropped": {
     "short": 35555,
     "allcaps": 3243,
     "bigtype": 1874,
-    "banner": 693,
+    "banner": 691,
     "nonascii": 93,
     "pagenum": 18
    },
@@ -397,8 +397,8 @@
     1127,
     15
    ],
-   "filters_at": "f5deb88-dirty",
-   "derived": "2026-10-06"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 8292999,
   "hocr_deleted": true,
@@ -407,8 +407,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 39,
   "end_leaf": 1157,
   "first_letter": "A",
@@ -627,8 +627,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 577,
   "fitted_leaves": 531,
   "read_leaves": 456,
@@ -669,8 +669,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -756,8 +756,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyork1903p1geor_listing.jsonl.gz",
   "sections": [
    {
@@ -771,19 +771,19 @@
     "end_leaf": 1157
    }
   ],
-  "kept": 88380,
-  "dropped": 631,
+  "kept": 88381,
+  "dropped": 632,
   "kept_share": 0.9929,
   "kept_by_section": {
    "late_names": 40,
-   "listing": 88340
+   "listing": 88341
   }
  },
  "non_entry_pages": {
   "method": "entry-shape",
-  "derived": "2026-10-16",
+  "derived": "2026-12-13",
   "entry_min": 0.15,
-  "scoped_lines": 732,
+  "scoped_lines": 733,
   "note": "pages inside residential runs whose OCR lines are not entry-shaped: full-page ads, blank pages read through the paper, or listing pages the OCR failed on. scope keeps them; hpc/prep_volumes.py skips them by default, and they are the re-OCR queue.",
   "leaves": [
    67,

@@ -372,13 +372,13 @@
    },
    "marker_fixes": 19,
    "digit_fixes": 549,
-   "kept": 153592,
-   "keep_rate": 0.9318,
+   "kept": 153620,
+   "keep_rate": 0.9319,
    "dropped": {
     "allcaps": 5504,
     "short": 4092,
     "bigtype": 1019,
-    "banner": 612,
+    "banner": 584,
     "nonascii": 20,
     "pagenum": 1
    },
@@ -386,13 +386,13 @@
     "\u2014",
     "\u2014&"
    ],
-   "ditto_applied": 80180,
+   "ditto_applied": 80183,
    "band": {
     "leaves_banded": 543,
     "head": 2758,
-    "body": 142795,
+    "body": 142799,
     "foot": 4876,
-    "unbanded": 3163
+    "unbanded": 3187
    },
    "top_ad_leaves": [
     89,
@@ -406,8 +406,8 @@
     47,
     1189
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 13290280,
   "hocr_deleted": true,
@@ -416,8 +416,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 105,
   "end_leaf": 1223,
   "first_letter": "A",
@@ -568,8 +568,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 606,
   "fitted_leaves": 440,
   "read_leaves": 178,
@@ -642,8 +642,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -758,8 +758,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsgeneraldir1907p1trow_listing.jsonl.gz",
   "sections": [
    {
@@ -773,12 +773,12 @@
     "end_leaf": 1223
    }
   ],
-  "kept": 152496,
-  "dropped": 1096,
-  "kept_share": 0.9929,
+  "kept": 152500,
+  "dropped": 1120,
+  "kept_share": 0.9927,
   "kept_by_section": {
    "late_names": 155,
-   "listing": 152341
+   "listing": 152345
   }
  },
  "non_entry_pages": {

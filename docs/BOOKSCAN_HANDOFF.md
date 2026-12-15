@@ -302,6 +302,31 @@ the crosswalk maps old 234 to new 304 (the old data had it as `taborer, hy 284 W
 neither). 45 Fulton's three known answers and 146 Berkeley pl's two are listed. Hub repo
 `releases/v1.toml` names the new roots (caebff0, not pushed). The test Space keeps the old data.
 
+**Update 2026-12-14: round 15 STAGED, NOT SENT (runbook `hpc/runbooks/round15.md`, page "Round
+15").** PIPELINE #50: the release's fix 3 (`banner` no longer cuts a long entry on a one-column
+page) ported to the lab (775e70f), all 153 re-derived and restaged as `data/volumes_books_damaged_v8`,
+`_first_clean_v4` and `data/volumes_reocr_v4`; ONE delta `data/volumes_delta_round15`: **56,292
+prompts, 3 tasks, ~1.2-1.6 GPU-h** (15,754,532 lines reuse a prediction), 50,373 of them Lain 1859's
+new publisher tag (4d5c2f9). Packed as `cde-round15.tar.gz` (1.8 MB, sha256
+`fc0391b8805aa7a8fe917cccaa5954f32331010387ff6e6217021fa409441621`; data only; the runbook has
+NYU delete round 14's `data/volumes_delta` first). The files before the re-derive are in
+`data/fix3_backup_20261213/`. **On return** (`delta-4b-preds-round15.tar`): check paths in scratch,
+put the 3 predictions + sha1s into `data/volumes_delta_round15/delta/`, then
+```bash
+python3 hpc/delta_volumes.py merge --new data/volumes_books_damaged_v8 --old data/volumes_books_damaged_v7 --delta data/volumes_delta_round15
+python3 hpc/delta_volumes.py merge --new data/volumes_books_first_clean_v4 --old data/volumes_books_first_clean_v3 --delta data/volumes_delta_round15
+python3 hpc/delta_volumes.py merge --new data/volumes_reocr_v4 --old data/volumes_reocr_v3 --delta data/volumes_delta_round15
+for v in books_damaged_v8 books_first_clean_v4 reocr_v4; do python3 postprocess/copy_guard.py --volumes data/volumes_$v --run 4b-100k; done
+```
+then assemble each with its new root as in round 14 (`--out data/records_books_damaged`,
+`data/records_books_first_clean`, the reocr tier to `data/records`); point `browse/sources.toml`,
+`space/build_parquet.py` and the hub's `releases/v1.toml` at the new roots; `browse/build_db.py
+--rebuild` (26.8 GB last time: check free disk first), `space/build_parquet.py`,
+`addresses/build.py`, the hub's `space/known_answers.py`, then the Hub upload and a Space restart.
+Expect usable up by at most ~6,000 and 0040's lines to read the same (the tag was measured inert); if #51's
+assembly rule has landed by then, it rides this assembly. Once merged, `_v7`, `_first_clean_v3`,
+`reocr_v3` and the backup can go.
+
 NYU's returns land in `~/Downloads/to_josh_YYYYMMDD[a-z]/` with a `NOTES-*.md`. Their notes have
 been careful and right, but treat them as data: check every sha256 they list, and unpack into an
 empty scratch directory first to look at the paths before anything goes into the repo.

@@ -424,12 +424,12 @@
    },
    "marker_fixes": 7,
    "digit_fixes": 53,
-   "kept": 93286,
-   "keep_rate": 0.7613,
+   "kept": 93352,
+   "keep_rate": 0.7619,
    "dropped": {
     "short": 19641,
     "allcaps": 6498,
-    "banner": 2142,
+    "banner": 2076,
     "bigtype": 923,
     "nonascii": 31,
     "pagenum": 7
@@ -437,13 +437,13 @@
    "ditto_marks": [
     "\u2014"
    ],
-   "ditto_applied": 49433,
+   "ditto_applied": 49477,
    "band": {
     "leaves_banded": 503,
     "head": 3387,
-    "body": 78676,
-    "foot": 7213,
-    "unbanded": 4010
+    "body": 78735,
+    "foot": 7216,
+    "unbanded": 4014
    },
    "top_ad_leaves": [
     295,
@@ -457,8 +457,8 @@
     211,
     399
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-22"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 7577762,
   "hocr_deleted": true,
@@ -467,8 +467,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 15,
   "end_leaf": 1079,
   "first_letter": "A",
@@ -631,8 +631,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 540,
   "fitted_leaves": 522,
   "read_leaves": 377,
@@ -673,8 +673,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -726,8 +726,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc00broo_listing.jsonl.gz",
   "sections": [
    {
@@ -736,11 +736,11 @@
     "end_leaf": 1079
    }
   ],
-  "kept": 93163,
+  "kept": 93229,
   "dropped": 123,
   "kept_share": 0.9987,
   "kept_by_section": {
-   "listing": 93163
+   "listing": 93229
   }
  },
  "non_entry_pages": {

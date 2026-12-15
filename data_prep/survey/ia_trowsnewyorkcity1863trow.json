@@ -377,12 +377,12 @@
     "leaves": 0
    },
    "marker_fixes": 1,
-   "kept": 169103,
-   "keep_rate": 0.9399,
+   "kept": 169111,
+   "keep_rate": 0.94,
    "dropped": {
     "short": 5765,
     "allcaps": 3466,
-    "banner": 1496,
+    "banner": 1488,
     "nonascii": 42,
     "bigtype": 39
    },
@@ -407,8 +407,8 @@
     409,
     444
    ],
-   "filters_at": "330324e-dirty",
-   "derived": "2026-11-23"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 14193521,
   "hocr_deleted": true,
@@ -417,8 +417,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 21,
   "end_leaf": 982,
   "first_letter": "A",
@@ -610,8 +610,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 1113,
   "fitted_leaves": 1055,
   "read_leaves": 617,
@@ -732,8 +732,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -1005,8 +1005,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-11-23",
-  "code_at": "330324e-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/trowsnewyorkcity1863trow_listing.jsonl.gz",
   "sections": [
    {
@@ -1021,7 +1021,7 @@
    }
   ],
   "kept": 154529,
-  "dropped": 14574,
+  "dropped": 14582,
   "kept_share": 0.9138,
   "kept_by_section": {
    "late_names": 146,

@@ -357,12 +357,12 @@
    },
    "marker_fixes": 1091,
    "digit_fixes": 2652,
-   "kept": 94453,
-   "keep_rate": 0.6456,
+   "kept": 94458,
+   "keep_rate": 0.6457,
    "dropped": {
     "short": 44323,
     "allcaps": 3014,
-    "banner": 2540,
+    "banner": 2535,
     "bigtype": 1695,
     "nonascii": 265,
     "pagenum": 9
@@ -388,8 +388,8 @@
     1027,
     287
    ],
-   "filters_at": "f5deb88-dirty",
-   "derived": "2026-10-06"
+   "filters_at": "775e70f-dirty",
+   "derived": "2026-12-13"
   },
   "words_gz_bytes": 8517103,
   "hocr_deleted": true,
@@ -398,8 +398,8 @@
  "listing": {
   "method": "letter-votes",
   "source": "dump",
-  "derived": "2026-09-23",
-  "code_at": "3528867-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "start_leaf": 9,
   "end_leaf": 1027,
   "first_letter": "L",
@@ -646,8 +646,8 @@
  },
  "folios": {
   "method": "margin-fit",
-  "derived": "2026-10-29",
-  "code_at": "2e12fad-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "content_leaves": 555,
   "fitted_leaves": 526,
   "read_leaves": 371,
@@ -696,8 +696,8 @@
  },
  "sections": {
   "method": "title-pages",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "runs": [
    {
     "kind": "front_matter",
@@ -774,8 +774,8 @@
  },
  "scope": {
   "method": "residential-sections",
-  "derived": "2026-10-06",
-  "code_at": "f5deb88-dirty",
+  "derived": "2026-12-13",
+  "code_at": "775e70f-dirty",
   "file": "data/survey_ocr/brooklynnewyorkc1903geor_listing.jsonl.gz",
   "sections": [
    {
@@ -785,7 +785,7 @@
    }
   ],
   "kept": 81278,
-  "dropped": 13175,
+  "dropped": 13180,
   "kept_share": 0.8605,
   "kept_by_section": {
    "listing": 81278

@@ -4188,22 +4188,73 @@ Settled at assembly, so round 15 needs no change for them.
 *Round 15*: runbook `hpc/runbooks/round15.md` (and the NYU page), `cde-round15.tar.gz` (1.8 MB,
 sha256 `fc0391b8...21fa409441621`). On return: BOOKSCAN_HANDOFF, update 2026-12-14.
 
-**51. A model-only line and the same entry's paired reading are both usable. OPEN (found
-2026-12-14 by #50's review; not built).** Where reocr_pair fails to pair a stretch of a page,
-LightOn's lines go `model-only` with stand-in boxes and tesseract's (or the model's) reading of the
-same print stays too: 1887BPL leaf 244 holds both `Clarry John A. lawyer, 26 Court & 679 De Kalb
-av, h 134 1/2 Kosciusko` (model-only, stacked with 36 others on two boxes) and tesseract's
-`Clarry John A. lawyer, 26 Court & 67S De` + `Kalb av, h 134£ Kosciusko`, ~37 rows apart. #35 (7)'s
-`tesseract_duplicates` catches only a tesseract line within 3 rows of a model line. *Measured* on
-today's records (all three tiers, 16.1M rows): of 91,598 usable model-only records, **5,554 repeat
-another usable record on their leaf** (same first six letters, 2+-digit numbers agree, the shorter
-reads as the other's opening at ratio >= 0.9); 12 of 12 drawn at random are the same entry
-(`Lewis William M. clk. h 5 Hicks` / tesseract's `elk.`). Most in the BPL books (1887BPL 330,
-1903BPL 244, 1889BPL 238) and Trow 1907 c3 (394), 1915 (265). #50 adds ~148 more (cde-split
-`review_2026-12-10/week2/round15/modelonly_dups.py` and its output). *To decide*: which copy stays usable. The model-only text
-is usually the better reading (LightOn, the entry whole) but its box is a stand-in (the finder
-shows no line image for it, #44); the other copy has the real box. Assembly only: no GPU round,
-rides the next re-assembly; the release's `assemble_records` takes it too.
+**51. A model-only line and the same entry's paired reading were both usable. BUILT 2026-12-15
+(found 2026-12-14 by #50's review); reaches the records at the next re-assembly (round 15's).**
+Where reocr_pair fails to pair a stretch of a page, LightOn's lines go `model-only` with stand-in
+boxes and tesseract's (or the model's) reading of the same print stays too: 1887BPL leaf 244 holds
+both `Clarry John A. lawyer, 26 Court & 679 De Kalb av, h 134 1/2 Kosciusko` (model-only, stacked
+with 36 others on two boxes) and tesseract's `Clarry John A. lawyer, 26 Court & 67S De` + `Kalb av,
+h 134£ Kosciusko`, ~37 rows apart. #35 (7)'s `tesseract_duplicates` catches only a tesseract line
+within 3 rows of a model line. The review's count: 5,554 of 91,598 usable model-only records
+repeat another usable record on their leaf (cde-split `review_2026-12-10/week2/round15/modelonly_dups.py`).
+
+*Decided* (hadro, 2026-12-15): keep LightOn's reading. *Built*: `assemble_records.model_only_twins`
+sets the other copy's `usable` false and its `duplicate_of` to the copy kept. **4,942 pairs** on
+today's records (all three tiers, 16.1M rows): 4,484 tesseract lines set aside for LightOn's
+model-only reading of the same entry, and 458 model-only lines set aside for a `model` line, which
+is LightOn's text on the word layer's real box (438 of the 458 word for word the same). Most in Trow
+1907 c3 (379) and the BPL books (1887BPL 323, 1903BPL 232, 1889BPL 231, 1899xBPL 207). Measured
+with the cde-split `review_2026-12-15_51/` scripts.
+
+*The test*, and the evidence that shaped it (every case read on its page image):
+- **The review's test let namesakes through and missed its own example.** At ratio 0.9 a short
+  line differing by one word still matches: `Davenport Charles, merchant N Y h Warren n Henry` /
+  `Davenport John, ...`. Clarry failed it, since `67S` is not `679`. Now:
+  - the model's `name` must agree word for word, a word of 5+ letters allowing one slip (`Paschburg`
+    / tesseract's `Paschborg`; 40 pairs). This keeps `Williams Miss Frances` and `Williams Miss
+    Margaret, Cottage row Stanton n Willoughby` apart (micro_IABROOKLYN_0025 leaf 335: two sisters,
+    and Frances's tesseract copy is already set aside, so pairing her LightOn line with Margaret's
+    would have lost her), as it does `Poynter Frank` / `Poynter Mary, florist, 132 Court, h 320
+    Pacific` (1879BPL leaf 844) and `Abbey Westminster S.` / `S. jr.` (1886BPL leaf 35). 4-letter
+    words must agree (Mary/Mark): 8 true twins (`Marv`, `Chae`) stay duplicated;
+  - a 2+-digit number of the shorter need only open one of the longer (`67S` -> `679`): +40 pairs.
+- **A model-only line that `tesseract_duplicates` already matched is left alone.** All 4 such
+  lines had paired with a `model` line of a namesake (micro_IABROOKLYN_0023 leaf 190: `McLaughlin
+  Patrick, cooper Water n Jay` with the `laborer` of the same street; 0027 `Corcoran Michael,
+  laborer 1` / `2 Kelsey's alley`; 0033 Clark Patrick `n.` / `bet. Myrtle av.`; 0046 Brown Daniel
+  and `*Brown Daniel`): all two entries on the page.
+- **Two of LightOn's readings must say the same words** (numbers exactly). On the microfilm its
+  model-only lines are single readings in place, so a `model` line that matches is a namesake: 10
+  of the 10 that differed by a word were (`Hamilton James, laborer` / `miller, h. 3d c. N. 6th`,
+  micro_IABROOKLYN_0039 leaf 179). ~20 book twins where LightOn misread one copy (`3d av` /
+  `5d av`) stay duplicated.
+- **Pairs are made best first, one to a line** (1885BPL leaf 1: `Aass Peter, baker, 253 Gold` and
+  `Aass Peter, packer, h 253 Gold`, each read twice, cross-match at 0.912).
+
+*Names.* In 1,248 pairs the two copies carried different surnames (the model-only lines sit in a
+stack, the tesseract run lost surname lines). 16 drawn at random and read on the page: the copy
+kept was right 9 times, the copy set aside 2 (Bruno; `Erie Basin Hotel`, where LightOn lost the
+ditto mark), neither 5 (Drake read Draper/Draycott). Where a `model` line is kept, it was right in
+the 3 checked (Junge, Bruno, Conlon).
+
+*Left as they are.* The kept copy keeps its stand-in box, so the finder still shows no line image
+for 4,484 of these (#44); the set-aside twin's real box could be lent to it (not built). In ~7 of
+the 21 `model`/model-only pairs that differ, the kept `model` line has a neighbour's text glued on
+by the joiner (`Susswe Louis B insp ... B R —Hy M lumber 425 E105th`; #47's kind). LightOn's
+repetition loops are #52.
+
+Assembly only: no GPU round. Lab `postprocess/assemble_records.py` (self-test: 18 corpus cases, each read on its page;
+mutation 64/161 -> 112/202, the two new survivors are `autojunk`, which acts only on text of 200+
+characters and changes no pair in the corpus); release branch `fix51-model-only-twins`.
+
+**52. LightOn repetition loops: one entry written dozens of times. OPEN (found 2026-12-15 by #51's
+measurement; not built).** On 21 leaves a text recurs 3+ times as usable records (823 rows).
+Worst: Trow 1915 leaf 868, where `Kastenblatt Benj presser h153 Orchard` and three neighbours come
+46-49 times each, as `model` and `model-only` lines (726 usable rows on one leaf); then 1908BPL leaf
+1003 (145 rows), `brooklynnewyorkc00broo` leaf 329 (124), Trow 1914 p3 leaf 39 (114), 1880BPL leaf 507 (an
+ad line 56 times), 1883BPL leaf 1244 (59, `bleed`). #51 pairs a model-only copy with a `model` one
+at most once each, so most copies stay. A directory never prints one entry twice on a leaf, so
+keeping the first of identical usable texts per leaf would clear them; or re-OCR those leaves.
 
 ## Larger, and the ones that unblock claims
 

@@ -86,8 +86,11 @@ AND WHAT IT KNOWS ABOUT THE LINE, AS FLAGS, NOT FILTERS
                         1909 p1 leaf 901, where IA's OCR lost a whole column). Null elsewhere
     duplicate_of        on a re-OCR'd volume, the record_id of the model line a `tesseract` line
                         repeats (reocr_pair left the two unpaired: LightOn's `Howe Philip, grocer,
-                        34 Grand` and tesseract's `EHowe Phili 34 Grand 2`, PIPELINE #35); such a
-                        row is never `usable`. Null elsewhere
+                        34 Grand` and tesseract's `EHowe Phili 34 Grand 2`, PIPELINE #35); or,
+                        anywhere on the leaf, of the copy kept where a `model-only` line and
+                        another reading of the same entry were both usable (#51: LightOn's is
+                        kept, on a real box where it has one). Such a row is never `usable`.
+                        Null elsewhere
     name_fragment       the name read opens on a lowercase word that is no particle (`n H` for a
                         cut `—Wm H`, `rank` for Frank, a run-over's `of Old New Yorkers`): the tile
                         or the scan cut the line's start, or it is not a name at all (#35), so
@@ -97,7 +100,7 @@ AND WHAT IT KNOWS ABOUT THE LINE, AS FLAGS, NOT FILTERS
                         reocr tier's 39), and this is the only thing on the row that says which
 
 `usable` is the conservative export: entry-shaped, a start (or thin) line, on a listing page, not
-held out, not a duplicate, with a name_resolved (#43, 2026-11-20). Nothing is dropped; a consumer
+held out, not a duplicate (#35, #51), with a name_resolved (#43, 2026-11-20). Nothing is dropped; a consumer
 filters on the flags.
 
 The summary sets usable records against the volume's printed name count
@@ -322,6 +325,117 @@ def tesseract_duplicates(lines: list, sources: list) -> dict:
             if overlap or b[:5] in a:
                 out[i] = j
                 break
+    return out
+
+
+# PIPELINE #51. Where reocr_pair fails to pair a stretch of a page, LightOn's reading of each entry
+# in it goes `model-only` (a stand-in box) and the word layer's reading of the same print stays
+# too: two usable records of one entry, any distance apart on the leaf (1887BPL leaf 244: LightOn's
+# `Clarry John A. lawyer, 26 Court & 679 De Kalb av, h 134 1/2 Kosciusko`, 41 rows from
+# tesseract's `Clarry John A. lawyer, 26 Court & 67S De`), which tesseract_duplicates' window
+# cannot reach. Two lines read one entry when the model read the same name from both (_same_name),
+# they open on the same TWIN_OPEN letters or digits, one reads as the other's opening at
+# TWIN_RATIO (on TWIN_MIN characters or more), and every number of two digits or more in the
+# shorter opens a number of the longer (tesseract's `67S` is the `679` it cut). Where both are
+# LightOn's (a `model` line), they must also say the same words (_same_words).
+TWIN_OPEN, TWIN_RATIO, TWIN_MIN, TWIN_SLIP = 6, 0.9, 20, 5
+
+
+def _words(text: str | None) -> list:
+    return re.findall(r"[a-z0-9]+", (text or "").lower())
+
+
+def _one_slip(a: str, b: str) -> bool:
+    """At most one letter differs, is added or is lost."""
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b)) <= 1
+    short, long_ = sorted((a, b), key=len)
+    return len(long_) - len(short) == 1 and any(long_[:k] + long_[k + 1:] == short
+                                                for k in range(len(long_)))
+
+
+def _slip(x: str, y: str) -> bool:
+    """One word read two ways: a word of TWIN_SLIP letters or more, one letter apart. A shorter word,
+    an initial or a number must agree."""
+    return x == y or (min(len(x), len(y)) >= TWIN_SLIP and x.isalpha() and y.isalpha()
+                      and _one_slip(x, y))
+
+
+def _same_name(a: str | None, b: str | None) -> bool:
+    """The model read one name from both lines, word for word but for _slip (`Paschburg Wm` /
+    tesseract's `Paschborg Wm`, Trow 1905). Mary and Mark, or `S.` and `S. jr.`, are two people, as
+    are `Williams Miss Frances` and `Williams Miss Margaret, Cottage row Stanton n Willoughby`, and
+    `Poynter Frank` and `Poynter Mary, florist, 132 Court, h 320 Pacific` (1879BPL leaf 844),
+    which pass every other test."""
+    wa, wb = _words(a), _words(b)
+    return bool(wa) and len(wa) == len(wb) and all(_slip(x, y) for x, y in zip(wa, wb))
+
+
+def _same_words(a: str, b: str) -> bool:
+    """Two of LightOn's readings of one print say the same words, but for _slip, as far as the
+    shorter goes. Its single readings of two namesakes differ by a word, and a line reads at
+    TWIN_RATIO even so: `Hamilton James, laborer, h. 3d c. N. 6th` and `Hamilton James, miller,
+    ...` (micro_IABROOKLYN_0039 leaf 179), or `h. 5` and `h. 11 State`."""
+    return all(_slip(x, y) for x, y in zip(_words(a), _words(b)))
+
+
+def _opens_alike(a: str, b: str) -> float:
+    """How closely one line reads as the other's opening: the SequenceMatcher ratio if the
+    TWIN_* tests pass, else 0.0."""
+    import difflib
+    a, b = " ".join(a.split()), " ".join(b.split())
+    if _alnum(a)[:TWIN_OPEN] != _alnum(b)[:TWIN_OPEN]:
+        return 0.0
+    short, long_ = sorted((a, b), key=len)
+    if not all(any(m.startswith(n) for m in NUMBER.findall(long_)) for n in NUMBER.findall(short)):
+        return 0.0
+    best = 0.0
+    if len(b) >= TWIN_MIN:
+        best = difflib.SequenceMatcher(None, a[:len(b)], b, autojunk=False).ratio()
+    if len(a) >= TWIN_MIN:
+        best = max(best, difflib.SequenceMatcher(None, a, b[:len(a)], autojunk=False).ratio())
+    return best if best >= TWIN_RATIO else 0.0
+
+
+def model_only_twins(lines: list, sources: list, names: list, usable: list,
+                     located=frozenset()) -> dict:
+    """{index of a usable line set aside: index of its twin, kept} (#51): a `model-only` line and
+    another usable line of its leaf that read the same entry. LightOn's reading is kept (hadro,
+    2026-12-15): the model-only line over tesseract's, the worse text; but over a `model` line,
+    LightOn's own text on the layer's real box, the model-only line goes, since its box is a
+    stand-in.
+
+    A model-only line in `located` is left alone: tesseract_duplicates already found its own
+    printed line (a tesseract line within DUP_WINDOW rows), so any other reading that matches it is
+    a namesake's: `McLaughlin Patrick, cooper Water n Jay` beside the `laborer` of the same name
+    and street (micro_IABROOKLYN_0023 leaf 190). Pairs are taken best first and a line joins one
+    pair only: tesseract's `Aass Peter, baker, 253 Gold` reads as the opening of LightOn's `Aass
+    Peter, packer, h 253 Gold` too (1885BPL leaf 1, two men), and pairs with its own reading."""
+    by_leaf = collections.defaultdict(list)
+    for i, ln in enumerate(lines):
+        if usable[i] and _words(names[i]):
+            by_leaf[(ln.get("context") or {}).get("leaf")].append(i)
+    pairs = []
+    for idx in by_leaf.values():
+        for i in idx:
+            if sources[i] != "model-only" or i in located:
+                continue
+            for j in idx:
+                if sources[j] == "model-only" or not _same_name(names[i], names[j]):
+                    continue
+                a, b = lines[i].get("raw_line") or "", lines[j].get("raw_line") or ""
+                score = _opens_alike(a, b)
+                if score and (sources[j] != "model" or _same_words(a, b)):
+                    pairs.append((-score, abs(i - j), i, j))
+    out, taken = {}, set()
+    for _score, _dist, i, j in sorted(pairs):
+        if i in taken or j in taken:
+            continue
+        taken |= {i, j}
+        if sources[j] == "model":
+            out[i] = j
+        else:
+            out[j] = i
     return out
 
 
@@ -564,6 +678,12 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
             "eval_holdout": held, "usable": usable, "root": root, "line_source": line_source,
             "duplicate_of": rids[dups[i]] if i in dups else None, "name_fragment": fragment})
 
+    # #51: one usable copy of an entry read both model-only and paired
+    twins = model_only_twins(lines, sources, [rec.get("name") for _ln, rec in pairs],
+                             [r["usable"] for r in rows], located=set(dups.values()))
+    for j, i in twins.items():
+        rows[j]["usable"], rows[j]["duplicate_of"] = False, rids[i]
+
     stated = (doc.get("book_says") or {}).get("stated_name_count") or {}
     usable_n = sum(r["usable"] for r in rows)
     summary = {
@@ -576,6 +696,7 @@ def assemble(ident: str, pairs: list, root: str | None = None, lead_marks: bool 
         "printed_page_known": sum(1 for r in rows if r["printed_page"] is not None),
         "line_source": dict(collections.Counter(r["line_source"] for r in rows if r["line_source"])),
         "duplicates": len(dups),
+        "model_only_twins": len(twins),
         "name_fragment": sum(1 for r in rows if r["name_fragment"]),
         # PIPELINE #37: the volume's convention, and the usable rows it marks, against the model's
         "race": {"form": race_form, "star_meaning": (book.get("star_meaning") or {}).get("value"),
@@ -663,6 +784,117 @@ def _self_test() -> int:
           {"raw_line": '" Elise M W cards 75 Spring h 1145 Laf av Bkl',
            "context": {"leaf": 815, "bbox": [305, 1352, 916, 1403]}}]
     assert tesseract_duplicates(tr, ["model", "tesseract"]) == {}, "another man, three lines down"
+
+    # #51: lines, sources and the model's names from the records, each read on its page 2026-12-15
+    def twins(leaf, *rows, usable=None):
+        return model_only_twins([{"raw_line": t, "context": {"leaf": leaf}} for t, _s, _n in rows],
+                                [s for _t, s, _n in rows], [n for _t, _s, n in rows],
+                                usable or [True] * len(rows))
+    clarry = (("Clarry John A. lawyer, 26 Court & 679 De Kalb av, h 134 1/2 Kosciusko", "model-only",
+               "Clarry John A."),
+              ("Clarry John A. lawyer, 26 Court & 67S De", "tesseract", "Clarry John A."))
+    assert twins(244, *clarry) == {1: 0}, "1887BPL: tesseract's `67S` is the 679 it cut"
+    assert twins(244, *clarry, usable=[True, False]) == {}, "a copy already set aside"
+    assert model_only_twins([{"raw_line": t, "context": {"leaf": lf}} for (t, _s, _n), lf
+                             in zip(clarry, (244, 245))], ["model-only", "tesseract"],
+                            ["Clarry John A."] * 2, [True, True]) == {}, "another leaf"
+    lewis = (("Lewis William M. clk. h 5 Hicks", "model-only", "Lewis William M."),
+             ("Lewis William M. pictureframemkr. h 30 Cheever pl", "model-only", "Lewis William M."),
+             ("Lewis William M. elk. h 5 Hicks", "tesseract", "Lewis William M."),
+             ("Lewis William M. pictureframemkr. h 30", "tesseract", "Lewis William M."))
+    assert twins(727, *lewis) == {2: 0, 3: 1}, "1887BPL: two men of one name, each read twice"
+    abbey = (("Abbey Westminster S. grocer, 61 Front N.Y.", "tesseract", "Abbey Westminster S."),
+             ("Abbey Westminster S. grocer, 61 Front N.Y. h 279 Union", "model-only",
+              "Abbey Westminster S."),
+             ("Abbey Westminster S. jr. grocer, 61 Front N.Y. h 279 Union", "model-only",
+              "Abbey Westminster S. jr."))
+    assert twins(35, *abbey) == {0: 1}, "1886BPL: the father's twin; the son stays"
+    assert twins(35, abbey[0], abbey[2]) == {}, "S. and S. jr. are two men"
+    poynter = (("Poynter Frank, florist, 132 Court, h 320 Pacific", "model-only", "Poynter Frank"),
+               ("Poynter Mary, florist, 132 Court, h 320 Pacific", "model-only", "Poynter Mary"),
+               ("Poynter Frank, florist, 132 Court, h 320", "tesseract", "Poynter Frank"),
+               ("Poynter Mary, florist, 132 Court, h 320 Pacific", "tesseract", "Poynter Mary"))
+    assert twins(844, *poynter) == {2: 0, 3: 1}, "1879BPL: one trade and house, two people"
+    assert twins(844, poynter[0], poynter[3]) == {}, "Frank is not Mary"
+    williams = (("Williams Miss Frances, Cottage row Stanton n Willoughby", "tesseract",
+                 "Williams Miss Frances"),
+                ("Williams Miss Frances, Cottage row Stanton n Willoughby", "model-only",
+                 "Williams Miss Frances"),
+                ("Williams Miss Margaret, Cottage row Stanton n Willoughby", "model",
+                 "Williams Miss Margaret"))
+    assert twins(335, *williams, usable=[False, True, True]) == {}, \
+        "micro_IABROOKLYN_0025: Frances's one usable reading is not her sister's twin"
+    junge = (('" Wm T (Rev) h385 E155th', "model", '" Wm T'),
+             ('" Wm T (Rev) h385 E155th', "model-only", '" Wm T'))
+    assert twins(253, *junge) == {1: 0}, "Trow 1914 p2: LightOn's reading on the real box stays"
+    assert twins(179, ("Hamilton James, laborer, h. 3d c. N. 6th", "model-only", "Hamilton James"),
+                 ("Hamilton James, miller, h. 3d c. N. 6th", "model", "Hamilton James")) == {}, \
+        "micro_IABROOKLYN_0039: LightOn read two men once each"
+    mclaughlin = (("McLaughlin Patrick, laborer Water n Jay", "model", "McLaughlin Patrick"),
+                  ("‘McLaughlin Patrick, cooper Water n Jay", "tesseract", "McLaughlin Patrick"),
+                  ("McLaughlin Patrick, cooper Water n Jay", "model-only", "McLaughlin Patrick"))
+    assert model_only_twins([{"raw_line": t, "context": {"leaf": 190}} for t, _s, _n in mclaughlin],
+                            [s for _t, s, _n in mclaughlin], [n for _t, _s, n in mclaughlin],
+                            [True, False, True], located={2}) == {}, \
+        "micro_IABROOKLYN_0023: the cooper's own line is found; the laborer is another man"
+    aass = (("Aass Peter, baker, 253 Gold", "tesseract", "Aass Peter"),
+            ("Aass Peter, packer, h 253 Gold", "tesseract", "Aass Peter"),
+            ("Aass Peter, baker, 253 Gold", "model-only", "Aass Peter"),
+            ("Aass Peter, packer, h 253 Gold", "model-only", "Aass Peter"))
+    assert twins(1, *aass) == {0: 2, 1: 3}, "1885BPL: two men, each with his own reading"
+    assert twins(1, *aass[:3]) == {0: 2}, "the baker's reading is taken: the packer stays"
+    # ...and through assemble(), each line's source as its volume's word dump gives it
+    pc = {"name": "McLaughlin Patrick"}
+    lines51 = [(190, "McLaughlin Patrick, laborer Water n Jay", "model",
+                {**pc, "occupation_role": "laborer", "address": "Water n Jay"}),
+               (190, "McLaughlin Patrick, laborer Pacific n Boerum", "model",
+                {**pc, "occupation_role": "laborer", "address": "Pacific n Boerum"}),
+               (190, "McLaughlin Patrick, pedlar 118 Concord", "model",
+                {**pc, "occupation_role": "pedlar", "address": "118 Concord"}),
+               (190, "McLaughlin Patrick, laborer 132 Carll", "model",
+                {**pc, "occupation_role": "laborer", "address": "132 Carll"}),
+               (190, "‘McLaughlin Patrick, cooper Water n Jay", "tesseract",
+                {**pc, "occupation_role": "cooper", "address": "Water n Jay"}),
+               (190, "McLaughlin Patrick, cooper Water n Jay", "model-only",
+                {**pc, "occupation_role": "cooper", "address": "Water n Jay"}),
+               (244, clarry[0][0], "model-only", {"name": "Clarry John A.", "occupation_role": "lawyer",
+                                                  "address": "26 Court & 679 De Kalb av",
+                                                  "home_address": "134 1/2 Kosciusko"}),
+               (244, clarry[1][0], "tesseract", {"name": "Clarry John A.", "occupation_role": "lawyer",
+                                                 "address": "26 Court & 67 S De"})]
+    global line_sources
+    real_sources, line_sources = line_sources, lambda _ident, _lines: [s for _l, _t, s, _r in lines51]
+    try:
+        rows, s = assemble("no_such_volume", [({"raw_line": t, "context": {"leaf": lf}}, rec)
+                                              for lf, t, _s, rec in lines51])
+    finally:
+        line_sources = real_sources
+    assert [r["usable"] for r in rows] == [True] * 4 + [False, True, True, False]
+    assert rows[4]["duplicate_of"] == "no_such_volume:190:5", "#35's: the cooper's tesseract line"
+    assert rows[7]["duplicate_of"] == "no_such_volume:244:0" and rows[6]["duplicate_of"] is None
+    assert s["model_only_twins"] == 1 and s["duplicates"] == 1 and s["usable"] == 6
+    assert twins(991, ("Paschburg Wm shoemkr h 713 Amsterdam av", "model-only", "Paschburg Wm"),
+                 ("Paschborg Wm shoemkr h 713 Amsterdaa", "tesseract", "Paschborg Wm")) == {1: 0}, \
+        "Trow 1905 p2: one slip in a long word"
+    assert twins(62, ("Baxter Bette, wid. George H. h 140 N. Oxford", "model-only", "Baxter Bette"),
+                 ("Baxter Uette, wid. George II. h 140 N. Oxford", "tesseract", "Baxter Uette")) \
+        == {1: 0}, "1889BPL: a slip in a word of TWIN_SLIP letters"
+    assert twins(294, ("Erl Isaac, h 287 7th", "model-only", "Erl Isaac"),
+                 ("Erl Isaac, h 287 7th", "tesseract", "Erl Isaac")) == {1: 0}, \
+        "1903BPL: a line of TWIN_MIN characters"
+    assert twins(899, ("—Isidor agent h 2164 5th av", "model-only", "-Isidor"),
+                 ("—Isidor agent h 2164", "tesseract", "-Isidor")) == {1: 0}, \
+        "Trow 1907 c3: tesseract's box stops at TWIN_MIN characters"
+    assert twins(147, ("Mumby John, 26 Front", "model-only", "Mumby John"),
+                 ('Mumby John, 26 Front, |..." . Woh TS', "tesseract", "Mumby John")) == {1: 0}, \
+        "micro_IABROOKLYN_0021: LightOn's TWIN_MIN, tesseract's with the leaf's back showing through"
+    assert twins(773, ("Whitbread Wm. T. caulker, 42 1/2 Columbia", "model-only", "Whitbread Wm. T."),
+                 ("Whitbread Wm. T. caulker, 42^- Colmnbia", "tesseract", "Whitbread Wm. T.")) \
+        == {1: 0}, "Rode 1850-51: twins at TWIN_RATIO itself"
+    assert not _same_name("Baxter Mary E.", "Baxter Marv E."), \
+        "1889BPL: tesseract's slip, missed on purpose; Mary and Mark are two people"
+    assert _same_name("Starsonneck Frank", "Starsoneck Frank"), "a letter lost"
+    assert not _same_name("Paschalis Geo", "Paschalli Cei") and not _same_name("", "")
     assert [name_fragment(n) for n in ("n H", "rank", "of Old New Yorkers", "de Glanville Wm",
                                        "d’Este Jos", "Smith John", "", "McMahon Patrick",
                                        "butler Edward", "ardeles John")] \

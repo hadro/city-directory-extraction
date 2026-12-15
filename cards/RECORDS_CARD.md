@@ -111,7 +111,7 @@ Open `crop` to see the printed line.
 | `entry_shaped` | The record has a name and an address-like field |
 | `non_entry_page` | The leaf was flagged as an advertisement page or a failed reading |
 | `line_source` | Whose reading the line is: `model` (LightOn's text on the word layer's box), `tesseract`, `bleed`, or `model-only`, a line no word layer found, whose box is a stand-in at its tile's edge, so `crop` does not show it |
-| `duplicate_of` | A `tesseract` line that repeats the model's reading of the same printed line: the `record_id` of that record. Never `usable` |
+| `duplicate_of` | Set on a record that reads the same printed entry as another record: the `record_id` of the copy kept. Either a `tesseract` line that repeats the model's reading, or one of two readings of an entry the re-OCR made twice (the LightOn reading is kept, on its real box where it has one). Never `usable` |
 | `name_fragment` | The name opens on a lowercase word that no name opens on: the start of the line was cut off in the scan or the OCR (`n H` for `—Wm H`), or the line is not a name. `name_resolved` is empty; `name` keeps the reading |
 
 Nothing is dropped except evaluation lines (below). A record that is not `usable` is kept with its
